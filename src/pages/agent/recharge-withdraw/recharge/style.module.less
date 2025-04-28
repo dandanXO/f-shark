@@ -1,0 +1,53 @@
+:global .recharge-modal {
+  input[name='button-radio-group']:focus-visible + .arco-btn {
+    box-shadow: 0 0 0 2px var(--color-primary-light-3);
+  }
+
+  .custom-radio-card {
+    padding: 10px 16px;
+    border: 1px solid var(--color-border-2);
+    border-radius: 4px;
+    width: 75px;
+    height: 75px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+
+    img {
+      width: 30px;
+    }
+  }
+
+  .custom-radio-card-title {
+    color: var(--color-text-1);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  input[name='card-radio-group']:focus-visible + .custom-radio-card {
+    box-shadow: 0 0 0 2px var(--color-primary-light-3);
+  }
+
+  .custom-radio-card:hover,
+  .custom-radio-card-checked {
+    border-color: rgb(var(--primary-6));
+  }
+
+  .custom-radio-card-checked {
+    background-color: var(--color-primary-light-1);
+  }
+
+  .custom-radio-card:hover .custom-radio-card-title,
+  .custom-radio-card-checked .custom-radio-card-title {
+    color: rgb(var(--primary-6));
+  }
+
+  .custom-radio-card-checked .custom-radio-card-mask-dot {
+    background-color: rgb(var(--primary-6));
+  }
+}

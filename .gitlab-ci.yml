@@ -1,0 +1,283 @@
+stages: # List of stages for jobs, and their order of execution
+  - build
+  - deploy
+  - notify
+  - cleanup
+  - rebase
+  - rollback
+
+variables:
+  MR_ID: 'mr-$CI_PROJECT_NAME-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA'
+  MR_QA_ID: 'mr-qa-$CI_PROJECT_NAME-$CI_MERGE_REQUEST_IID'
+  QA_ENV_FILE: '/cici_config/frontend/test/envs/hawk.env'
+  PROD_ENV_FILE: '/cici_config/frontend/prd/envs/hawk.env'
+  UAT_ENV_FILE: '/cici_config/frontend/uat/envs/hawk.env'
+  QA_URL: 'http://agent.abtest11.com/'
+  QA_DIR: '/usr/share/nginx/html/qa/hawk'
+  UAT_URL: 'https://agent.uat-ab77.com'
+  S3_UAT_DIR: 's3://ab-agent-uat-77'
+  UAT_DISTRIBUTION_ID: 'E2DIACA352XQ08'
+  PROD_URL: 'https://agent.ab77.com'
+  S3_PROD_DIR: 's3://ab77-agent'
+  PRD_DISTRIBUTION_ID: 'E16L7JXNDO9CDH'
+
+# ------------------- qa job start ------------------- #
+qa-mr-build-job:
+  stage: build
+  tags:
+    - edwin-runner-docker
+  environment:
+    name: testing $MR_QA_ID
+    url: $QA_URL
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
+  script:
+    - echo 'qa mr build job'
+    - cp /cici_config/frontend/test/envs/hawk.env ./.env
+    - yarn
+    - npm run build
+    - sed -i "s/<!-- GIT HASH -->/<meta name=\"commit_sha\" content=\"$CI_COMMIT_SHORT_SHA\">/g" dist/index.html
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/<meta name=\"commit_date\" content=\"$COMMIT_DATE\">/g" dist/index.html
+    - echo build success
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+qa-mr-deploy-job:
+  stage: deploy
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing $MR_QA_ID
+    url: $QA_URL
+    on_stop: stop-this-qa-mr-deployment
+    auto_stop_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
+  script:
+    - echo 'start qa mr deploy job'
+    - pwd
+    - ls
+    - rm $QA_DIR/$MR_QA_ID -rf
+    - mv -f dist $QA_DIR/$MR_QA_ID
+    - echo 'Deploy Success!!'
+    - echo 可以通过添加请求头 "fe-mr:$MR_QA_ID" 进行访问
+
+stop-this-qa-mr-deployment:
+  stage: cleanup
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing $MR_QA_ID
+    action: stop
+  when: manual
+  script:
+    - echo 'stop-qa-mr-deploy-job'
+    - rm $QA_DIR/$MR_QA_ID -rf
+    - echo 'Stop Success!!'
+
+qa-build-job:
+  stage: build
+  tags:
+    - edwin-runner-docker
+  environment:
+    name: testing
+    url: $QA_URL
+  only:
+    - qa
+  script:
+    - echo 'qa mr build job'
+    - pwd
+    - cp /cici_config/frontend/test/envs/hawk.env ./.env
+    - yarn
+    - npm run build
+    - sed -i "s/<!-- GIT HASH -->/<meta name=\"commit_sha\" content=\"$CI_COMMIT_SHORT_SHA\">/g" dist/index.html
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/<meta name=\"commit_date\" content=\"$COMMIT_DATE\">/g" dist/index.html
+    - echo build success
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+qa-deploy-job:
+  stage: deploy
+  tags:
+    - edwin-runner-shell
+  environment:
+    name: testing
+    url: $QA_URL
+  only:
+    - qa
+  script:
+    - echo 'qa deploy job'
+    - echo 'start qa mr deploy job'
+    - pwd
+    - ls
+    - rm $QA_DIR/default -rf
+    - ls $QA_DIR
+    - mv -f dist $QA_DIR/default
+    - echo 'Deploy Success!!'
+    - echo 可以 访问开发（qa）环境进行访问
+# ------------------- qa job end ------------------- #
+# ------------------- uat、prod job start ------------------- #
+uat-build-job:
+  stage: build
+  tags:
+    - edwin-runner-docker
+  environment:
+    name: uat
+    url: $UAT_URL
+  when: manual
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'master'
+  script:
+    - echo 'uat build job'
+    - pwd
+    - ls
+    - cat .env
+    - cp /cici_config/frontend/uat/envs/hawk.env ./.env
+    - cat .env
+    - yarn
+    - npm run build
+    - sed -i "s/<!-- GIT HASH -->/<meta name=\"commit_sha\" content=\"$CI_COMMIT_SHORT_SHA\">/g" dist/index.html
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/<meta name=\"commit_date\" content=\"$COMMIT_DATE\">/g" dist/index.html
+    - ls
+    - echo build success
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+uat-deploy-job:
+  stage: deploy
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  environment:
+    name: uat
+    url: $UAT_URL
+  needs: [uat-build-job]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'master'
+  script:
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID_UAT
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY_UAT
+    - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION_UAT
+    - echo 'start uat deploy job'
+    - aws s3 cp dist/ $S3_UAT_DIR --recursive
+    - echo 'start update cdn!!'
+    - aws cloudfront create-invalidation --distribution-id $UAT_DISTRIBUTION_ID --paths "/*"
+    - echo 'Deploy Success!!'
+
+prd-build-job:
+  stage: build
+  tags:
+    - edwin-runner-docker
+  only:
+    - master
+  environment:
+    name: production
+    url: $PROD_URL
+  when: manual
+  script:
+    - echo 'uat build job'
+    - pwd
+    - ls
+    - cp /cici_config/frontend/prd/envs/hawk.env ./.env
+    - yarn
+    - npm run build
+    - sed -i "s/<!-- GIT HASH -->/<meta name=\"commit_sha\" content=\"$CI_COMMIT_SHORT_SHA\">/g" dist/index.html
+    - COMMIT_DATE=$(TZ=Asia/Bangkok date +%y%m%d)
+    - sed -i "s/<!-- GIT DATE -->/<meta name=\"commit_date\" content=\"$COMMIT_DATE\">/g" dist/index.html
+    - echo "v$COMMIT_DATE.$CI_COMMIT_SHORT_SHA" > version.txt
+    - ls
+    - echo build success
+  artifacts:
+    paths:
+      - dist/
+      - version.txt
+    expire_in: 1 week
+
+prd-deploy-job:
+  stage: deploy
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  only:
+    - master
+  environment:
+    name: production
+    url: $PROD_URL
+  needs: [prd-build-job]
+  script:
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID_PRD
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY_PRD
+    - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION_PRD
+    - echo 'start prod deploy job'
+    - aws s3 cp $S3_PROD_DIR/index.html $S3_PROD_DIR/index-$CI_COMMIT_SHORT_SHA-backup.html || true
+    - aws s3 cp dist/ $S3_PROD_DIR --recursive
+    - echo 'start update cdn!!'
+    - aws cloudfront create-invalidation --distribution-id $PRD_DISTRIBUTION_ID --paths "/*"
+    - echo 'Deploy Success!!'
+
+rollback_prod:
+  stage: rollback
+  tags:
+    - edwin-runner-docker
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  only:
+    - master
+  script:
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID_PRD
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY_PRD
+    - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION_PRD
+    - echo "Rolling back production deployment..."
+    - echo $CI_COMMIT_SHORT_SHA
+    - aws s3 cp $S3_PROD_DIR/index-$CI_COMMIT_SHORT_SHA-backup.html $S3_PROD_DIR/index.html
+  environment:
+    name: production
+  when: manual
+
+prd-tg-notification:
+  stage: notify
+  tags:
+    - edwin-runner-shell
+  needs: ["prd-build-job","prd-deploy-job"]
+  script:
+    - VERSION=$(cat version.txt)
+    - LOG=$(git log --pretty=format:"%an - %s" --no-merges $(git rev-parse HEAD~1)..HEAD)
+    - MESSAGE="<b>fenix代理后台</b>%0A版本:<b>$VERSION</b>%0A$LOG"
+    - 'curl -s -X POST https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage -d chat_id=$TELEGRAM_CHAT_ID -d text="$MESSAGE" -d parse_mode=HTML'
+  only:
+    - master
+
+rebase-qa-branch:
+  stage: rebase
+  tags:
+    - edwin-runner-shell
+  only:
+    - master
+  environment:
+    name: production
+    url: $PROD_URL
+  needs: [prd-deploy-job]
+  before_script:
+    - echo 'qa rebase job'
+    - echo $GITLAB_ACCESS_TOKEN
+    - echo $CI_REPOSITORY_URL
+    - git config --global user.name "cicd"
+    - git config user.email
+    - git status
+    - git push --delete http://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_REPOSITORY_URL#*@} qa || true
+    - git branch -D qa || true
+  script:
+    - git checkout -b qa
+    - git push --set-upstream http://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_REPOSITORY_URL#*@} qa
+# ------------------- uat、prod job end ------------------- #
+

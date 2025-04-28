@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- GIT HASH -->
+    <!-- GIT DATE -->
+    <meta charset="UTF-8" />
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="/src/assets/ab_logo.png"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <script src="/nefingerprint.js"></script>
+    <!-- <title>代理管理后台</title> -->
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <!-- 下载excel文件 -->
+    <a href="#" id="exportExcel" style="display: none"></a>
+    <script>
+      var nef = createNEFingerprint({
+        appId: 'YD00059970718546',
+        businessID: '21fc2adcdd7930bdfc6086d5e6fa36e7',
+        timeout: 6000,
+      })
+      // var nef = new createNEGuardian({
+      //   appId: 'e062c3112b717a7168e48b3fc3a7bb05',
+      //   timeout: 6000
+      // });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

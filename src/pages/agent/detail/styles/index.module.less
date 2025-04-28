@@ -1,0 +1,148 @@
+.dashboard-card {
+  height: 100px;
+  min-width: 150px;
+  padding: 10px;
+  margin-right: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-neutral-2);
+
+  .card-title {
+    width: 100%;
+    text-align: right;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 20px;
+  }
+
+  .card-subtitle {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+
+    span:first-child {
+      color: #000;
+      opacity: 0.6;
+      font-size: 16px;
+    }
+  }
+
+  .card-content {
+    margin-top: 15px;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+
+    span:first-child {
+      color: #000;
+      opacity: 0.6;
+      font-size: 16px;
+    }
+  }
+}
+
+:global(.grid-demo) {
+  width: 100%;
+  overflow: hidden;
+}
+
+:global(.grid-box) {
+  width: 100%;
+  overflow-x: scroll;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin: 0 auto;
+}
+
+table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  white-space: break-spaces;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+  width: 100px;
+  min-width: 120px; /* 设置其他列的固定宽度 */
+}
+
+.fixed-column {
+  position: sticky;
+  left: 0;
+  background-color: #fff; /* 为了覆盖横向滚动条 */
+  z-index: 100;
+}
+
+.nowrap {
+  white-space: break-spaces;
+}
+
+.form-wrapper {
+  display: flex;
+  border-bottom: 1px solid var(--color-border-1);
+  margin-bottom: 20px;
+
+  .form {
+    flex: 1;
+    padding-right: 5px;
+    display: flex;
+    flex-flow: row wrap;
+
+    > div {
+      width: auto !important;
+      margin-right: 5px;
+
+      :global(.arco-row) {
+        flex: none;
+
+        :global(.arco-col) {
+          flex: none;
+          width: auto;
+          margin-right: 5px;
+        }
+
+        :global(.arco-select) {
+          min-width: 100px;
+        }
+      }
+    }
+
+    :global(.arco-form-label-item-left) {
+      > label {
+        white-space: break-spaces;
+      }
+    }
+
+    .recentday-selector {
+      margin-left: 10px;
+    }
+
+    .range-picker {
+      width: 300px;
+      margin-left: 20px;
+    }
+  }
+
+  .right-button {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    flex-flow: column nowrap;
+  }
+
+  :global(.reg-zone) {
+    font-size: 12px;
+    display: inline-block;
+    line-height: 30px;
+  }
+}

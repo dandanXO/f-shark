@@ -1,0 +1,23 @@
+.app-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.announcement {
+  font-size: 16px;
+  font-weight: 700;
+  margin: auto;
+}
+
+.red {
+  margin-left: 120px;
+  margin-top: -20px;
+}
+
+.red::before {
+  content: '\2022'; /* Unicode字符，表示小圆点 */
+  color: red; /* 圆点的颜色 */
+  font-size: 50px;
+}
