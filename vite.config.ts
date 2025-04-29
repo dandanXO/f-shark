@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react'
 import svgrPlugin from '@arco-plugins/vite-plugin-svgr'
 import vitePluginForArco from '@arco-plugins/vite-react'
 import setting from './src/settings.json'
-import commonjs from '@rollup/plugin-commonjs'
 
 // https://vitejs.dev/config/
 export default ({ command, mode }: ConfigEnv): UserConfig => {
@@ -11,9 +10,6 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
   return {
     resolve: {
       alias: [{ find: '@', replacement: '/src' }],
-    },
-    optimizeDeps: {
-      include: ['@fenix/sdk'], // 👈 告诉 vite 预编译并处理 @fenix/sdk
     },
     plugins: [
       react(),
@@ -26,7 +22,6 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
           'arcoblue-6': setting.themeColor,
         },
       }),
-      commonjs(),
     ],
     css: {
       preprocessorOptions: {
