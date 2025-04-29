@@ -9,11 +9,11 @@ stages: # List of stages for jobs, and their order of execution
 variables:
   MR_ID: 'mr-$CI_PROJECT_NAME-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA'
   MR_QA_ID: 'mr-qa-$CI_PROJECT_NAME-$CI_MERGE_REQUEST_IID'
-  QA_ENV_FILE: '/cici_config/frontend/test/envs/hawk.env'
-  PROD_ENV_FILE: '/cici_config/frontend/prd/envs/hawk.env'
-  UAT_ENV_FILE: '/cici_config/frontend/uat/envs/hawk.env'
-  QA_URL: 'http://agent.abtest11.com/'
-  QA_DIR: '/usr/share/nginx/html/qa/hawk'
+  QA_ENV_FILE: '/cici_config/frontend/test/envs/shark.env'
+  PROD_ENV_FILE: '/cici_config/frontend/prd/envs/shark.env'
+  UAT_ENV_FILE: '/cici_config/frontend/uat/envs/shark.env'
+  QA_URL: 'https://agent.fenix-test.com/'
+  QA_DIR: '/usr/share/nginx/html/qa/shark'
   UAT_URL: 'https://agent.uat-ab77.com'
   S3_UAT_DIR: 's3://ab-agent-uat-77'
   UAT_DISTRIBUTION_ID: 'E2DIACA352XQ08'
@@ -25,7 +25,7 @@ variables:
 qa-mr-build-job:
   stage: build
   tags:
-    - edwin-runner-docker
+    - lenny-runner-docker
   environment:
     name: testing $MR_QA_ID
     url: $QA_URL
@@ -33,7 +33,7 @@ qa-mr-build-job:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
   script:
     - echo 'qa mr build job'
-    - cp /cici_config/frontend/test/envs/hawk.env ./.env
+    - cp /cici_config/frontend/test/envs/shark.env ./.env
     - yarn
     - npm run build
     - sed -i "s/<!-- GIT HASH -->/<meta name=\"commit_sha\" content=\"$CI_COMMIT_SHORT_SHA\">/g" dist/index.html
@@ -48,7 +48,7 @@ qa-mr-build-job:
 qa-mr-deploy-job:
   stage: deploy
   tags:
-    - edwin-runner-shell
+    - lenny-runner-shell
   environment:
     name: testing $MR_QA_ID
     url: $QA_URL
@@ -70,7 +70,7 @@ stop-this-qa-mr-deployment:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'qa'
   tags:
-    - edwin-runner-shell
+    - lenny-runner-shell
   environment:
     name: testing $MR_QA_ID
     action: stop
@@ -83,7 +83,7 @@ stop-this-qa-mr-deployment:
 qa-build-job:
   stage: build
   tags:
-    - edwin-runner-docker
+    - lenny-runner-docker
   environment:
     name: testing
     url: $QA_URL
@@ -92,7 +92,7 @@ qa-build-job:
   script:
     - echo 'qa mr build job'
     - pwd
-    - cp /cici_config/frontend/test/envs/hawk.env ./.env
+    - cp /cici_config/frontend/test/envs/shark.env ./.env
     - yarn
     - npm run build
     - sed -i "s/<!-- GIT HASH -->/<meta name=\"commit_sha\" content=\"$CI_COMMIT_SHORT_SHA\">/g" dist/index.html
@@ -107,7 +107,7 @@ qa-build-job:
 qa-deploy-job:
   stage: deploy
   tags:
-    - edwin-runner-shell
+    - lenny-runner-shell
   environment:
     name: testing
     url: $QA_URL
@@ -128,7 +128,7 @@ qa-deploy-job:
 uat-build-job:
   stage: build
   tags:
-    - edwin-runner-docker
+    - lenny-runner-docker
   environment:
     name: uat
     url: $UAT_URL
@@ -140,7 +140,7 @@ uat-build-job:
     - pwd
     - ls
     - cat .env
-    - cp /cici_config/frontend/uat/envs/hawk.env ./.env
+    - cp /cici_config/frontend/uat/envs/shark.env ./.env
     - cat .env
     - yarn
     - npm run build
@@ -157,7 +157,7 @@ uat-build-job:
 uat-deploy-job:
   stage: deploy
   tags:
-    - edwin-runner-docker
+    - lenny-runner-docker
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   environment:
     name: uat
@@ -178,7 +178,7 @@ uat-deploy-job:
 prd-build-job:
   stage: build
   tags:
-    - edwin-runner-docker
+    - lenny-runner-docker
   only:
     - master
   environment:
@@ -189,7 +189,7 @@ prd-build-job:
     - echo 'uat build job'
     - pwd
     - ls
-    - cp /cici_config/frontend/prd/envs/hawk.env ./.env
+    - cp /cici_config/frontend/prd/envs/shark.env ./.env
     - yarn
     - npm run build
     - sed -i "s/<!-- GIT HASH -->/<meta name=\"commit_sha\" content=\"$CI_COMMIT_SHORT_SHA\">/g" dist/index.html
@@ -207,7 +207,7 @@ prd-build-job:
 prd-deploy-job:
   stage: deploy
   tags:
-    - edwin-runner-docker
+    - lenny-runner-docker
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   only:
     - master
@@ -229,7 +229,7 @@ prd-deploy-job:
 rollback_prod:
   stage: rollback
   tags:
-    - edwin-runner-docker
+    - lenny-runner-docker
   image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
   only:
     - master
@@ -247,7 +247,7 @@ rollback_prod:
 prd-tg-notification:
   stage: notify
   tags:
-    - edwin-runner-shell
+    - lenny-runner-shell
   needs: ["prd-build-job","prd-deploy-job"]
   script:
     - VERSION=$(cat version.txt)
@@ -260,7 +260,7 @@ prd-tg-notification:
 rebase-qa-branch:
   stage: rebase
   tags:
-    - edwin-runner-shell
+    - lenny-runner-shell
   only:
     - master
   environment:
