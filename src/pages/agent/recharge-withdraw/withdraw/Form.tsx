@@ -58,7 +58,8 @@ const WithdrawEmpty = ({
           <p>{t['wallet.withdraw.unableWithdraw']}</p>
           <p>
             {t['wallet.withdraw.leftAmount']}{' '}
-            {amountFilter(withdrawInfo?.leftAmount)}VND
+            {amountFilter(withdrawInfo?.leftAmount)}
+            {withdrawInfo?.coin}
           </p>
         </>
       )}
@@ -386,7 +387,8 @@ function WithdrawForm(props: {
               <span>
                 {t['wallet.amountInput.limit']
                   .replace('{minAmount}', amountFilter(limitAmount?.[0]))
-                  .replace('{maxAmount}', amountFilter(limitAmount?.[1]))}
+                  .replace('{maxAmount}', amountFilter(limitAmount?.[1]))
+                  .replace('{coin}', withdrawInfo.coin)}
               </span>
             }
           />
@@ -395,6 +397,7 @@ function WithdrawForm(props: {
         <QuickAmounts
           amounts={withdrawInfo.recommendAmount}
           amount={amount}
+          coin={withdrawInfo?.coin}
           onChange={(amount) => onAmountChange(amount)}
         />
 

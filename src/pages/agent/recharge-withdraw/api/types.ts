@@ -186,6 +186,10 @@ export interface IPaymentInfo {
    */
   paymentName?: string
   /**
+   * 货币代码
+   */
+  coin?: string
+  /**
    * 快捷金额
    */
   recommendAmount?: number[]

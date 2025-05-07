@@ -5,10 +5,12 @@ import { amountFilter } from '@/utils/common'
 function QuickAmounts({
   amounts = [],
   amount,
+  coin,
   onChange,
 }: {
   amounts: number[] | string[]
   amount: number | string
+  coin: string
   onChange: (amount: number | string) => void
 }) {
   const [activeIndex, setActiveIndex] = useState(-1)
@@ -34,7 +36,7 @@ function QuickAmounts({
             index === activeIndex ? styles.active : ''
           }`}
         >
-          {amountFilter(+item)} VND
+          {amountFilter(+item)} {coin}
         </button>
       ))}
     </div>

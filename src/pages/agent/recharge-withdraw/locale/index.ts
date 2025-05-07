@@ -23,7 +23,8 @@ const i18n = {
     'member.detail.bind.pleaseEnterThePhoneNumber':
       'Please enter the phone number',
     'member.detail.bind.bankCard': 'Bank Card',
-    'member.detail.bind.cardTip': 'To delete a bank card or change your real name, please contact online customer service',
+    'member.detail.bind.cardTip':
+      'To delete a bank card or change your real name, please contact online customer service',
     'member.detail.bind.virtualCurrencyAddress': 'Virtual Currency Address',
     'member.detail.bind.trustedDevice': 'Trusted Device',
     'member.detail.bind.cellPhone': 'Cell Phone',
@@ -43,7 +44,7 @@ const i18n = {
     'wallet.step2.title.down': 'Enter Amount',
     'wallet.up.tips': 'Ensure your payment amount matches the order amount',
     'wallet.amountInput.placeholder': 'Please enter {typeName} amount',
-    'wallet.amountInput.limit': 'Limit {minAmount}～{maxAmount} VND',
+    'wallet.amountInput.limit': 'Limit {minAmount}～{maxAmount} {coin}',
     'wallet.balancePanel.title': 'My Balance',
     'wallet.balancePanel.withdrawBalance': 'Withdrawable Amount:',
     'wallet.information.noOrder': 'No Orders',
@@ -247,7 +248,7 @@ const i18n = {
     'wallet.step2.title.down': '輸入金額',
     'wallet.up.tips': '確保你的付款金額與訂單金額一致',
     'wallet.amountInput.placeholder': '請輸入{typeName}金額',
-    'wallet.amountInput.limit': '限額{minAmount}～{maxAmount} VND',
+    'wallet.amountInput.limit': '限額{minAmount}～{maxAmount} {coin}',
     'wallet.balancePanel.title': '我的餘額',
     'wallet.balancePanel.withdrawBalance': '可提現金額：',
     'wallet.information.noOrder': '暫無訂單',
@@ -437,7 +438,7 @@ const i18n = {
     'wallet.step2.title.down': '输入金额',
     'wallet.up.tips': '确保你的付款金额与订单金额一致',
     'wallet.amountInput.placeholder': '请输入{typeName}金额',
-    'wallet.amountInput.limit': '限额{minAmount}～{maxAmount} VND',
+    'wallet.amountInput.limit': '限额{minAmount}～{maxAmount} {coin}',
     'wallet.balancePanel.title': '我的余额',
     'wallet.balancePanel.withdrawBalance': '可提现金额：',
     'wallet.information.noOrder': '暂无订单',
@@ -609,7 +610,8 @@ const i18n = {
     'member.detail.bind.pleaseEnterThePhoneNumber':
       'Vui lòng nhập số điện thoại',
     'member.detail.bind.bankCard': 'Thẻ ngân hàng',
-    'member.detail.bind.cardTip': 'Để xóa thẻ ngân hàng hoặc thay đổi tên thật, vui lòng liên hệ bộ phận chăm sóc khách hàng trực tuyến',
+    'member.detail.bind.cardTip':
+      'Để xóa thẻ ngân hàng hoặc thay đổi tên thật, vui lòng liên hệ bộ phận chăm sóc khách hàng trực tuyến',
     'member.detail.bind.virtualCurrencyAddress': 'Địa chỉ tiền ảo',
     'member.detail.bind.trustedDevice': 'Thiết bị tin cậy',
     'member.detail.bind.cellPhone': 'Điện thoại di động',
@@ -629,7 +631,7 @@ const i18n = {
     'wallet.up.tips':
       'đảm bảo số tiền thanh toán của bạn giống với số tiền đặt hàng',
     'wallet.amountInput.placeholder': 'Vui lòng nhập số tiền {typeName}',
-    'wallet.amountInput.limit': 'Giới hạn {minAmount}～{maxAmount} VND',
+    'wallet.amountInput.limit': 'Giới hạn {minAmount}～{maxAmount} {coin}',
     'wallet.balancePanel.title': 'số dư khả dụng',
     'wallet.balancePanel.withdrawBalance': 'Số tiền có thể rút:',
     'wallet.information.noOrder': 'Hiện không có đơn hàng',

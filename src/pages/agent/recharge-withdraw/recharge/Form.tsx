@@ -72,6 +72,10 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
     return activePay?.recommendAmount || []
   }, [activePay?.recommendAmount])
 
+  const quickCoin = useMemo(() => {
+    return activePay?.coin || ''
+  }, [activePay?.coin])
+
   const activeChannel = useMemo(() => {
     if (merchantList?.length) {
       const filterArr = merchantList.filter(
@@ -181,6 +185,7 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
                             '{maxAmount}',
                             amountFilter(limitAmount?.[1])
                           )
+                          .replace('{coin}', quickCoin)
                       )
                     }
 
@@ -194,7 +199,8 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
                   <span>
                     {t['wallet.amountInput.limit']
                       .replace('{minAmount}', amountFilter(limitAmount?.[0]))
-                      .replace('{maxAmount}', amountFilter(limitAmount?.[1]))}
+                      .replace('{maxAmount}', amountFilter(limitAmount?.[1]))
+                      .replace('{coin}', quickCoin)}
                   </span>
                 }
               />
@@ -202,6 +208,7 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
             <QuickAmounts
               amounts={quickAmount}
               amount={amount}
+              coin={quickCoin}
               onChange={(amount) => handleQuickAmountClick(amount)}
             />
             <Form.Item noStyle shouldUpdate>
