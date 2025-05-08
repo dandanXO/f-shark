@@ -635,6 +635,10 @@ export interface ILastWithdrawOrderRes {
    * 金额
    */
   amount: number
+  /**
+   * 币种
+   */
+  coin?: string
   bankId: number
   bankName: string
   cardNo: string

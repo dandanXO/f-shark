@@ -76,6 +76,7 @@ function Details({ details }: { details?: ILastWithdrawOrderRes }) {
         type="out"
         orderId={details?.orderId}
         amount={amountFilter(details?.amount)}
+        coin={details?.coin}
       />
 
       <DetailsCellGroup fields={orderFields} />
