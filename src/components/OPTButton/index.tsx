@@ -77,7 +77,7 @@ const OTPButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const handleClick = () => {
       window.initGeetest4(
         {
-          captchaId: '1547e3c4a296fcef603858116b2bba3f',
+          captchaId: '85e35043dfd3fbb89478db2a39b1d90f',
           product: 'bind',
           language: 'vie',
         },
