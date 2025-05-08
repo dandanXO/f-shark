@@ -105,7 +105,7 @@ const CreateModal = memo(
           </Form.Item>
 
           <Form.Item label={t['constants.coin']}>
-            <span> VND</span>
+            <span> CNY</span>
           </Form.Item>
         </Form>
       </Modal>

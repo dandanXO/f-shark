@@ -9,12 +9,14 @@ import locale from '../../locale'
 const OrderPanel = ({
   orderId = '',
   amount,
+  coin,
   type = 'in',
   className = '',
   status,
 }: {
   orderId?: string
   amount?: string | number
+  coin?: string
   type?: 'in' | 'out'
   className?: string
   status?: number
@@ -67,7 +69,9 @@ const OrderPanel = ({
             <div className={styles.line}></div>
           </div>
 
-          <span>{amount} VND</span>
+          <span>
+            {amount} {coin}
+          </span>
 
           <div className={styles.right}>
             <div className={styles.line}></div>
