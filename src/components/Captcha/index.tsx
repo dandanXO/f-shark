@@ -4,7 +4,7 @@ import '../../../public/gt4.js'
 export function GeetestCaptcha({ handle }: { handle: () => void }) {
   window.initGeetest4(
     {
-      captchaId: '1547e3c4a296fcef603858116b2bba3f',
+      captchaId: '85e35043dfd3fbb89478db2a39b1d90f',
       language: 'eng',
       product: 'bind',
       protocol: 'https://',
