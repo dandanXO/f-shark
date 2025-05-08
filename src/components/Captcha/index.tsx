@@ -5,7 +5,7 @@ export function GeetestCaptcha({ handle }: { handle: () => void }) {
   window.initGeetest4(
     {
       captchaId: '85e35043dfd3fbb89478db2a39b1d90f',
-      language: 'eng',
+      language: 'zho',
       product: 'bind',
       protocol: 'https://',
     },

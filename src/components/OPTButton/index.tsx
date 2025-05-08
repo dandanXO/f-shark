@@ -79,7 +79,7 @@ const OTPButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {
           captchaId: '85e35043dfd3fbb89478db2a39b1d90f',
           product: 'bind',
-          language: 'vie',
+          language: 'zho',
         },
         handle
       )
