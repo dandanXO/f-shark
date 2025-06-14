@@ -30,7 +30,7 @@ import * as FenixSDK from '@fenix/sdk'
 const store = createStore(rootReducer)
 
 const { VITE_APP_ENV } = import.meta.env
-VITE_APP_ENV === 'production' && domain.checkEndpoints()
+// VITE_APP_ENV === 'production' && domain.checkEndpoints()
 
 const languages = ['zh-CN', 'en-US', 'vi-VN', 'zh-TW']
 function Index() {
@@ -40,7 +40,7 @@ function Index() {
     ? lang
     : languages.includes(navigator.language)
     ? navigator.language
-    : 'en-US'
+    : 'zh-CN'
   const [theme, setTheme] = useStorage('arco-theme', 'light')
   const [visitedRoutes, setVisitedRoutes] = useState([])
   function getArcoLocale() {
@@ -95,13 +95,13 @@ function Index() {
     const result = await window.nef.getToken()
     if (result.code === 200) {
       const res = await getDeviceId({ token: result.token })
-      console.log(`PC-${res.data.deviceId}`)
+      // console.log(`PC-${res.data.deviceId}`)
       cache.localCache.setCache('deviceId', `PC-${res.data.deviceId}`)
     }
     if (result.code === 201) {
       // 离线模式
       const res = await getDeviceId({ token: result.token })
-      console.log(`PC-${res.data.deviceId}`)
+      // console.log(`PC-${res.data.deviceId}`)
       cache.localCache.setCache('deviceId', `PC-${res.data.deviceId}`)
     }
   }
@@ -120,8 +120,6 @@ function Index() {
     } else if (window.location.pathname.replace(/\//g, '') !== 'login') {
       window.location.pathname = '/login'
     }
-
-    console.log(defaultLang)
     setLang(defaultLang)
 
     // 监听全局错误(100ms内只触发一次)
@@ -133,10 +131,15 @@ function Index() {
     changeTheme(theme)
   }, [theme])
 
-  const { data: balance, refresh: refreshBalance } = useRequest(async () => {
-    const { data } = await getBalance()
-    return data?.balance
-  })
+  const { data: balance, refresh: refreshBalance } = useRequest(
+    async () => {
+      const { data } = await getBalance()
+      return data?.balance
+    },
+    {
+      manual: true,
+    }
+  )
 
   const contextValue = {
     lang,
