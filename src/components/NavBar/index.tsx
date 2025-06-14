@@ -63,7 +63,7 @@ function Navbar({
 
   const [userStorage, setUser] = useStorage('user')
   const [_, setUserStatus] = useStorage('userStatus')
-  const { setLang, lang, balance } = useContext(GlobalContext)
+  const { setLang, lang, balance, refreshBalance } = useContext(GlobalContext)
   const [showBalance, setShowBalance] = useState(false)
   const [passwordModalData, setPasswordModalData] =
     useState<PasswordModalProps | null>()
@@ -77,6 +77,7 @@ function Navbar({
   function logout() {
     setUserStatus('logout')
     localCache.clearCache(['lang', 'login', 'endpoint'])
+
     window.location.href = '/login?_=' + new Date().getTime()
   }
 
@@ -94,6 +95,7 @@ function Navbar({
   useEffect(() => {
     if (userStorage) {
       const user = JSON.parse(userStorage)
+      refreshBalance()
       dispatch({
         type: 'update-userInfo',
         payload: {
@@ -226,10 +228,10 @@ function Navbar({
               <Select
                 triggerElement={<IconButton icon={<IconLanguage />} />}
                 options={[
+                  { label: '简体中文', value: 'zh-CN' },
                   { label: 'English', value: 'en-US' },
                   { label: '繁體中文', value: 'zh-TW' },
-                  { label: '简体中文', value: 'zh-CN' },
-                  { label: 'Tiếng Việt', value: 'vi-VN' },
+                  // { label: 'Tiếng Việt', value: 'vi-VN' },
                 ]}
                 value={lang}
                 triggerProps={{
@@ -239,6 +241,7 @@ function Navbar({
                 }}
                 trigger="hover"
                 onChange={(value) => {
+                  console.log('change language', value)
                   setLang(value)
                   const nextLang = defaultLocale[value]
                   Message.info(`${nextLang['message.lang.tips']}${value}`)
