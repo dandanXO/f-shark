@@ -197,6 +197,7 @@ function Details({
         <OrderPanel
           orderId={details?.orderId}
           amount={amountFilter(details?.amount)}
+          coin={details?.coin}
         />
       ) : (
         <div className={styles['payment-details-top']}>

@@ -30,7 +30,8 @@ export const useGetFields = (target: any, fields: IField[]) => {
           }
 
           if (field === 'amount' && value !== undefined) {
-            value = `${value} VND`
+            const coin = target?.coin || ''
+            value = `${value} ${coin}`
           }
           if (field === 'digitalAmount' && value !== undefined) {
             value = `${value} USDT`

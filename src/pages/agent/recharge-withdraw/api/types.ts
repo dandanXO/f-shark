@@ -186,7 +186,7 @@ export interface IPaymentInfo {
    */
   paymentName?: string
   /**
-   * 货币代码
+   * 币种
    */
   coin?: string
   /**
@@ -348,6 +348,10 @@ export interface ILastDepositOrderRes {
    * 金额
    */
   amount: number
+  /**
+   * 币种
+   */
+  coin: string
   /**
    * 银行卡信息
    */
@@ -631,6 +635,10 @@ export interface ILastWithdrawOrderRes {
    * 金额
    */
   amount: number
+  /**
+   * 币种
+   */
+  coin?: string
   bankId: number
   bankName: string
   cardNo: string
