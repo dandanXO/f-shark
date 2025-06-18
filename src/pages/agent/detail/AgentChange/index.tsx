@@ -105,6 +105,7 @@ function SearchForm({ onSubmit, balanceType }: SearchProps) {
   )
   function handleReset() {
     form.resetFields()
+    setRecentDay('Day30')
     onSubmit({
       startTime: dayjs(defaultRangePickerValue[0]).valueOf(),
       endTime: dayjs(defaultRangePickerValue[1]).valueOf(),
