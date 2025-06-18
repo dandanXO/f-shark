@@ -28,10 +28,7 @@ const initialFields = {
     dayjs().subtract(9, 'days').startOf('d').format('YYYY-MM-DD'),
     dayjs().endOf('d').format('YYYY-MM-DD'),
   ],
-  week: [
-    dayjs(undefined, 'gggg-wo').subtract(9, 'week'),
-    dayjs(undefined, 'gggg-wo'),
-  ],
+  week: [dayjs().subtract(9, 'week'), dayjs()],
   month: [
     dayjs().subtract(2, 'month').format('YYYY-MM'),
     dayjs().format('YYYY-MM'),
