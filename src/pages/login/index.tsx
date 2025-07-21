@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import Footer from '@/components/Footer'
-import logo from '@/assets/ab_logo.png'
+import logo from '@/assets/ab_logo_long.png'
 import LoginForm from './form'
 import LoginBanner from './banner'
 import styles from './style/index.module.less'
@@ -16,11 +16,11 @@ function Login() {
   return (
     <div className={styles.container}>
       <div className={styles.logo}>
-        <img src={logo} alt="Logo" style={{ width: '35px', height: '35px' }} />
-        <div className={styles['logo-text']}>
+        <img src={logo} alt="Logo" style={{ width: '120px', height: '28px' }} />
+        {/* <div className={styles['logo-text']}>
           {VITE_PLATFORM}
           {t['components.agentManagementBackground']}
-        </div>
+        </div> */}
       </div>
       <div className={styles.content}>
         <div className={styles['content-inner']}>

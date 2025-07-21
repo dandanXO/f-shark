@@ -28,7 +28,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { GlobalState } from '@/store'
 import { GlobalContext } from '@/context'
 import useLocale from '@/utils/useLocale'
-import logo from '@/assets/ab_logo.png'
+import logo from '@/assets/ab_logo_long.png'
 import { localCache } from '@fenix/sdk/dist/utils/cache'
 import MessageBox from '@/components/MessageBox'
 import IconButton from './IconButton'
@@ -184,12 +184,12 @@ function Navbar({
           <img
             src={logo}
             alt="Logo"
-            style={{ width: '35px', height: '35px' }}
+            style={{ width: '120px', height: '28px' }}
           />
-          <div className={styles['logo-name']}>
+          {/* <div className={styles['logo-name']}>
             {VITE_PLATFORM}
-            {/* {t['components.agentManagementBackground']} */}
-          </div>
+            {/* {t['components.agentManagementBackground']} 
+          </div> */}
         </div>
 
         {/* <div style={{ width: '100%', overflow: 'hidden' }}>
