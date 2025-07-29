@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import Footer from '@/components/Footer'
-import logo from '@/assets/ab_logo_long.png'
+import logo from '@/assets/ab_logo.png'
 import LoginForm from './form'
 import LoginBanner from './banner'
 import styles from './style/index.module.less'
@@ -16,11 +16,12 @@ function Login() {
   return (
     <div className={styles.container}>
       <div className={styles.logo}>
-        <img src={logo} alt="Logo" style={{ width: '120px', height: '28px' }} />
-        {/* <div className={styles['logo-text']}>
-          {VITE_PLATFORM}
-          {t['components.agentManagementBackground']}
-        </div> */}
+        <img src={logo} alt="Logo" style={{ width: '54px', height: '28px' }} />
+        <div className={styles['logo-text']}>
+          赢点体育代理后台
+          {/* {VITE_PLATFORM}
+          {t['components.agentManagementBackground']} */}
+        </div>
       </div>
       <div className={styles.content}>
         <div className={styles['content-inner']}>

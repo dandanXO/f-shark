@@ -24,7 +24,8 @@ function Footer(props: FooterProps = {}) {
   }, [])
   return (
     <Layout.Footer className={cs(styles.footer, className)} {...restProps}>
-      {VITE_PLATFORM} {t['components.agentManagementBackground']}
+      {VITE_PLATFORM}
+      {t['components.agentManagementBackground']}
       <span style={{ color: '#999', marginLeft: 5 }}>{version}</span>
     </Layout.Footer>
   )

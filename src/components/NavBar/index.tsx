@@ -28,7 +28,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { GlobalState } from '@/store'
 import { GlobalContext } from '@/context'
 import useLocale from '@/utils/useLocale'
-import logo from '@/assets/ab_logo_long.png'
+import logo from '@/assets/ab_logo.png'
 import { localCache } from '@fenix/sdk/dist/utils/cache'
 import MessageBox from '@/components/MessageBox'
 import IconButton from './IconButton'
@@ -184,12 +184,15 @@ function Navbar({
           <img
             src={logo}
             alt="Logo"
-            style={{ width: '120px', height: '28px' }}
+            style={{ width: '54px', height: '28px' }}
           />
-          {/* <div className={styles['logo-name']}>
-            {VITE_PLATFORM}
-            {/* {t['components.agentManagementBackground']} 
-          </div> */}
+          <div className={styles['logo-name']}>
+            赢点体育代理后台
+            {/* {VITE_PLATFORM} */}
+            {/* {t['components.agentManagementBackground']} */}
+            {/* {VITE_PLATFORM}
+            {/* {t['components.agentManagementBackground']}  */}
+          </div>
         </div>
 
         {/* <div style={{ width: '100%', overflow: 'hidden' }}>
