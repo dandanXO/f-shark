@@ -149,14 +149,17 @@ const BindModal = memo(
                     {!cardHolder && (
                       <FormItem
                         field="name"
-                        tooltip={<div>Username is required </div>}
+                        tooltip={
+                          <div>t['profile.payment.placeholder.signature'] </div>
+                        }
                         required
                         rules={[
                           {
                             type: 'string',
                             required: true,
-                            match: /^[A-Za-z\u00C0-\u1EF9\s]*$/,
-                            message: 'Please enter a valid username',
+                            // match: /^[A-Za-z\u00C0-\u1EF9\s]*$/,
+                            match: /^[\u4E00-\u9FA5\uF900-\uFA2D]+$/,
+                            message: t['profile.payment.placeholder.signature'],
                           },
                         ]}
                       >
