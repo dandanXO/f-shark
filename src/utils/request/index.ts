@@ -42,7 +42,7 @@ service.interceptors.request.use(
       'en-US': 'ENG',
       'vi-VN': 'VN',
     }
-    const lanCode = languages[lang] || 'ENG'
+    const lanCode = languages[lang] || 'CMN'
     config.headers.Lang = lanCode
     // 统计设备端 0 pc
     config.headers['os-type'] = '0'
