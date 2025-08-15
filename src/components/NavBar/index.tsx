@@ -228,32 +228,6 @@ function Navbar({
               )}
             </li>
             <li>
-              <Select
-                triggerElement={<IconButton icon={<IconLanguage />} />}
-                options={[
-                  { label: '简体中文', value: 'zh-CN' },
-                  { label: 'English', value: 'en-US' },
-                  { label: '繁體中文', value: 'zh-TW' },
-                  // { label: 'Tiếng Việt', value: 'vi-VN' },
-                ]}
-                value={lang}
-                triggerProps={{
-                  autoAlignPopupWidth: false,
-                  autoAlignPopupMinWidth: true,
-                  position: 'br',
-                }}
-                trigger="hover"
-                onChange={(value) => {
-                  console.log('change language', value)
-                  setLang(value)
-                  const nextLang = defaultLocale[value]
-                  Message.info(`${nextLang['message.lang.tips']}${value}`)
-                  localCache.setCache('lang', value)
-                  window.location.reload()
-                }}
-              />
-            </li>
-            <li>
               <MessageBox>
                 <IconButton icon={<IconNotification />} />
               </MessageBox>

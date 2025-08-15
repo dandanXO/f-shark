@@ -5,9 +5,6 @@ import { createStore } from 'redux'
 import { Provider } from 'react-redux'
 import { ConfigProvider } from '@arco-design/web-react'
 import zhCN from '@arco-design/web-react/es/locale/zh-CN'
-import enUS from '@arco-design/web-react/es/locale/en-US'
-import viVN from '@arco-design/web-react/es/locale/vi-VN'
-import zhTW from '@arco-design/web-react/es/locale/zh-TW'
 import { BrowserRouter, Switch, Route } from 'react-router-dom'
 import rootReducer from './store'
 import PageLayout from './layout'
@@ -32,30 +29,14 @@ const store = createStore(rootReducer)
 const { VITE_APP_ENV } = import.meta.env
 // VITE_APP_ENV === 'production' && domain.checkEndpoints()
 
-const languages = ['zh-CN', 'en-US', 'vi-VN', 'zh-TW']
 function Index() {
   const t = useLocale()
   const [lang, setLang] = useStorage('lang')
-  const defaultLang = languages.includes(lang)
-    ? lang
-    : languages.includes(navigator.language)
-    ? navigator.language
-    : 'zh-CN'
+  const defaultLang = 'zh-CN'
   const [theme, setTheme] = useStorage('arco-theme', 'light')
   const [visitedRoutes, setVisitedRoutes] = useState([])
   function getArcoLocale() {
-    switch (lang) {
-      case 'zh-CN':
-        return zhCN
-      case 'vi-VN':
-        return viVN
-      case 'en-US':
-        return enUS
-      case 'zh-TW':
-        return zhTW
-      default:
-        return zhCN
-    }
+    return zhCN
   }
 
   function fetchUserInfo() {
