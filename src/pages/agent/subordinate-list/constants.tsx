@@ -62,9 +62,13 @@ export const getColumns = (
 
 export const area_type = (t) => {
   return [
+    // {
+    //   label: <Ellipsis title={t['area.vietnam']} />,
+    //   value: 'VN',
+    // },
     {
-      label: <Ellipsis title={t['area.vietnam']} />,
-      value: 'VN',
+      label: <Ellipsis title={t['area.China']} />,
+      value: 'CHN',
     },
   ]
 }

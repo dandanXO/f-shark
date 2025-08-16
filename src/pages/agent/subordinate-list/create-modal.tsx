@@ -9,6 +9,7 @@ import React, { memo } from 'react'
 import useLocale from '@/utils/useLocale'
 import local from '../members/locale'
 import { area_type } from './constants'
+import { regexOfMobileInChina } from '@/regex'
 
 export interface ModalProps {
   /* form */
@@ -76,14 +77,14 @@ const CreateModal = memo(
           <Form.Item
             labelAlign="left"
             field="countryId"
-            initialValue={'VN'}
+            initialValue={'CHN'}
             rules={[{ required: true }]}
             label={t['detail.registeredArea']}
           >
             <Select
               style={{ width: 140 }}
               options={area_type(t)}
-              defaultValue={'VN'}
+              defaultValue={'CHN'}
             ></Select>
           </Form.Item>
           <Form.Item
@@ -91,13 +92,13 @@ const CreateModal = memo(
               {
                 type: 'string',
                 required: true,
-                match: /^\d{10}$/,
+                match: regexOfMobileInChina,
                 message: t['agent.columns.mobileNumberTips'],
               },
             ]}
             wrapperCol={{ span: 8 }}
             labelCol={{ span: 7 }}
-            label={`${t['agent.columns.phoneNumber']}(+84)`}
+            label={`${t['agent.columns.phoneNumber']}(+86)`}
             labelAlign="left"
             field="telephone"
           >

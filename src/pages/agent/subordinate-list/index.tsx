@@ -86,11 +86,11 @@ function SubordinateList() {
   const handleCreateModal = useCallback(() => {
     CreateModalForm.validate().then(async (res) => {
       console.log(res, 'res')
-
+      // !!!注册下级代理，国家code要用  CHN，后端文档未注释
       await creatAgent({
         ...res,
         searchAsgentName: undefined,
-        telArea: '+84',
+        telArea: '+86',
       })
 
       Message.success(t['agent.columns.actingSuccessfulCreation'])

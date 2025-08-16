@@ -88,6 +88,7 @@ const i18n = {
     'constants.coin': '幣種',
     'agent.columns.phoneNumber': '手機號碼',
     'area.vietnam': '越南',
+
     'agent.columns.actingSuccessfulCreation': '代理創建成功',
     'agent.columns.incorrectFormat': '格式不正確，必須包含數字和字母並超過兩位',
     'agent.columns.passwordHint': '格式不正確，必須包含數字和字母並超過六位',
@@ -133,10 +134,11 @@ const i18n = {
     'constants.coin': '币种',
     'agent.columns.phoneNumber': '手机号码',
     'area.vietnam': '越南',
+    'area.China': '中国',
     'agent.columns.actingSuccessfulCreation': '代理创建成功',
     'agent.columns.incorrectFormat': '格式不正确,必须包含数字和字母并超过两位',
     'agent.columns.passwordHint': '格式不正确,必须包含数字和字母并超过六位',
-    'agent.columns.mobileNumberTips': '请输入10位数字',
+    'agent.columns.mobileNumberTips': '请输入11位手机号',
   },
   'vi-VN': {
     'affiliateData.search': 'Tìm kiếm',
