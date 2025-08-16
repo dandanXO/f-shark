@@ -38,7 +38,7 @@ const WithdrawModal = memo(
           onCancel={onCancelModal}
           className="recharge-modal"
           alignCenter={false}
-          style={{ width: 600 }}
+          style={{ width: 800 }}
           footer={null}
         >
           {pageType === PageType.FORM && (

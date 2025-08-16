@@ -1,7 +1,9 @@
 import { getDomains } from '@/service/common'
 import { domain } from '@fenix/sdk'
+import { getAwsHost } from '@fenix/sdk/dist/utils/domain'
 // import { getAwsHost, endpoints as DOMAINS } from '@fenix/sdk/dist/utils/domain'
 import axios from 'axios'
+import defaultBannerImage from '@/assets/default/banner.png'
 
 const DOMAINS = domain.endpoints
 
@@ -11,16 +13,22 @@ const DOMAINS = domain.endpoints
  * @param [defaultSubdomains]
  * @returns
  */
-export function domainFilter(url: string, defaultSubdomains = 's') {
-  if (!url) {
-    return ''
+export function domainFilter(
+  url: string,
+  defaultSubdomains = '',
+  isFilterSubdomains: boolean = false
+) {
+  if (!url || url.length <= 0) {
+    return defaultBannerImage
   }
-  const newMainDomain = new URL(domain.getAwsHost()).hostname.replace('s.', '')
+  const newMainDomain = new URL(getAwsHost()).hostname.replace('s.', '')
   try {
     // 尝试创建一个 URL 对象
     const urlObj = new URL(url)
     // 提取子域名部分
-    const subdomains = urlObj.hostname.split('.').slice(0, -2).join('.')
+    const subdomains = isFilterSubdomains
+      ? ''
+      : urlObj.hostname.split('.').slice(0, -2).join('.')
     // 构建新的主机名，保留子域名
     const newHostname = subdomains
       ? `${subdomains}.${newMainDomain}`
@@ -34,8 +42,10 @@ export function domainFilter(url: string, defaultSubdomains = 's') {
     const defaultProtocol = 'https:'
     // 确保路径以斜杠开头
     const path = url.startsWith('/') ? url : '/' + url
+    const preSubdomains = defaultSubdomains ? `${defaultSubdomains}.` : ''
+    // 如果 URL 没有主机部分，则直接使用默认的主机名
     // 构建完整的 URL
-    return `${defaultProtocol}//${defaultSubdomains}.${newMainDomain}${path}`
+    return `${defaultProtocol}//${preSubdomains}${newMainDomain}${path}`
   }
 }
 
