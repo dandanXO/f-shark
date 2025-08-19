@@ -182,14 +182,14 @@ export function RechargeModal({
         </Col>
         <Form form={form} style={{ width: 600 }}>
           <FormItem
-            rules={[{ required: true }]}
+            rules={[{ required: true, message: t['recharge.tip.type'] }]}
             label={t['recharge.placeholder.type']}
             labelAlign="left"
             field="rechargeType"
             initialValue={1}
           >
             <Select
-              placeholder={t['menu.promo.linkState']}
+              placeholder={t['recharge.placeholder.type']}
               options={type_options(t)}
               allowClear
               style={{ width: '170px' }}
@@ -213,7 +213,7 @@ export function RechargeModal({
             />
           </FormItem>
           <FormItem
-            rules={[{ required: true }]}
+            rules={[{ required: true, message: t['recharge.tip.amount'] }]}
             label={t['menu.detail.alternativeAmount']}
             labelAlign="left"
             field="amount"
@@ -225,7 +225,9 @@ export function RechargeModal({
             />
           </FormItem>
           <FormItem
-            rules={[{ required: true }]}
+            rules={[
+              { required: true, message: t['recharge.tip.flowingWater'] },
+            ]}
             label={t['menu.members.flowingWater']}
             labelAlign="left"
             field="turnoverMultiple"
