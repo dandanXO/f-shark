@@ -215,14 +215,14 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
               {(values) => {
                 return values.amount && activeChannel?.needName ? (
                   <>
-                    <StepHeading index={3} text={t['wallet.step3.tip.name']} />
+                    <StepHeading index={3} text={t['wallet.step3.title.up']} />
                     <Form.Item
                       field="name"
                       key="name"
                       rules={[
                         {
                           required: true,
-                          message: t['wallet.nameInput.required'],
+                          message: t['wallet.step3.tip.name'],
                         },
                       ]}
                     >
