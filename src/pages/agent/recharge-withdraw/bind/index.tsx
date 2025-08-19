@@ -239,26 +239,6 @@ const BindModal = memo(
                   /* 绑定usdt */
                   <>
                     <FormItem
-                      field="protocol"
-                      rules={[
-                        {
-                          required: true,
-                        },
-                      ]}
-                    >
-                      <Select
-                        placeholder={
-                          t['profile.payment.crypto.placeholder.protocol']
-                        }
-                      >
-                        {cryptoProtocolList?.map((option) => (
-                          <Option key={option.protocol} value={option.protocol}>
-                            {option.protocol}
-                          </Option>
-                        ))}
-                      </Select>
-                    </FormItem>
-                    <FormItem
                       field="address"
                       required
                       rules={[
@@ -276,7 +256,27 @@ const BindModal = memo(
                         }
                       />
                     </FormItem>
-
+                    <FormItem
+                      field="protocol"
+                      rules={[
+                        {
+                          required: true,
+                          message: t['profile.payment.crypto.tip.protocol'],
+                        },
+                      ]}
+                    >
+                      <Select
+                        placeholder={
+                          t['profile.payment.crypto.placeholder.protocol']
+                        }
+                      >
+                        {cryptoProtocolList?.map((option) => (
+                          <Option key={option.protocol} value={option.protocol}>
+                            {option.protocol}
+                          </Option>
+                        ))}
+                      </Select>
+                    </FormItem>
                     <FormItem
                       field="nickName"
                       rules={[
