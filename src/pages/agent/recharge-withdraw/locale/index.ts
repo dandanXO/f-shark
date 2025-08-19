@@ -533,6 +533,7 @@ const i18n = {
     'profile.payment.cardHolder': '持卡人',
     'profile.payment.placeholder.comfirmSignature': '请确保输入持卡人姓名',
     'profile.payment.placeholder.signature': '请填写持卡人姓名',
+    'profile.payment.placeholder.bankId': '银行卡是必填项',
     'profile.payment.openingBank': '开户行',
     'profile.payment.openingBank.select': '选择开户行',
     'profile.payment.pickCards': '选择银行卡',

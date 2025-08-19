@@ -176,6 +176,7 @@ const BindModal = memo(
                       rules={[
                         {
                           required: true,
+                          message: t['profile.payment.placeholder.bankId'],
                         },
                       ]}
                     >
