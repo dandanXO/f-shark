@@ -59,3 +59,10 @@ export function getDomains() {
 export function fetchUserInfo() {
   return http.get<Result<IGetUserInfoResponse>>(CommonApi.FetchUserInfo)
 }
+
+// 获取USDT地址协议
+export function getAddressProtocol(address: string) {
+  return http.get<Result<string>>(CommonApi.getAddressProtocol, {
+    params: { address },
+  })
+}

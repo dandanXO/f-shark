@@ -254,6 +254,32 @@ const BindModal = memo(
                         placeholder={
                           t['profile.payment.crypto.placeholder.cardNumber']
                         }
+                        onChange={(value) => {
+                          // Auto-detect protocol based on address format
+                          if (value && cryptoProtocolList?.length) {
+                            let detectedProtocol = ''
+
+                            // TRC20 USDT addresses start with 'T' and are 34 characters
+                            if (/^T[A-Za-z0-9]{33}$/.test(value)) {
+                              detectedProtocol = 'TRC20'
+                            }
+                            // ERC20 USDT addresses start with '0x' and are 42 characters
+                            else if (/^0x[a-fA-F0-9]{40}$/.test(value)) {
+                              detectedProtocol = 'ERC20'
+                            }
+
+                            // Check if detected protocol exists in the list
+                            const protocolExists = cryptoProtocolList.find(
+                              (item) => item.protocol === detectedProtocol
+                            )
+
+                            if (protocolExists) {
+                              form.setFieldValue('protocol', detectedProtocol)
+                            } else {
+                              form.setFieldValue('protocol', '')
+                            }
+                          }
+                        }}
                       />
                     </FormItem>
                     <FormItem

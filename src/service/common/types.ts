@@ -7,6 +7,7 @@ export enum CommonApi {
   reportDomain = '/client/user/domain/report',
   getDomains = '/client/domain/list',
   FetchUserInfo = '/user/getUserInfo',
+  getAddressProtocol = '/fund/withdraw/usdt/addressProtocol',
 }
 
 export interface IGetPaymentListRequest {
