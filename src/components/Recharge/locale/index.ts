@@ -24,9 +24,11 @@ const i18n = {
     'recharge.placeholder.afterTheExperience': '体验金发放后额度',
     'recharge.placeholder.type': '操作类型',
     'recharge.placeholder.proxyWallet': '代理钱包',
+    'recharge.tip.userNames': '会员账号是必填项',
     'recharge.tip.type': '操作类型是必填项',
     'recharge.tip.amount': '代充金额是必填项',
     'recharge.tip.flowingWater': '流水倍数是必填项',
+    'recharge.tip.trailFee.notEnough': '体验金余额不足',
   },
   'en-US': {
     'recharge.placeholder.userNames':

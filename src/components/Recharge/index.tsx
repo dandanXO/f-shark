@@ -109,7 +109,7 @@ export function RechargeModal({
 
       setTrialFee(afteTrialFee)
       if (betType === 2 && afteTrialFee < 0) {
-        Message.warning(t['menu.members.experienceGoldBalance'])
+        Message.warning(t['recharge.tip.trailFee.notEnough'])
         return
       } else {
         setTrialFee(afteTrialFee)
@@ -200,7 +200,7 @@ export function RechargeModal({
           </FormItem>
 
           <FormItem
-            rules={[{ required: true }]}
+            rules={[{ required: true, message: t['recharge.tip.userNames'] }]}
             label={t['menu.members.memberAccount']}
             labelAlign="left"
             field="userNames"
