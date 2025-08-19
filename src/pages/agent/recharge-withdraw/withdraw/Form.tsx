@@ -374,6 +374,7 @@ function WithdrawForm(props: {
                     t['wallet.amountInput.limit']
                       .replace('{minAmount}', amountFilter(limitAmount?.[0]))
                       .replace('{maxAmount}', amountFilter(limitAmount?.[1]))
+                      .replace('{coin}', withdrawInfo.coin)
                   )
                 }
 
