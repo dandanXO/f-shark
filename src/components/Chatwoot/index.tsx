@@ -39,9 +39,9 @@ class ChatwootWidget extends React.Component {
     window.chatwootSettings = {
       hideMessageBubble: true,
       position: 'right', // This can be left or right
-      locale: 'vi', // Language to be set
+      locale: 'zh_CN', // Language to be set
       type: 'standard', // [standard, expanded_bubble]
-      launcherTitle: 'Fenix', // Add the missing property 'launcherTitle'
+      launcherTitle: '赢点', // Add the missing property 'launcherTitle'
       darkMode: 'auto',
       showPopoutButton: false,
     }
