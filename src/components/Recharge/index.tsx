@@ -257,7 +257,7 @@ export function RechargeModal({
             <Col span={12}>
               <div>{t['menu.members.memberAccount']}:</div>
             </Col>
-            <Col span={12}>
+            <Col span={6} style={{ textAlign: 'right' }}>
               <div>
                 {form
                   .getFieldValue('userNames')
@@ -275,10 +275,10 @@ export function RechargeModal({
                 {betType === 1
                   ? t['menu.detail.alternativeAmount']
                   : t['recharge.placeholder.experienceGoldAmount']}
-                ::
+                :
               </div>
             </Col>
-            <Col span={12}>
+            <Col span={6} style={{ textAlign: 'right' }}>
               {betType === 1
                 ? form.getFieldValue('amount')
                 : feeInfo?.data?.balance ?? 0}
@@ -294,7 +294,7 @@ export function RechargeModal({
                 :
               </div>
             </Col>
-            <Col span={12}>
+            <Col span={6} style={{ textAlign: 'right' }}>
               {betType === 1
                 ? balance?.data.balance ?? 0
                 : feeInfo?.data?.balance ?? 0}
@@ -309,7 +309,7 @@ export function RechargeModal({
                 :
               </div>
             </Col>
-            <Col span={12}>
+            <Col span={6} style={{ textAlign: 'right' }}>
               <div>{betType === 1 ? afterCenterBalance : trialFee}</div>
             </Col>
           </Row>
