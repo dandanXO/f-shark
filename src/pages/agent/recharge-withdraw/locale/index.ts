@@ -411,7 +411,7 @@ const i18n = {
 
     'bindTable.columns.usdt.type': '类型',
     'bindTable.columns.usdt.address': '地址',
-    'bindTable.columns.usdt.alias': '别名',
+    'bindTable.columns.usdt.alias': '备注',
     'bindTable.columns.usdt.date': '添加日期',
     'bindTable.columns.usdt.option': '操作',
 
@@ -573,7 +573,7 @@ const i18n = {
     'profile.payment.crypto.comfirm.notAddCard': '添加虚拟币地址',
     'profile.payment.crypto.tip.protocol': '网络是必填项',
     'profile.payment.crypto.placeholder.cardNumber': '请填写地址',
-    'profile.payment.crypto.placeholder.alias': '请填写别名',
+    'profile.payment.crypto.placeholder.alias': '请填写备注',
     'profile.payment.crypto.placeholder.protocol': '请选择网络',
     'profile.payment.crypto.comfirm.notAddCard.success': '添加虚拟币地址成功',
     'profile.payment.tab.fiat': '法币',
