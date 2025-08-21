@@ -185,7 +185,7 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
                             '{maxAmount}',
                             amountFilter(limitAmount?.[1])
                           )
-                          .replace('{coin}', quickCoin)
+                          .replace('{coin}', 'CNY')
                       )
                     }
 
@@ -200,7 +200,7 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
                     {t['wallet.amountInput.limit']
                       .replace('{minAmount}', amountFilter(limitAmount?.[0]))
                       .replace('{maxAmount}', amountFilter(limitAmount?.[1]))
-                      .replace('{coin}', quickCoin)}
+                      .replace('{coin}', 'CNY')}
                   </span>
                 }
               />
@@ -208,7 +208,7 @@ const RechargeForm = memo(({ onFormSubmit }: Props) => {
             <QuickAmounts
               amounts={quickAmount}
               amount={amount}
-              coin={quickCoin}
+              coin={'CNY'}
               onChange={(amount) => handleQuickAmountClick(amount)}
             />
             <Form.Item noStyle shouldUpdate>
