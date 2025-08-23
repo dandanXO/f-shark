@@ -539,6 +539,7 @@ export interface IWithdrawInfo {
    * 推荐金额
    */
   recommendAmount: number[]
+  usdtRecommendAmount: number[]
   /**
    * 所需流水
    */
