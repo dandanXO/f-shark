@@ -162,11 +162,8 @@ function WithdrawForm(props: {
     },
     {
       onSuccess: (data) => {
-        if (activeTab === 'Fiat') {
-          setActiveBank(data?.data?.cardList?.[selectedIndex])
-        } else {
-          setActiveBank(data?.data?.usdtList?.[selectedIndex])
-        }
+        setActiveBank(data?.data?.cardList?.[selectedIndex])
+        setActiveUsdtBank(data?.data?.usdtList?.[selectedIndex])
       },
     }
   )
@@ -237,9 +234,11 @@ function WithdrawForm(props: {
   }, [withdrawInfo?.cardList])
 
   const [activeBank, setActiveBank] = useState<Card | null>(null)
+  const [activeUsdtBank, setActiveUsdtBank] = useState<Card | null>(null)
 
   const onSelectBank = (value: Card) => {
-    setActiveBank(value)
+    if (activeTab === 'Fiat') setActiveBank(value)
+    else setActiveUsdtBank(value)
   }
 
   // const [loading, setLoading] = useState(false)
@@ -297,12 +296,16 @@ function WithdrawForm(props: {
   const submit = async () => {
     await form.validate()
     const code = form.getFieldValue('code')
-    let params = {
+    let params: any = {
       amount: +amount,
       coin: withdrawInfo?.coin,
-      cardId: activeBank?.cardId,
-      usdtId: activeBank?.id,
       agentWallet: true,
+    }
+    if (activeTab === 'Fiat' && activeBank?.cardId) {
+      params.cardId = activeBank.cardId
+    }
+    if (activeTab !== 'Fiat' && activeUsdtBank?.id) {
+      params.usdtId = activeUsdtBank.id
     }
     if (code) {
       params = Object.assign({}, params, { code })
@@ -396,7 +399,11 @@ function WithdrawForm(props: {
         </FormItem>
 
         <QuickAmounts
-          amounts={withdrawInfo.recommendAmount}
+          amounts={
+            activeTab === 'Fiat'
+              ? withdrawInfo.recommendAmount
+              : withdrawInfo.usdtRecommendAmount
+          }
           amount={amount}
           coin={withdrawInfo?.coin}
           onChange={(amount) => onAmountChange(amount)}
