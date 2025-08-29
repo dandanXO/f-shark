@@ -18,31 +18,36 @@ export const routes: IRoute[] = [
   //   key: 'agent',
   //   title: '代理',
   //   children: [
-      {
-        name: 'menu.agent.detail',
-        key: 'agent/detail',
-        title: '首页',
-      },
-      {
-        name: 'menu.agent.members',
-        key: 'agent/members',
-        title: '会员管理',
-      },
-      {
-        name: 'menu.agent.affiliateData',
-        key: 'agent/affiliate-data',
-        title: '代理数据',
-      },
-      {
-        name: 'menu.agent.subordinateList',
-        key: 'agent/subordinate-list',
-        title: '下级代理列表',
-      },
-      {
-        name: 'menu.agent.rechargeWithdraw',
-        key: 'agent/recharge-withdraw',
-        title: '存提款',
-      },
+  {
+    name: 'menu.agent.detail',
+    key: 'agent/detail',
+    title: '首页',
+  },
+  {
+    name: 'menu.agent.members',
+    key: 'agent/members',
+    title: '会员管理',
+  },
+  {
+    name: 'menu.agent.affiliateData',
+    key: 'agent/affiliate-data',
+    title: '代理数据',
+  },
+  {
+    name: 'menu.agent.subordinateList',
+    key: 'agent/subordinate-list',
+    title: '下级代理列表',
+  },
+  {
+    name: 'menu.agent.rechargeWithdraw',
+    key: 'agent/recharge-withdraw',
+    title: '存提款',
+  },
+  // {
+  //   name: 'menu.agent.link-manage',
+  //   key: 'agent/promotion-management',
+  //   title: '推广管理',
+  // },
   //   ],
   // },
 ]
