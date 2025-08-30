@@ -1,0 +1,187 @@
+import { useCallback, useEffect, useState } from 'react'
+// utils
+import dayjs from '@/utils/timeZone'
+import useLocale from '@/utils/useLocale'
+import locale from '../locale'
+// constant
+import { RecentDayEnum } from '@/service/constant'
+// components
+import { DatePicker, Select } from '@arco-design/web-react'
+import { Form, Button, Grid } from '@arco-design/web-react'
+// api types
+import { IAgentChangeRecordRequest, IBalanceTypeResponse } from './api/types'
+// styles
+import styles from './styles/index.module.less'
+
+export type AgentChangeRecordSearchProps = Omit<
+  IAgentChangeRecordRequest,
+  'size' | 'current' | 'userId'
+>
+// 默认日期
+export const defaultRangePickerValue = [
+  dayjs().subtract(29, 'days').startOf('d').valueOf(),
+  dayjs().endOf('d').valueOf(),
+]
+type SearchProps = {
+  onSubmit: React.Dispatch<AgentChangeRecordSearchProps>
+  balanceType?: IBalanceTypeResponse
+}
+
+const { Row, Col } = Grid
+const { useForm } = Form
+
+function SearchForm({ onSubmit }: SearchProps) {
+  type RecentDay = keyof typeof RecentDayEnum
+
+  const t = useLocale(locale)
+  const [form] = useForm()
+  const [recentDay, setRecentDay] = useState<RecentDay>('Day30')
+
+  const [rangePickerValue, setRangePickerValue] = useState(
+    defaultRangePickerValue
+  )
+
+  function handleSubmit() {
+    const values = form.getFieldsValue() as {
+      status: number
+      types?: number
+    }
+    const searchParam: AgentChangeRecordSearchProps = {
+      startTime: dayjs(rangePickerValue[0]).valueOf(),
+      endTime: dayjs(rangePickerValue[1]).endOf('day').valueOf(),
+      includeAgentRechargeMember: true,
+      status: Number(values.status),
+      types: [values.types],
+    }
+    onSubmit(searchParam)
+  }
+
+  const handleDateChange = (date) => {
+    setRecentDay('Yesterday')
+    setRangePickerValue(date)
+  }
+
+  useEffect(() => {
+    switch (recentDay) {
+      case 'Yesterday':
+        // do nothing
+        break
+      case 'Today':
+        setRangePickerValue([
+          dayjs().startOf('d').valueOf(),
+          dayjs().endOf('d').valueOf(),
+        ])
+        break
+      case 'Day7':
+        setRangePickerValue([
+          dayjs().subtract(6, 'days').startOf('d').valueOf(),
+          dayjs().endOf('d').valueOf(),
+        ])
+        break
+      case 'Day30':
+        setRangePickerValue([
+          dayjs().subtract(29, 'days').startOf('d').valueOf(),
+          dayjs().endOf('d').valueOf(),
+        ])
+        break
+    }
+  }, [recentDay])
+
+  const handleRecentDayClick = useCallback(
+    (day: RecentDay) => () => {
+      if (day === recentDay) {
+        setRecentDay('Today')
+      } else {
+        setRecentDay(day)
+      }
+    },
+    [recentDay]
+  )
+
+  function handleReset() {
+    form.resetFields()
+    setRecentDay('Day30')
+    onSubmit({
+      startTime: dayjs(defaultRangePickerValue[0]).valueOf(),
+      endTime: dayjs(defaultRangePickerValue[1]).valueOf(),
+      includeAgentRechargeMember: true,
+    })
+  }
+
+  return (
+    <div className={styles['form-wrapper']}>
+      <Form form={form} className={styles['form']} wrapperCol={{ span: 24 }}>
+        <div>
+          <Row>
+            <Col span={12}>
+              <Row>
+                <Col span={6} style={{ lineHeight: '35px' }}>
+                  {t['AgentDetail.search.time']}
+                </Col>
+                <Col span={6}>
+                  <DatePicker.RangePicker
+                    style={{ width: 280, marginBottom: 24, marginRight: 24 }}
+                    disabledDate={(date: any) => dayjs(date).isAfter(dayjs())}
+                    value={rangePickerValue}
+                    onChange={handleDateChange}
+                  />
+                </Col>
+                <Col span={6}>
+                  <Button
+                    type={recentDay === 'Today' ? 'primary' : 'secondary'}
+                    onClick={handleRecentDayClick('Today')}
+                  >
+                    {t['menu.detail.today']}
+                  </Button>
+                </Col>
+                <Col span={6}>
+                  <Button
+                    type={recentDay === 'Day7' ? 'primary' : 'secondary'}
+                    onClick={handleRecentDayClick('Day7')}
+                  >
+                    {t['menu.change.aWeek']}
+                  </Button>
+                </Col>
+                <Col span={6}>
+                  <Button
+                    type={recentDay === 'Day30' ? 'primary' : 'secondary'}
+                    onClick={handleRecentDayClick('Day30')}
+                  >
+                    {t['menu.change.oneMonth']}
+                  </Button>
+                </Col>
+              </Row>
+            </Col>
+          </Row>
+        </div>
+        <div>
+          <Row>
+            <Col span={12}>
+              <Form.Item label={t['AgentDetail.search.type']}>
+                <Select options={[]}></Select>
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item label={t['AgentDetail.search.status']}>
+                <Select options={[]}></Select>
+              </Form.Item>
+            </Col>
+          </Row>
+        </div>
+      </Form>
+      <div className={styles['right-button']}>
+        <Row gutter={12}>
+          <Col span={12}>
+            <Button type="primary" onClick={handleSubmit}>
+              {t['table.search']}
+            </Button>
+          </Col>
+          <Col span={12}>
+            <Button onClick={handleReset}>{t['table.reset']} </Button>
+          </Col>
+        </Row>
+      </div>
+    </div>
+  )
+}
+export default SearchForm

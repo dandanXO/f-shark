@@ -341,7 +341,7 @@ const i18n = {
     'message.successfullyModified': '修改成功',
     'message.failedToModify': '修改失敗',
 
-    'notification.announcement': '公告',
+    'notification.announcement': '消息中心',
     'notification.read': '已讀',
     'notification.similiar': '共',
     'notification.allRead': '全部已讀',
@@ -546,7 +546,7 @@ const i18n = {
     'message.successfullyModified': '修改成功',
     'message.failedToModify': '修改失败',
 
-    'notification.announcement': '公告',
+    'notification.announcement': '消息中心',
     'notification.read': '已读',
     'notification.similiar': '共',
     'notification.allRead': '全部已读',
@@ -557,8 +557,9 @@ const i18n = {
     'menu.agent.commission': '佣金记录',
     'menu.agent.members': '会员管理',
     'menu.agent.promo': '推广链接报表',
-    'menu.agent.change': '代理账变记录',
+    'menu.agent.change': '资金明细',
     'menu.agent.link-manage': '推广管理',
+    'menu.agent.personal-center': '个人中心',
     'menu.agent.affiliateData': '代理数据',
     'menu.agent.rechargeWithdraw': '存提款',
 
@@ -675,7 +676,7 @@ const i18n = {
     'menu.change.unknown': '未知',
     'menu.change.processing': '处理中',
 
-    'menu.manage.qrCode': '二维码',
+    'menu.manage.qrCode': '下载二维码',
     'menu.manage.modify': '修改备注',
     'menu.manage.noPromotionLinkAvailable': '无推广链接可用',
     'menu.manage.newLink': '新增链接',

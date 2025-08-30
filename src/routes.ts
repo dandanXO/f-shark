@@ -13,11 +13,6 @@ export type IRoute = AuthParams & {
 }
 
 export const routes: IRoute[] = [
-  // {
-  //   name: 'menu.agent',
-  //   key: 'agent',
-  //   title: '代理',
-  //   children: [
   {
     name: 'menu.agent.detail',
     key: 'agent/detail',
@@ -43,13 +38,16 @@ export const routes: IRoute[] = [
     key: 'agent/recharge-withdraw',
     title: '存提款',
   },
-  // {
-  //   name: 'menu.agent.link-manage',
-  //   key: 'agent/promotion-management',
-  //   title: '推广管理',
-  // },
-  //   ],
-  // },
+  {
+    name: 'menu.agent.link-manage',
+    key: 'agent/promotion-management',
+    title: '推广管理',
+  },
+  {
+    name: 'menu.agent.personal-center',
+    key: 'agent/personal-center',
+    title: '个人资料',
+  },
 ]
 
 export const getName = (path: string, routes) => {

@@ -10,6 +10,7 @@ export interface GlobalState {
     email?: string
     withdrawVal?: number
     permissions: Record<string, string[]>
+    createTime?: number
   }
   balance: number
   userLoading?: boolean
