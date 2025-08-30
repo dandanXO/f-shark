@@ -1,0 +1,38 @@
+.quickAmounts {
+  margin: 20px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0;
+
+  .quickAmount {
+    margin-right: 5px;
+    margin-bottom: 8px;
+    padding: 0 7px;
+    width: 102px;
+    height: 32px;
+    background: #fff;
+    color: #27272a;
+    border-radius: 8px;
+    border: 1px solid #eaeaf0;
+    font-size: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease-out;
+    outline: none;
+    cursor: pointer;
+
+    &:nth-child(5n) {
+      margin-right: 0;
+    }
+
+    &:last-child:not(:nth-child(5n)) {
+      margin-right: auto;
+    }
+
+    &.active,
+    &:hover {
+      border: 1px solid #eaeaf0;
+      background: #27272a;
+      color: #fff;
+    }
+  }
+}

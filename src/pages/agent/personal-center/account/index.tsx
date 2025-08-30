@@ -1,6 +1,253 @@
-import React, { useState } from 'react'
-function Account() {
-  return <div>1</div>
+import { Button, Card, Spin, Typography } from '@arco-design/web-react'
+import { IconCustomerService, IconPlus } from '@arco-design/web-react/icon'
+import BindModal from './components/bind'
+import UnbindModal from './components/unbind'
+import RechargeModal from './components/recharge'
+import WithdrawModal from './components/withdraw'
+// t
+import useLocale from '@/utils/useLocale'
+import locale from './locale'
+// styles
+import styles from './styles/index.module.less'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { GlobalContext } from '@/context'
+import { useRequest } from 'ahooks'
+import { fetchUserInfo } from '@/service/common'
+import {
+  getBindedUsdtList as getMemberUsdtList,
+  getPaymentInfos as getMemberBankList,
+} from './api'
+import { getBindBankColumns, getBindUsdtColumns } from './constants'
+import { isArray } from '@/utils/is'
+import { domainFilter } from '@/utils/domain'
+// title
+const { Title } = Typography
+
+function MyAccount() {
+  // 余额
+  const { balance } = useContext(GlobalContext)
+  // t
+  const t = useLocale(locale)
+  // state
+  const [bindType, setBindType] = useState<'bindBankCard' | 'bindUSDT'>()
+  const [unbindType, setUnbindType] = useState<
+    'deleteBankCard' | 'deleteUSDT'
+  >()
+  const [rechargeVisible, setRechargeVisible] = useState(false)
+  const [withdrawVisible, setWithdrawVisible] = useState(false)
+  const [tableRecord, setTableRecord] = useState({})
+
+  const {
+    data: bankData,
+    refresh: refreshBankData,
+    loading: bankLoading,
+  } = useRequest(async () => {
+    const res = await getMemberBankList({})
+    return res.data
+  })
+  const {
+    data: usdtData,
+    refresh: refreshUsdtData,
+    loading: usdtLoading,
+  } = useRequest(async () => {
+    const res = await getMemberUsdtList({})
+    return res.data
+  })
+
+  const { run, loading: UserDataLoading } = useRequest(fetchUserInfo, {
+    manual: true,
+  })
+  // 观察 bindType 的变化
+  useEffect(() => {
+    if (bindType === 'bindBankCard') {
+      run()
+    }
+  }, [bindType, run])
+
+  const tableCallback = useCallback(async (record, type) => {
+    // 删除银行
+    if (type === 'delete.bank') {
+      setTableRecord(record)
+      setUnbindType('deleteBankCard')
+    }
+    // 删除usdt
+    if (type === 'delete.usdt') {
+      setTableRecord(record)
+      setUnbindType('deleteUSDT')
+    }
+  }, [])
+
+  const bankColumns = useMemo(
+    () => getBindBankColumns(t, tableCallback),
+    [t, tableCallback]
+  )
+  const usdtColumns = useMemo(
+    () => getBindUsdtColumns(t, tableCallback),
+    [t, tableCallback]
+  )
+
+  const handleCancelBindModal = () => {
+    setBindType(undefined)
+  }
+
+  const handleCancelUnBindModal = () => {
+    setUnbindType(undefined)
+  }
+
+  const refreshTable = (type) => {
+    if (type === 'bank') {
+      refreshBankData()
+    } else {
+      refreshUsdtData()
+    }
+  }
+
+  const handleRechargeBtnClick = () => {
+    setRechargeVisible(true)
+  }
+
+  const handleCancelRechargeModal = () => {
+    setRechargeVisible(false)
+  }
+
+  const handleWithdrawBtnClick = () => {
+    setWithdrawVisible(true)
+  }
+
+  const handleCancelWithdrawModal = () => {
+    setWithdrawVisible(false)
+  }
+
+  // 渲染账户卡片
+  const AccountCardView = () => {
+    return (
+      <div className={styles['account-card']}>
+        <div className={styles['left-view']}>
+          <div className={styles['title']}>账户余额: {balance}</div>
+          <div className={styles['btn']}>
+            <Button
+              type="primary"
+              size="mini"
+              style={{ marginRight: 15 }}
+              onClick={handleRechargeBtnClick}
+            >
+              账户充值
+            </Button>
+            <Button type="primary" size="mini" onClick={handleWithdrawBtnClick}>
+              余额提现
+            </Button>
+          </div>
+        </div>
+        <div className={styles['right-view']}>
+          <IconCustomerService className={styles['icon']} />
+          <div>7x24在线客服</div>
+        </div>
+      </div>
+    )
+  }
+
+  // 渲染银行卡
+  const BankCardView = () => {
+    return (
+      <div className={styles['bank-view']}>
+        <h3>银行卡</h3>
+        <div className={styles['bank-tips']}>最多可添加3张银行卡</div>
+        <Spin loading={bankLoading}>
+          <div className={styles['bank-card-list']}>
+            {bankData &&
+              isArray(bankData) &&
+              bankData.map((item) => {
+                return (
+                  <div className={styles['bank-card-item']}>
+                    <div className={styles['bank-card-message']}>
+                      <img
+                        src={domainFilter(item.bankLogo)}
+                        alt=""
+                        style={{ width: 30 }}
+                      />
+                      <span>{item.bankName}</span>
+                    </div>
+                    <div className={styles['bank-card-number']}>
+                      {item.cardNo}
+                    </div>
+                  </div>
+                )
+              })}
+            {bankData && bankData?.length <= 3 && (
+              <div
+                className={styles['bank-card-add']}
+                onClick={() => setBindType('bindBankCard')}
+              >
+                {/* 添加银行卡 */}
+                <IconPlus />
+                <p>添加银行卡</p>
+              </div>
+            )}
+          </div>
+        </Spin>
+      </div>
+    )
+  }
+
+  // 渲染虚拟币
+  const UsdtCardView = () => {
+    return (
+      <div className={styles['usdt-view']}>
+        <h3>虚拟币地址</h3>
+        <div className={styles['usdt-card-list']}>
+          <Spin loading={usdtLoading}>
+            {usdtData && usdtData?.length <= 1 && (
+              <div
+                className={styles['usdt-card-add']}
+                onClick={() => setBindType('bindUSDT')}
+              >
+                {/* 添加银行卡 */}
+                <IconPlus />
+                <p>添加虚拟币</p>
+              </div>
+            )}
+          </Spin>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <Card className={styles['card']}>
+      <Title heading={5}>我的账户</Title>
+      <AccountCardView />
+      <BankCardView />
+      <UsdtCardView />
+      <RechargeModal
+        visible={rechargeVisible}
+        onCancelModal={handleCancelRechargeModal}
+        key={Math.random()}
+      />
+      <WithdrawModal
+        visible={withdrawVisible}
+        onCancelModal={handleCancelWithdrawModal}
+        key={Math.random()}
+      />
+      {!UserDataLoading && (
+        <BindModal
+          key={Math.random()}
+          visiable={!!bindType}
+          onCancelModal={handleCancelBindModal}
+          cardHolder={bankData?.[0]?.name}
+          type={bindType}
+          onfresh={refreshTable}
+        />
+      )}
+      <UnbindModal
+        key={Math.random()}
+        visiable={!!unbindType}
+        onCancelModal={handleCancelUnBindModal}
+        type={unbindType}
+        record={tableRecord}
+        onfresh={refreshTable}
+      />
+    </Card>
+  )
 }
 
-export default Account
+export default MyAccount
