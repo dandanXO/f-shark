@@ -66,7 +66,7 @@ const BindModal = memo(
         >
           <Form form={form}>
             <div>
-              {t['profile.payment.transaciton.OTPwarning'].replace(
+              {t['profile.payment.transaciton.OTPwarning']?.replace(
                 '{phone}',
                 user?.telephone || ''
               )}
