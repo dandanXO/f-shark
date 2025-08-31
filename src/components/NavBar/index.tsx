@@ -236,14 +236,26 @@ function Navbar({
             <li>
               <Download />
             </li>
+            {userInfo && (
+              <li>
+                <Text style={{ margin: '0 10px' }} bold>
+                  {userInfo.userName}
+                </Text>
+                <Dropdown droplist={droplist} position="br">
+                  <Avatar size={32} style={{ cursor: 'pointer' }}>
+                    <IconUser />
+                  </Avatar>
+                </Dropdown>
+              </li>
+            )}
             <li>
               {rechargeForOthersPermission() && (
-                <Button size="small" onClick={handleRecharge}>
+                <Button type="primary" size="small" onClick={handleRecharge}>
                   {t['memberList.columns.replacement']}
                 </Button>
               )}
             </li>
-            <li>
+            {/* <li>
               <MessageBox>
                 <IconButton icon={<IconNotification />} />
               </MessageBox>
@@ -262,9 +274,9 @@ function Navbar({
                   {dayjs(feeInfo?.expirationTime).format('YYYY-MM-DD')}
                 </div>
               </Text>
-            </li>
+            </li> */}
 
-            <li>
+            {/* <li>
               <Text style={{ margin: '0 10px' }} bold>
                 {t['menu.user.balance']} {showBalance ? balance : '*****'}
                 <IconButton
@@ -273,19 +285,7 @@ function Navbar({
                   onClick={toggleBalance}
                 />
               </Text>
-            </li>
-            {userInfo && (
-              <li>
-                <Text style={{ margin: '0 10px' }} bold>
-                  {userInfo.userName}
-                </Text>
-                <Dropdown droplist={droplist} position="br">
-                  <Avatar size={32} style={{ cursor: 'pointer' }}>
-                    <IconUser />
-                  </Avatar>
-                </Dropdown>
-              </li>
-            )}
+            </li> */}
           </ul>
         </div>
       )}

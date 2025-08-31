@@ -551,7 +551,7 @@ const i18n = {
     'notification.similiar': '共',
     'notification.allRead': '全部已读',
     'notification.data': '条数据',
-    'memberList.columns.replacement': '代充',
+    'memberList.columns.replacement': '会员代充',
     'menu.agent': '代理列表',
     'menu.agent.detail': '首页',
     'menu.agent.commission': '佣金记录',
