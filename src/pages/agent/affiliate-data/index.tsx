@@ -140,15 +140,7 @@ function AffiliateData() {
   }
   return (
     <Card>
-      <SearchForm
-        onSubmit={handleSearch}
-        // addAgent={() =>
-        //   setCreateModalData({
-        //     ...CreateModalData,
-        //     visiable: true,
-        //   })
-        // }
-      ></SearchForm>
+      <SearchForm onSubmit={handleSearch}></SearchForm>
       <Table
         border
         borderCell

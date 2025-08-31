@@ -45,6 +45,7 @@ import { useRequest } from 'ahooks'
 import { getResetPassword, getFeeInfo } from './api'
 import dayjs from '@/utils/timeZone'
 import { rechargeForOthersPermission } from '@/utils/permission'
+import { IRoute } from '@/routes'
 const { VITE_PLATFORM } = import.meta.env
 const MenuItem = Menu.Item
 const { Text } = Typography
@@ -52,9 +53,19 @@ const { Text } = Typography
 function Navbar({
   show,
   onClickMenuItem,
+  routes,
+  locale,
+  selectedKeys,
+  openKeys,
+  onOpenKeysChange,
 }: {
   show: boolean
   onClickMenuItem: (key: string) => void
+  routes: IRoute[]
+  locale: any
+  selectedKeys: string[]
+  openKeys: string[]
+  onOpenKeysChange: (keys: string[]) => void
 }) {
   const [rechargeVisible, setRechargeVisible] = useState(false)
   const t = useLocale()
@@ -81,7 +92,8 @@ function Navbar({
     window.location.href = '/login?_=' + new Date().getTime()
   }
 
-  function onMenuItemClick(key) {
+  // 重命名内部函数以避免混淆
+  function onUserMenuItemClick(key) {
     if (key === 'logout') {
       logout()
     } else {
@@ -109,7 +121,7 @@ function Navbar({
   }, [userStorage])
 
   const droplist = (
-    <Menu onClickMenuItem={onMenuItemClick}>
+    <Menu onClickMenuItem={onUserMenuItemClick}>
       <Menu.Item key="logout">
         <IconPoweroff className={styles['dropdown-icon']} />
         {t['navbar.logout']}
@@ -130,6 +142,7 @@ function Navbar({
       return path.startsWith('/') ? path.substring(1) : path
     }
   }, [path])
+
   // 关闭密码弹窗
   const handlePasswordCancelModal = useCallback(() => {
     setPasswordModalData({
@@ -165,6 +178,14 @@ function Navbar({
   const handleRecharge = () => {
     setRechargeVisible(true)
   }
+
+  // 渲染导航菜单项
+  const renderNavMenuItems = () => {
+    return routes.map((route) => (
+      <MenuItem key={route.key}>{locale[route.name] || route.name}</MenuItem>
+    ))
+  }
+
   if (!show) {
     return (
       <div className={styles['fixed-settings']}>
@@ -186,33 +207,28 @@ function Navbar({
             alt="Logo"
             style={{ width: '54px', height: '28px' }}
           />
-          <div className={styles['logo-name']}>
-            赢点体育代理后台
-            {/* {VITE_PLATFORM} */}
-            {/* {t['components.agentManagementBackground']} */}
-            {/* {VITE_PLATFORM}
-            {/* {t['components.agentManagementBackground']}  */}
-          </div>
+          <div className={styles['logo-name']}>赢点体育代理后台</div>
         </div>
 
-        {/* <div style={{ width: '100%', overflow: 'hidden' }}>
+        {/* 在logo名称后面添加导航菜单 */}
+        <div style={{ marginLeft: '40px', flex: 1 }}>
           <Menu
-            ellipsis={false}
-            onClickMenuItem={onClickMenuItem}
             mode="horizontal"
-            defaultSelectedKeys={[pathWithoutFirstSlash]}
-            style={{ width: '100%', overflow: 'hidden' }}
+            selectedKeys={selectedKeys}
+            openKeys={openKeys}
+            onClickMenuItem={onClickMenuItem}
+            onClickSubMenu={(_, openKeys) => {
+              onOpenKeysChange(openKeys)
+            }}
+            style={{
+              border: 'none',
+              backgroundColor: 'transparent',
+              fontSize: '14px',
+            }}
           >
-            <MenuItem key="agent/detail">{t['menu.agent.detail']}</MenuItem>
-            <MenuItem key="agent/members">{t['menu.agent.members']}</MenuItem>
-            <MenuItem key="agent/affiliate-data">
-              {t['menu.agent.affiliateData']}
-            </MenuItem>
-            <MenuItem key="agent/recharge-withdraw">
-              {t['menu.agent.rechargeWithdraw']}
-            </MenuItem>
+            {renderNavMenuItems()}
           </Menu>
-        </div> */}
+        </div>
       </div>
       {userInfo && (
         <div>
@@ -246,7 +262,6 @@ function Navbar({
                   {dayjs(feeInfo?.expirationTime).format('YYYY-MM-DD')}
                 </div>
               </Text>
-              {/* TODO i18n */}
             </li>
 
             <li>
@@ -258,7 +273,6 @@ function Navbar({
                   onClick={toggleBalance}
                 />
               </Text>
-              {/* TODO i18n */}
             </li>
             {userInfo && (
               <li>
