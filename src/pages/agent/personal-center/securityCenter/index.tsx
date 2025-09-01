@@ -175,6 +175,7 @@ function FundDetails() {
         {...bindPhoneModalData}
         onSubmitModal={handleBindPhoneSubmit}
         onCancelModal={handlePasswordCancelModal}
+        handleChatwoot={handleChatwoot}
       />
     </Card>
   )
