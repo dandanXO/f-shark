@@ -1,5 +1,5 @@
 import React, { memo } from 'react'
-import { Modal, Form, Input, Button } from '@arco-design/web-react'
+import { Modal, Form, Input, Button, Message } from '@arco-design/web-react'
 import FormItem from '@arco-design/web-react/es/Form/form-item'
 import {
   IdeleteBankCardRequest,
@@ -13,7 +13,8 @@ import useLocale from '@/utils/useLocale'
 import locale from '../../locale'
 import useWatch from '@arco-design/web-react/es/Form/hooks/useWatch'
 import { localCache } from '@fenix/sdk/dist/utils/cache'
-
+import styles from '../../styles/index.module.less'
+import { center } from '@turf/turf'
 export interface ModalProps {
   /* modal是否可见 */
   visiable: boolean
@@ -54,6 +55,16 @@ const BindModal = memo(
 
     const code = useWatch('code', form)
 
+    const handleChatwoot = () => {
+      if (window && window.$chatwoot) {
+        if (user) {
+          window.$chatwoot.setUser(`${user.id}`, { name: user.userName })
+        }
+        window.$chatwoot.toggle('open')
+      } else {
+        Message.error('Chatwoot is not available')
+      }
+    }
     return (
       <div>
         <Modal
@@ -63,26 +74,45 @@ const BindModal = memo(
           alignCenter={false}
           style={{ width: 600 }}
           footer={null}
+          title={'验证手机号'}
+          className={styles['unBind-modal']}
         >
           <Form form={form}>
-            <div>
-              {t['profile.payment.transaciton.OTPwarning']?.replace(
-                '{phone}',
-                user?.telephone || ''
-              )}
+            <div className={styles['unBind-modal-tips']}>
+              <p>为了您的账户和资金安全，请先完成手机验证</p>
+              <h3>{user?.telephone || ''}</h3>
+              <p>
+                如需修改手机，请<span onClick={handleChatwoot}>联系客服</span>
+              </p>
             </div>
-            <FormItem field="code" style={{ marginTop: 20 }}>
+            <FormItem
+              field="code"
+              style={{ marginTop: 20, textAlign: 'center' }}
+            >
               <Input
                 allowClear
-                placeholder="OTP"
+                placeholder="验证码"
                 suffix={<OTPButton validateType={type} />}
               />
             </FormItem>
           </Form>
-
-          <Button disabled={code === undefined} onClick={unbind}>
-            {t['global.confirm']}
-          </Button>
+          <footer className={styles.footer}>
+            <Button
+              type="default"
+              onClick={onCancelModal}
+              className={styles['cancel-button']}
+            >
+              {t['table.cancel']}
+            </Button>
+            <Button
+              className={styles['confirm-button']}
+              disabled={code === undefined}
+              onClick={unbind}
+              type="primary"
+            >
+              {t['global.confirm']}
+            </Button>
+          </footer>
         </Modal>
       </div>
     )

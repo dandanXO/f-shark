@@ -14,7 +14,7 @@ function MaitainPage() {
 
   return (
     <Card>
-      <Tabs defaultActiveTab="account" lazyload={true}>
+      <Tabs defaultActiveTab="fundDetails" lazyload={true}>
         {MaintainTags(t).map((tab) => {
           return (
             <TabPane destroyOnHide key={tab.key} title={tab.title}>

@@ -52,7 +52,7 @@ function FundDetails() {
       endTime: Number(defaultRangePickerValue[1]),
       includeAgentRechargeMember: true,
       status: null,
-      types: [null],
+      subTypes: null,
     })
 
   // table data

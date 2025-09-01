@@ -4,6 +4,7 @@ import dayjs from '@/utils/timeZone'
 import useLocale from '@/utils/useLocale'
 import locale from '../locale'
 // constant
+import { statusOptions, transactionOptions } from './constants'
 import { RecentDayEnum } from '@/service/constant'
 // components
 import { DatePicker, Select } from '@arco-design/web-react'
@@ -44,14 +45,14 @@ function SearchForm({ onSubmit }: SearchProps) {
   function handleSubmit() {
     const values = form.getFieldsValue() as {
       status: number
-      types?: number
+      subTypes?: number
     }
     const searchParam: AgentChangeRecordSearchProps = {
       startTime: dayjs(rangePickerValue[0]).valueOf(),
       endTime: dayjs(rangePickerValue[1]).endOf('day').valueOf(),
       includeAgentRechargeMember: true,
-      status: Number(values.status),
-      types: [values.types],
+      status: values.status,
+      subTypes: values.subTypes,
     }
     onSubmit(searchParam)
   }
@@ -157,13 +158,24 @@ function SearchForm({ onSubmit }: SearchProps) {
         <div>
           <Row>
             <Col span={12}>
-              <Form.Item label={t['AgentDetail.search.type']}>
-                <Select options={[]}></Select>
+              <Form.Item
+                label={t['AgentDetail.search.type']}
+                field={'subTypes'}
+                initialValue={-2}
+              >
+                <Select
+                  options={transactionOptions(t)}
+                  style={{ width: 150 }}
+                ></Select>
               </Form.Item>
             </Col>
             <Col span={12}>
-              <Form.Item label={t['AgentDetail.search.status']}>
-                <Select options={[]}></Select>
+              <Form.Item
+                label={t['AgentDetail.search.status']}
+                field={'status'}
+                initialValue={-1}
+              >
+                <Select options={statusOptions(t)}></Select>
               </Form.Item>
             </Col>
           </Row>

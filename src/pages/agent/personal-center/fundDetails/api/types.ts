@@ -17,6 +17,7 @@ export interface IAgentChangeRecordRequest {
   status?: number
   current: number
   size: number
+  subTypes?: number
 }
 
 export interface AccountChange {

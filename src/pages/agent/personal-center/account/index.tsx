@@ -1,5 +1,9 @@
 import { Button, Card, Spin, Typography } from '@arco-design/web-react'
-import { IconCustomerService, IconPlus } from '@arco-design/web-react/icon'
+import {
+  IconCustomerService,
+  IconDelete,
+  IconPlus,
+} from '@arco-design/web-react/icon'
 import BindModal from './components/bind'
 import UnbindModal from './components/unbind'
 import RechargeModal from './components/recharge'
@@ -118,6 +122,19 @@ function MyAccount() {
     setWithdrawVisible(false)
   }
 
+  const onDeleteCard = useCallback(async (record, type) => {
+    // 删除银行
+    if (type === 'delete.bank') {
+      setTableRecord(record)
+      setUnbindType('deleteBankCard')
+    }
+    // 删除usdt
+    if (type === 'delete.usdt') {
+      setTableRecord(record)
+      setUnbindType('deleteUSDT')
+    }
+  }, [])
+
   // 渲染账户卡片
   const AccountCardView = () => {
     return (
@@ -200,22 +217,28 @@ function MyAccount() {
               isArray(usdtData) &&
               usdtData.map((item) => {
                 return (
-                  <div className={styles['bank-card-item']} key={item.id}>
-                    <div className={styles['bank-card-message']}>
-                      <img
-                        src={domainFilter(item.protocol)}
-                        alt=""
-                        style={{ width: 30 }}
-                      />
+                  <div className={styles['usdt-card-item']} key={item.id}>
+                    <div className={styles['usdt-card-message']}>
+                      <i className={styles['usdt-icon']} />
                       <span>{item.protocol}</span>
                     </div>
-                    <div className={styles['bank-card-number']}>
+                    <div className={styles['usdt-card-number']}>
                       {item.address}
                     </div>
+                    <Button
+                      icon={<IconDelete />}
+                      type="primary"
+                      status="danger"
+                      size="mini"
+                      className={styles.btn}
+                      onClick={() => onDeleteCard(item, 'delete.usdt')}
+                    >
+                      删除
+                    </Button>
                   </div>
                 )
               })}
-            {usdtData && usdtData?.length <= 1 && (
+            {usdtData && usdtData?.length < 1 && (
               <div
                 className={styles['usdt-card-add']}
                 onClick={() => setBindType('bindUSDT')}
