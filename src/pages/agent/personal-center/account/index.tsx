@@ -158,7 +158,7 @@ function MyAccount() {
               isArray(bankData) &&
               bankData.map((item) => {
                 return (
-                  <div className={styles['bank-card-item']}>
+                  <div className={styles['bank-card-item']} key={item.bankId}>
                     <div className={styles['bank-card-message']}>
                       <img
                         src={domainFilter(item.bankLogo)}
@@ -196,6 +196,25 @@ function MyAccount() {
         <h3>虚拟币地址</h3>
         <div className={styles['usdt-card-list']}>
           <Spin loading={usdtLoading}>
+            {usdtData &&
+              isArray(usdtData) &&
+              usdtData.map((item) => {
+                return (
+                  <div className={styles['bank-card-item']} key={item.id}>
+                    <div className={styles['bank-card-message']}>
+                      <img
+                        src={domainFilter(item.protocol)}
+                        alt=""
+                        style={{ width: 30 }}
+                      />
+                      <span>{item.protocol}</span>
+                    </div>
+                    <div className={styles['bank-card-number']}>
+                      {item.address}
+                    </div>
+                  </div>
+                )
+              })}
             {usdtData && usdtData?.length <= 1 && (
               <div
                 className={styles['usdt-card-add']}
