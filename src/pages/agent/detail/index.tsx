@@ -20,6 +20,8 @@ import {
   GameDataSummaryPanel,
 } from './components'
 import { CommissionData } from './components/CommissionPanel'
+import WithdrawModal from '../recharge-withdraw/withdraw'
+import RechargeModal from '../recharge-withdraw/recharge'
 
 const { Content } = Layout
 
@@ -28,6 +30,8 @@ export default function Page() {
   // const [dashBoredData, setDashBoredData] = useState<DashboardData | null>(null)
   const [messageModalData, setMessageModalData] =
     useState<MessageModalProps | null>()
+  const [withdrawVisible, setWithdrawVisible] = useState(false)
+  const [rechargeVisible, setRechargeVisible] = useState(false)
   // const [isLoading, setIsLoading] = useState(true)
 
   const {
@@ -365,8 +369,8 @@ export default function Page() {
         <TopInfoBar
           historicalRechargeMembers={topBarData.rechargeMembersThisMonth}
           thisMonthActiveMembers={topBarData.activeMembersThisMonth}
-          onRecharge={() => console.log('账户充值')}
-          onWithdraw={() => console.log('余额提现')}
+          onRecharge={() => setRechargeVisible(true)}
+          onWithdraw={() => setWithdrawVisible(true)}
         />
 
         {/* 运营数据和实时播报 */}
@@ -390,6 +394,14 @@ export default function Page() {
           {...messageModalData}
           onSubmitModal={handleModalSubmit}
           onCancelModal={handleModalCancel}
+        />
+        <WithdrawModal
+          visible={withdrawVisible}
+          onCancelModal={() => setWithdrawVisible(false)}
+        />
+        <RechargeModal
+          visible={rechargeVisible}
+          onCancelModal={() => setRechargeVisible(false)}
         />
       </Content>
     </Layout>
