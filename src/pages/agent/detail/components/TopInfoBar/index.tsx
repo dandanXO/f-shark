@@ -104,7 +104,7 @@ const TopInfoBar: React.FC<TopInfoBarProps> = ({
         <Card className={styles.statsCard}>
           <div className={styles.statsContent}>
             <div className={styles.statsItem}>
-              <Text className={styles.statsLabel}>历史充值会员</Text>
+              <Text className={styles.statsLabel}>本月充值会员</Text>
               <Text className={styles.statsValue}>
                 {historicalRechargeMembers}
               </Text>

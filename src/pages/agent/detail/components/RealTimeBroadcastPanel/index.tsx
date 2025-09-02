@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { useRequest } from 'ahooks'
 import {
   Card,
   Typography,
@@ -8,21 +9,59 @@ import {
   Button,
 } from '@arco-design/web-react'
 import styles from './index.module.less'
+import { PanelTitle } from '../shared'
+import {
+  getRealtimeNewMember,
+  getRealtimeRecharge,
+  getRealtimeFirstRecharge,
+} from '../../api'
+import {
+  RealtimeNewMemberRequest,
+  RealtimeNewMemberResponse,
+  RealtimeRechargeRequest,
+} from '../../api/types'
+import { amountFilter } from '@/utils/common'
+import dayjs from 'dayjs'
 
 const { Title } = Typography
 const TabPane = Tabs.TabPane
 
-interface BroadcastData {
-  memberAccount: string
-  domainRemark: string
-  registrationTime: string
+// 新会员注册数据类型
+interface NewMemberData {
+  id?: number
+  promoteLink?: string
+  promoteRemark?: string
+  userName?: string
+}
+
+// 会员充值数据类型
+interface RechargeData {
+  amount: number
+  createTime: number
+  method: number
+  orderId: string
+  status: number
+  userId: number
+  userName: string
+}
+
+// 会员首存数据类型
+interface FirstRechargeData {
+  amount: number
+  createTime: number
+  method: number
+  orderId: string
+  status: number
+  userId: number
+  userName: string
 }
 
 interface RealTimeBroadcastPanelProps {
-  data: {
-    newMemberRegistration: BroadcastData[]
-    memberRecharge: BroadcastData[]
-    memberFirstDeposit: BroadcastData[]
+  // 保留原有的data prop以兼容现有代码
+  data?: {
+    newMemberRegistration: any[]
+    memberRecharge: any[]
+    memberFirstDeposit: any[]
   }
 }
 
@@ -33,59 +72,199 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
   const [currentPage, setCurrentPage] = useState(1)
   const pageSize = 10
 
-  const getTabTitle = (key: string) => {
-    switch (key) {
-      case 'newMemberRegistration':
-        return '新会员注册'
-      case 'memberRecharge':
-        return '会员充值'
-      case 'memberFirstDeposit':
-        return '会员首存'
-      default:
-        return ''
+  // 新会员注册API调用
+  const {
+    data: newMemberData,
+    loading: newMemberLoading,
+    refresh: refreshNewMember,
+  } = useRequest(
+    async () => {
+      const request: RealtimeNewMemberRequest = {
+        current: currentPage,
+        size: pageSize,
+      }
+      const response = await getRealtimeNewMember(request)
+      console.log('新会员注册数据：', response)
+      return response.data
+    },
+    {
+      refreshDeps: [currentPage, activeTab],
+      ready: activeTab === 'newMemberRegistration',
     }
-  }
+  )
 
+  // 会员充值API调用
+  const {
+    data: rechargeData,
+    loading: rechargeLoading,
+    refresh: refreshRecharge,
+  } = useRequest(
+    async () => {
+      const request: RealtimeRechargeRequest = {
+        current: currentPage,
+        size: pageSize,
+      }
+      const response = await getRealtimeRecharge(request)
+      return response.data
+    },
+    {
+      refreshDeps: [currentPage, activeTab],
+      ready: activeTab === 'memberRecharge',
+    }
+  )
+
+  // 会员首存API调用
+  const {
+    data: firstRechargeData,
+    loading: firstRechargeLoading,
+    refresh: refreshFirstRecharge,
+  } = useRequest(
+    async () => {
+      const request: RealtimeRechargeRequest = {
+        current: currentPage,
+        size: pageSize,
+      }
+      const response = await getRealtimeFirstRecharge(request)
+      return response.data
+    },
+    {
+      refreshDeps: [currentPage, activeTab],
+      ready: activeTab === 'memberFirstDeposit',
+    }
+  )
+
+  // 获取当前数据
   const getCurrentData = () => {
     switch (activeTab) {
       case 'newMemberRegistration':
-        return data.newMemberRegistration
+        return newMemberData?.records || []
       case 'memberRecharge':
-        return data.memberRecharge
+        return rechargeData?.records || []
       case 'memberFirstDeposit':
-        return data.memberFirstDeposit
+        return firstRechargeData?.records || []
       default:
         return []
     }
   }
 
-  const columns = [
-    {
-      title: '会员账号',
-      dataIndex: 'memberAccount',
-      key: 'memberAccount',
-      width: 120,
-    },
-    {
-      title: '注册域名备注',
-      dataIndex: 'domainRemark',
-      key: 'domainRemark',
-      width: 150,
-    },
-    {
-      title: '注册时间',
-      dataIndex: 'registrationTime',
-      key: 'registrationTime',
-      width: 180,
-    },
-  ]
+  // 获取当前加载状态
+  const getCurrentLoading = () => {
+    switch (activeTab) {
+      case 'newMemberRegistration':
+        return newMemberLoading
+      case 'memberRecharge':
+        return rechargeLoading
+      case 'memberFirstDeposit':
+        return firstRechargeLoading
+      default:
+        return false
+    }
+  }
+
+  // 获取总数
+  const getTotal = () => {
+    switch (activeTab) {
+      case 'newMemberRegistration':
+        return newMemberData?.total || 0
+      case 'memberRecharge':
+        return rechargeData?.total || 0
+      case 'memberFirstDeposit':
+        return firstRechargeData?.total || 0
+      default:
+        return 0
+    }
+  }
+
+  // 动态列配置
+  const getColumns = () => {
+    const baseColumns = [
+      {
+        title: '会员账号',
+        dataIndex: 'userName',
+        key: 'userName',
+        width: 120,
+      },
+    ]
+
+    switch (activeTab) {
+      case 'newMemberRegistration':
+        return [
+          ...baseColumns,
+          {
+            title: '注册域名备注',
+            dataIndex: 'promoteRemark',
+            key: 'promoteRemark',
+            width: 150,
+          },
+          {
+            title: '注册时间',
+            dataIndex: 'createTime',
+            key: 'createTime',
+            width: 180,
+            render: (value: number) => {
+              return dayjs(value).format('YYYY-MM-DD HH:mm:ss')
+            },
+          },
+        ]
+      case 'memberRecharge':
+        return [
+          ...baseColumns,
+          {
+            title: '充值金额',
+            dataIndex: 'amount',
+            key: 'amount',
+            width: 120,
+            render: (value: number) => {
+              return amountFilter(value)
+            },
+          },
+          {
+            title: '充值时间',
+            dataIndex: 'createTime',
+            key: 'createTime',
+            width: 180,
+            render: (value: number) => {
+              return dayjs(value).format('YYYY-MM-DD HH:mm:ss')
+            },
+          },
+        ]
+      case 'memberFirstDeposit':
+        return [
+          ...baseColumns,
+          {
+            title: '首存金额',
+            dataIndex: 'amount',
+            key: 'amount',
+            width: 120,
+            render: (value: number) => {
+              return amountFilter(value)
+            },
+          },
+          {
+            title: '首存时间',
+            dataIndex: 'createTime',
+            key: 'createTime',
+            width: 180,
+            render: (value: number) => {
+              return dayjs(value).format('YYYY-MM-DD HH:mm:ss')
+            },
+          },
+        ]
+      default:
+        return baseColumns
+    }
+  }
 
   const currentData = getCurrentData()
-  const total = currentData.length
-  const paginatedData = currentData.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  )
+  const total = getTotal()
+  const loading = getCurrentLoading()
+  const columns = getColumns()
+
+  // 处理tab切换
+  const handleTabChange = (key: string) => {
+    setActiveTab(key)
+    setCurrentPage(1) // 切换tab时重置页码
+  }
 
   return (
     <Card
@@ -93,10 +272,10 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
       style={{ marginBottom: 20 }}
     >
       <div className={styles.panelHeader}>
-        <Title level={4}>实时播报</Title>
+        <PanelTitle title="实时播报" />
         <Tabs
           activeTab={activeTab}
-          onChange={setActiveTab}
+          onChange={handleTabChange}
           className={styles.tabSelector}
         >
           <TabPane key="newMemberRegistration" title="新会员注册" />
@@ -108,10 +287,11 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
       <div className={styles.tableContainer}>
         <Table
           columns={columns}
-          data={paginatedData}
+          data={currentData}
           pagination={false}
           size="small"
           className={styles.broadcastTable}
+          loading={loading}
         />
 
         <div className={styles.paginationContainer}>
@@ -121,10 +301,10 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
             pageSize={pageSize}
             onChange={setCurrentPage}
             showTotal={(total, range) => `共${total}条`}
-            showSizeChanger={false}
+            sizeCanChange
             size="small"
           />
-          <span className={styles.pageSizeInfo}>10条/页</span>
+          {/* <span className={styles.pageSizeInfo}>10条/页</span> */}
         </div>
       </div>
     </Card>

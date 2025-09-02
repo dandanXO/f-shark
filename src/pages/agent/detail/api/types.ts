@@ -2,6 +2,9 @@
 export enum MemberManagementAPI {
   MemberManagement = '/agent/statistic/frontPage',
   changeMemberManagementStatus = '/external/agent/promoteLink/changeStatus',
+  RealtimeNewMember = '/agent/promoteLink/domainMembers',
+  RealtimeRecharge = '/agent/user/memberAccountRechargeList',
+  RealtimeFirstRecharge = '/agent/user/memberAccountFirstRechargeList',
 }
 
 export interface DashboardData {
@@ -287,4 +290,89 @@ export interface IGetExportMemberInfoRequest {
    * 推广链接code
    */
   linkCode: string
+}
+
+export interface RealtimeNewMemberRequest {
+  current: number
+  endTime?: number
+  size: number
+  startTime?: number
+  [property: string]: any
+}
+
+export interface RealtimeNewMemberResponse {
+  id?: number
+  /**
+   * 推广链接
+   */
+  promoteLink?: string
+  /**
+   * 推广链接备注
+   */
+  promoteRemark?: string
+  userName?: string
+  [property: string]: any
+}
+
+export interface RealtimeRechargeRequest {
+  current: number
+  size: number
+  [property: string]: any
+}
+
+export interface RealtimeRechargeResponse {
+  /**
+   * 金额
+   */
+  amount: number
+  createTime: number
+  /**
+   * 充值方式
+   */
+  method: number
+  /**
+   * 单号
+   */
+  orderId: string
+  /**
+   * 状态，(0, "待支付"), (1, "支付成功"), (2, "超时撤销"), (3, "会员撤销"), (4, " 补单审核中"), (5, "补单审核通"), (6,
+   * "补单审核未通过"),
+   */
+  status: number
+  /**
+   * 用户id
+   */
+  userId: number
+  /**
+   * 用户名
+   */
+  username: string
+  [property: string]: any
+}
+
+export interface RealtimeFirstRechargeRequest {
+  current: number
+  size: number
+  [property: string]: any
+}
+
+export interface RealtimeFirstRechargeResponse {
+  /**
+   * 金额
+   */
+  amount: number
+  createTime: number
+  /**
+   * 单号
+   */
+  orderId: string
+  /**
+   * 用户id
+   */
+  userId: number
+  /**
+   * 用户名
+   */
+  username: string
+  [property: string]: any
 }

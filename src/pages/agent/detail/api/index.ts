@@ -18,6 +18,9 @@ import {
   IEditSponsoredLinksRequest,
   IEditSponsoredLinksResponse,
   IGetExportMemberInfoRequest,
+  RealtimeNewMemberRequest,
+  RealtimeNewMemberResponse,
+  RealtimeRechargeRequest,
 } from './types'
 import { Result, Records } from '@/service/types'
 
@@ -132,5 +135,39 @@ export function getExportMemberList(
       linkCode: data,
     },
     { responseType: 'blob', file: true }
+  )
+}
+
+/**
+ * 实时新增会员
+ */
+export function getRealtimeNewMember(data: RealtimeNewMemberRequest) {
+  return http.post<Result<Records<RealtimeNewMemberResponse>>>(
+    MemberManagementAPI.RealtimeNewMember,
+    data
+  )
+}
+
+/**
+ * 实时播报会员充值
+ * @param data
+ * @returns
+ */
+export function getRealtimeRecharge(data: RealtimeRechargeRequest) {
+  return http.post<Result<Records<RealtimeNewMemberResponse>>>(
+    MemberManagementAPI.RealtimeRecharge,
+    data
+  )
+}
+
+/**
+ * 实时播报首充会员
+ * @param data
+ * @returns
+ */
+export function getRealtimeFirstRecharge(data: RealtimeRechargeRequest) {
+  return http.post<Result<Records<RealtimeNewMemberResponse>>>(
+    MemberManagementAPI.RealtimeFirstRecharge,
+    data
   )
 }
