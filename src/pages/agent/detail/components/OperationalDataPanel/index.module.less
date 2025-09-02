@@ -1,0 +1,108 @@
+.operationalDataPanel {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  :global(.arco-card-body) {
+    padding: 24px;
+  }
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+
+  :global(.arco-typography) {
+    margin: 0;
+  }
+}
+
+.tabSelector {
+  // 样式已抽离到TabSelector组件
+}
+
+.dataContent {
+  margin-top: 16px;
+}
+
+.dataSection {
+  margin-bottom: 32px;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  .gridPlaceholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin: 12px 0;
+    padding: 8px 0;
+    font-size: 12px;
+    .gridPlaceholderToday {
+      color: #000;
+      margin-bottom: 8px;
+    }
+  }
+
+}
+
+.sectionTitle {
+  margin-bottom: 16px !important;
+  color: #333;
+  font-weight: 600;
+}
+
+.dataGrid {
+  display: flex;
+  // flex-direction: column;
+  gap: 16px;
+}
+
+.dataItem {
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 16px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+  }
+}
+
+.dataLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.dataValues {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.todayValue {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1890ff;
+}
+
+.yesterdayValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+}
+
+.dataLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #999;
+}
