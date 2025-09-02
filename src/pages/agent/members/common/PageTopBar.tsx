@@ -1,15 +1,13 @@
 import React from 'react'
 import { Button, Space } from '@arco-design/web-react'
 import { IconLeft } from '@arco-design/web-react/icon'
-import { useHistory, useLocation, useParams } from 'react-router-dom'
+import { useHistory, useLocation } from 'react-router-dom'
 import Breadcrumbs from './Breadcrumbs'
 
 const PageTopBar: React.FC = () => {
   const history = useHistory()
   const { pathname } = useLocation()
-  const { memberId } = useParams<{ memberId?: string }>()
-
-  const isRoot = pathname === '/agent/members'
+  const isRoot = pathname === '/agent/members' || pathname === '/agent/members/'
 
   return (
     <div style={{ padding: 16 }}>

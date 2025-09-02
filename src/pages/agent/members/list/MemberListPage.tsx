@@ -12,7 +12,6 @@ import {
   Tag,
   Message,
   Checkbox,
-  Grid,
 } from '@arco-design/web-react'
 import { useHistory } from 'react-router-dom'
 import {
@@ -25,25 +24,17 @@ import { IVipLevelList } from '../api/types'
 import MemberDetailModal from '../detail-modal/MemberDetailModal'
 import ProxyModal from '../proxy/ProxyModal'
 import dayjs from '@/utils/timeZone'
-import styles from '../styles/member-list-page.module.less'
-import { setTimeDisplay } from '@/utils/setTimeDisplay'
-const { RangePicker } = DatePicker
-const Option = Select.Option
-const Row = Grid.Row
-const Col = Grid.Col
 
 const MemberListPage: React.FC = () => {
   const history = useHistory()
   const [form] = Form.useForm()
 
-  // 資料/狀態
   const [loading, setLoading] = useState(false)
   const [data, setData] = useState<MemberRow[]>([])
   const [page, setPage] = useState(1)
   const [total, setTotal] = useState(0)
   const [vipLevelList, setVipLevelList] = useState<any>()
 
-  // 詳情彈窗
   const [detailVisible, setDetailVisible] = useState(false)
   const [currentMember, setCurrentMember] = useState<MemberRow | null>(null)
   const [proxyVisible, setProxyVisible] = useState(false)
@@ -89,8 +80,7 @@ const MemberListPage: React.FC = () => {
       setData(res.data?.records)
       setTotal(res.data.total)
     } catch (e) {
-      Message.error('載入失敗')
-      // console.error(e);
+      Message.error('加载失败')
     } finally {
       setLoading(false)
     }
@@ -106,6 +96,7 @@ const MemberListPage: React.FC = () => {
       }))
     )
   })
+
   useEffect(() => {
     form.setFieldsValue({ active: 'all', vip: 'all' })
     getVipLevelList()
@@ -119,21 +110,21 @@ const MemberListPage: React.FC = () => {
 
   const columns = [
     {
-      title: '註冊時間',
+      title: '注册时间',
       dataIndex: 'createTime',
       render: (timeStamp) => {
         return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
       },
     },
     {
-      title: '最近登入時間',
+      title: '最近登录时间',
       dataIndex: 'loginTime',
       render: (timeStamp) => {
         return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
       },
     },
     {
-      title: '會員帳號',
+      title: '会员账号',
       dataIndex: 'userName',
       render: (_: any, r: MemberRow) => (
         <a
@@ -148,35 +139,35 @@ const MemberListPage: React.FC = () => {
         </a>
       ),
     },
-    { title: 'VIP等級', dataIndex: 'vipLevel' },
+    { title: 'VIP等级', dataIndex: 'vipLevel' },
     {
-      title: '有效會員',
+      title: '有效会员',
       dataIndex: 'vipLevel',
       render: (level) => {
         if (level > 0) return <Tag color="red">有效</Tag>
-        else return <Tag color="green">無效</Tag>
+        else return <Tag color="green">无效</Tag>
       },
     },
     {
-      title: '首充金額',
+      title: '首充金额',
       dataIndex: 'firstRechargeAmount',
       sorter: (a: MemberRow, b: MemberRow) =>
         a.firstRechargeAmount - b.firstRechargeAmount,
     },
     {
-      title: '充值金額',
+      title: '充值金额',
       dataIndex: 'rechargeAmount',
       sorter: (a: MemberRow, b: MemberRow) =>
         a.rechargeAmount - b.rechargeAmount,
     },
     {
-      title: '代充金額',
+      title: '代充金额',
       dataIndex: 'insteadRechargeAmount',
       sorter: (a: MemberRow, b: MemberRow) =>
         a.insteadRechargeAmount - b.insteadRechargeAmount,
     },
     {
-      title: '輸贏',
+      title: '输赢',
       dataIndex: 'profit',
       sorter: (a: MemberRow, b: MemberRow) => a.profit - b.profit,
     },
@@ -185,7 +176,7 @@ const MemberListPage: React.FC = () => {
       render: (_: any, r: MemberRow) => (
         <Space>
           <Button type={'outline'} onClick={() => openDetail(r)}>
-            詳情
+            详情
           </Button>
           <Button
             type={'outline'}
@@ -210,7 +201,7 @@ const MemberListPage: React.FC = () => {
         size="small"
       >
         <Form.Item
-          label="數據時間段"
+          label="数据时间段"
           field="range"
           initialValue={defaultRangePickerValue}
         >
@@ -220,8 +211,8 @@ const MemberListPage: React.FC = () => {
         <Form.Item>
           <Form.Item field="searchType" noStyle initialValue="createTime">
             <Select style={{ width: 140 }}>
-              <Select.Option value="createTime">會員註冊時間</Select.Option>
-              <Select.Option value="loginTime">會員登入時間</Select.Option>
+              <Select.Option value="createTime">会员注册时间</Select.Option>
+              <Select.Option value="loginTime">会员登录时间</Select.Option>
             </Select>
           </Form.Item>
           <span style={{ margin: '0 8px' }} />
@@ -234,26 +225,26 @@ const MemberListPage: React.FC = () => {
           </Form.Item>
         </Form.Item>
 
-        <Form.Item label="有效會員" field="active" initialValue="all">
+        <Form.Item label="有效会员" field="active" initialValue="all">
           <Select style={{ width: 120 }}>
             <Select.Option value="all">全部</Select.Option>
             <Select.Option value={true}>有效</Select.Option>
-            <Select.Option value={false}>無效</Select.Option>
+            <Select.Option value={false}>无效</Select.Option>
           </Select>
         </Form.Item>
 
-        <Form.Item label="VIP等級" field="vipLevel" initialValue="all">
+        <Form.Item label="VIP等级" field="vipLevel" initialValue="all">
           <Select style={{ width: 120 }} options={vipLevelList}>
             <Select.Option value="all">全部</Select.Option>
           </Select>
         </Form.Item>
 
-        <Form.Item label="會員帳號" field="account">
-          <Input placeholder="輸入帳號" allowClear style={{ width: 140 }} />
+        <Form.Item label="会员账号" field="account">
+          <Input placeholder="输入账号" allowClear style={{ width: 140 }} />
         </Form.Item>
 
         <Form.Item field="fuzzy">
-          <Checkbox>模糊搜尋</Checkbox>
+          <Checkbox>模糊搜索</Checkbox>
         </Form.Item>
 
         <Form.Item>
@@ -265,7 +256,7 @@ const MemberListPage: React.FC = () => {
                 load(1)
               }}
             >
-              查詢
+              查询
             </Button>
           </Space>
         </Form.Item>
@@ -281,6 +272,9 @@ const MemberListPage: React.FC = () => {
           pageSize: DEFAULT_PAGE_SIZE,
           total,
           showTotal: true,
+          sizeCanChange: true,
+          pageSizeChangeResetCurrent: true,
+          showJumper: true,
           onChange: (p) => {
             setPage(p)
             load(p)

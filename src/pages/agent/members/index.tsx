@@ -42,7 +42,6 @@ const MembersModule: React.FC = () => {
           exact
           path={`${path}/:memberId/games/:gameId/orders`}
           render={(props) => (
-            // 依 memberId / gameId / query 變動強制 remount
             <GameOrdersPage
               key={`${props.match.params.memberId}-${
                 props.match.params.gameId

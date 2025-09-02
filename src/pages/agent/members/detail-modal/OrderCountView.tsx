@@ -24,12 +24,12 @@ const OrderCountView: React.FC<Props> = ({ userId, defaultRange }) => {
   }
 
   useEffect(() => {
-    load() /* eslint-disable-line */
+    load()
   }, [userId])
 
   const columns = [
-    { title: '遊戲名稱', dataIndex: 'gameName' },
-    { title: '下注單數', dataIndex: 'betCount' },
+    { title: '游戏名称', dataIndex: 'gameName' },
+    { title: '下注单数', dataIndex: 'betCount' },
   ]
 
   return (

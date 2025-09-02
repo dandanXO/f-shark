@@ -31,19 +31,19 @@ export interface ProxyRecord {
   amount: number
   orderNo: string
   remark?: string
-  status: '成功' | '失敗'
+  status: '成功' | '失败'
 }
 export interface WithdrawRecord {
   id: string
   time: string
   amount: number
-  status: '成功' | '失敗'
+  status: '成功' | '失败'
 }
 export interface RechargeRecord {
   id: string
   time: string
   amount: number
-  status: '成功' | '失敗'
+  status: '成功' | '失败'
 }
 export interface WinLossDetailRow {
   time: string
@@ -76,20 +76,18 @@ export interface GameOrderRow {
 export type Pager = { page: number; pageSize: number; total: number }
 export const DEFAULT_PAGE_SIZE = 10
 
-// 代充彈窗相關
-
 export interface ProxyQuota {
-  balance: number // 代充餘額
-  credit: number // 额度金
-  currency: string // 幣別顯示
-  expireAt: string // 逾期時間
+  balance: number
+  credit: number
+  currency: string
+  expireAt: string
 }
 
 export interface ProxySubmitPayload {
   opType: ProxyOperationType
-  accounts: string[] // 可批量
-  amount: number // 金額
-  fee?: number // 手續費（金額）
+  accounts: string[]
+  amount: number
+  fee?: number
   remark?: string
 }
 

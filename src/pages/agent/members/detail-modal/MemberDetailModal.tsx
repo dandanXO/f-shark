@@ -17,12 +17,12 @@ import OrderCountView from './OrderCountView'
 type Props = { visible: boolean; onClose: () => void; member: MemberRow | null }
 
 const TITLE_MAP: Record<DetailView, string> = {
-  overview: '會員詳情',
-  proxy: '代充記錄',
-  withdraw: '提現記錄',
-  recharge: '充值記錄',
-  winloss: '會員輸贏詳情',
-  orderCount: '下注單數',
+  overview: '会员详情',
+  proxy: '代充记录',
+  withdraw: '提现记录',
+  recharge: '充值记录',
+  winloss: '会员输赢详情',
+  orderCount: '下注单数',
 }
 
 const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
@@ -46,29 +46,29 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const range = defaultRangePickerValue as [any, any]
 
   const overviewItems = [
-    { label: '首存金額', value: overview?.firstRechargeAmount ?? 0 },
-    { label: '輸贏', value: overview?.profitAmount ?? 0, link: 'winloss' },
+    { label: '首存金额', value: overview?.firstRechargeAmount ?? 0 },
+    { label: '输赢', value: overview?.profitAmount ?? 0, link: 'winloss' },
     {
-      label: '代充金額',
+      label: '代充金额',
       value: overview?.insteadRechargeAmount ?? 0,
       link: 'proxy',
     },
     {
-      label: '充值金額',
+      label: '充值金额',
       value: overview?.rechargeAmount ?? 0,
       link: 'recharge',
     },
     {
-      label: '提現金額',
+      label: '提现金额',
       value: overview?.withdrawAmount ?? 0,
       link: 'withdraw',
     },
-    { label: '紅利', value: overview?.dividend ?? 0 },
+    { label: '红利', value: overview?.dividend ?? 0 },
     { label: '返水', value: overview?.rebate ?? 0 },
-    { label: '投注金額', value: overview?.betAmount ?? 0, link: 'winloss' },
-    { label: '下注單數', value: overview?.betCount ?? 0, link: 'orderCount' },
-    { label: '註冊設備', value: overview?.device ?? '—' },
-    { label: '註冊域名備註', value: overview?.linkRemark ?? '—' },
+    { label: '投注金额', value: overview?.betAmount ?? 0, link: 'winloss' },
+    { label: '下注单数', value: overview?.betCount ?? 0, link: 'orderCount' },
+    { label: '注册设备', value: overview?.device ?? '—' },
+    { label: '注册域名备注', value: overview?.linkRemark ?? '—' },
   ]
 
   return (

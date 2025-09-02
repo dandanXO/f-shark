@@ -23,20 +23,19 @@ const { Text } = Typography
 type Props = {
   visible: boolean
   onClose: () => void
-  member?: MemberRow | null // 單會員時可帶入預設帳號
+  member?: MemberRow | null
 }
 
 const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const [loading, setLoading] = useState(false)
   const [form] = Form.useForm()
-  const [proxyBalance, setProxyBalance] = useState()
+  const [proxyBalance, setProxyBalance] = useState<any>()
 
-  // 預設帶入會員帳號
   useEffect(() => {
     if (!visible) return
     form.resetFields()
     form.setFieldsValue({
-      opType: '代充',
+      opType: '1',
       accounts: member?.account ? member.account : undefined,
     })
     ;(async () => {
@@ -55,17 +54,16 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
     return (
       <>
         <div>
-          <Text>賬號代充餘額：</Text>
+          <Text>账号代充余额：</Text>
           <Text>{amountFilter(proxyBalance.balance)}¥</Text>
         </div>
         <div>
-          <Text>體驗金：</Text>
+          <Text>体验金：</Text>
           <Text>{amountFilter(proxyBalance.trailFee)}¥</Text>
         </div>
         <div>
-          <Text>逾期時間：</Text>
+          <Text>到期时间：</Text>
           <Text>
-            {' '}
             {dayjs(proxyBalance.expirationTime).format('YYYY-MM-DD HH-mm-ss')}
           </Text>
         </div>
@@ -75,16 +73,16 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
 
   const handleSubmit = async () => {
     const values = await form.validate()
-    console.log('handleSubmit', values)
+    const accounts = normalizeAccounts(values.account)
     const params = {
       rechargeType: Number(values.opType),
-      userNames: [values.account],
+      userNames: accounts,
       amount: values.amount,
       remark: values.remark,
       turnoverMultiple: values.turnoverMultiple,
     }
     if (params.userNames.length === 0) {
-      Message.warning('請輸入至少一個會員帳號')
+      Message.warning('请输入至少一个会员账号')
       return
     }
 
@@ -94,7 +92,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
       Message.success('提交成功')
       onClose()
     } catch (e) {
-      Message.error('提交失敗')
+      Message.error('提交失败')
     } finally {
       setLoading(false)
     }
@@ -110,7 +108,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         <Space>
           <Button onClick={onClose}>取消</Button>
           <Button type="primary" loading={loading} onClick={handleSubmit}>
-            確認
+            确认
           </Button>
         </Space>
       }
@@ -124,41 +122,41 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         initialValues={{ opType: '1' }}
         wrapperCol={{ span: 24 }}
       >
-        <Form.Item label="操作類型" field="opType" rules={[{ required: true }]}>
-          <Select placeholder="請選擇">
+        <Form.Item label="操作类型" field="opType" rules={[{ required: true }]}>
+          <Select placeholder="请选择">
             <Option value="1">代充</Option>
-            <Option value="2">體驗金</Option>
+            <Option value="2">体验金</Option>
           </Select>
         </Form.Item>
 
         <Form.Item
-          label="會員帳號"
+          label="会员账号"
           field="account"
-          rules={[{ required: true, message: '請輸入會員帳號' }]}
-          extra="可批量輸入，多個帳號以逗號、空白或換行分隔"
+          rules={[{ required: true, message: '请输入会员账号' }]}
+          extra="可批量输入，多个账号以逗号、空格或换行分隔"
         >
           <Input.TextArea
-            placeholder="請輸入會員帳號，可批量輸入：多個會員請以逗號、空白、或換行分隔"
+            placeholder="请输入会员账号，可批量输入：多个会员请以逗号、空格、或换行分隔"
             autoSize={{ minRows: 3, maxRows: 6 }}
           />
         </Form.Item>
 
         <Form.Item
-          label="代充金額"
+          label="代充金额"
           field="amount"
           rules={[
-            { required: true, message: '請輸入代充金額' },
+            { required: true, message: '请输入代充金额' },
             {
               validator: (value, cb) => {
                 const v = Number(value)
-                if (!Number.isFinite(v) || v <= 0) return cb('金額需為正數')
+                if (!Number.isFinite(v) || v <= 0) return cb('金额需为正数')
                 cb()
               },
             },
           ]}
         >
           <InputNumber
-            placeholder="僅支援輸入數字"
+            placeholder="仅支持输入数字"
             min={1}
             precision={0}
             style={{ width: '100%' }}
@@ -168,7 +166,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         <Form.Item
           label="流水"
           field="turnoverMultiple"
-          tooltip="可選，整數或小數；為方便先簡化為金額（不是百分比）"
+          tooltip="可选，整数或小数；示例：10"
         >
           <InputNumber
             placeholder="例如 10"
@@ -178,12 +176,12 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         </Form.Item>
 
         <Form.Item
-          label="備註信息"
+          label="备注信息"
           field="remark"
-          rules={[{ maxLength: 20, message: '最多 20 個字' }]}
+          rules={[{ maxLength: 20, message: '最多 20 个字' }]}
         >
           <Input.TextArea
-            placeholder="最多 20 個字"
+            placeholder="最多 20 个字"
             autoSize={{ minRows: 2, maxRows: 4 }}
           />
         </Form.Item>
@@ -194,7 +192,6 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
 
 export default ProxyModal
 
-/* utils */
 function normalizeAccounts(raw?: string): string[] {
   if (!raw) return []
   return raw

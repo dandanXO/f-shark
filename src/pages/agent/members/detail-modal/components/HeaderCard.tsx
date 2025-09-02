@@ -24,31 +24,31 @@ const HeaderCard: React.FC<Props> = ({ overview, member, onOpenProxy }) => {
     <div className={styles.headerCard}>
       <div className={styles.headerMeta}>
         <div>
-          會員帳號：<b>{overview?.userName}</b>
+          会员账号：<b>{overview?.userName}</b>
         </div>
         <div>
-          註冊時間：
+          注册时间：
           {overview?.createTime
             ? dayjs(overview.createTime).format('YYYY-MM-DD HH:mm:ss')
             : '—'}
         </div>
         <div>
-          最近登入：
+          最近登录：
           {overview?.loginTime
             ? dayjs(overview.loginTime).format('YYYY-MM-DD HH:mm:ss')
             : '—'}
         </div>
         <div>
           {member?.vipLevel > 0 ? (
-            <Text style={{ color: '#0a0', marginRight: 12 }}>✓ 有效會員</Text>
+            <Text style={{ color: '#0a0', marginRight: 12 }}>✓ 有效会员</Text>
           ) : (
-            'X 無效會員'
+            'X 无效会员'
           )}
-          <Text style={{ color: '#0a0', marginRight: 12 }}>✓ 綁定銀行卡</Text>
+          <Text style={{ color: '#0a0', marginRight: 12 }}>✓ 绑定银行卡</Text>
           {member?.telephone > 0 ? (
-            <Text style={{ color: '#0a0' }}>✓ 已綁定手機號</Text>
+            <Text style={{ color: '#0a0' }}>✓ 已绑定手机号</Text>
           ) : (
-            'X 無綁定手機號'
+            'X 无绑定手机号'
           )}
         </div>
       </div>

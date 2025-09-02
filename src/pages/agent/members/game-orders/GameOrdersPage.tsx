@@ -1,23 +1,10 @@
-import React, { useEffect, useState } from 'react'
-import {
-  Button,
-  DatePicker,
-  Form,
-  Space,
-  Table,
-  Typography,
-} from '@arco-design/web-react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { Form, Table, Typography } from '@arco-design/web-react'
 import { useParams, useLocation } from 'react-router-dom'
-import {
-  DEFAULT_PAGE_SIZE,
-  GameOrderRow,
-  defaultRangePickerValue,
-} from '../constants'
+import { DEFAULT_PAGE_SIZE, GameOrderRow, gameTypeOptions } from '../constants'
 import { getBetSingleList } from '@/pages/agent/members/member-detail/betting-detail/api/'
 import dayjs from '@/utils/timeZone'
-import { gameTypeOptions } from '../constants'
 
-const { RangePicker } = DatePicker
 const { Text } = Typography
 
 const GameOrdersPage: React.FC = () => {
@@ -25,60 +12,66 @@ const GameOrdersPage: React.FC = () => {
     memberId: string
     gameId: string
   }>()
-
   const location = useLocation()
   const searchParams = new URLSearchParams(location.search)
   const userName = searchParams.get('userName') || ''
-  const startTs = searchParams.get('startTs') || ''
-  const endTs = searchParams.get('endTs') || ''
+  const startTsQ = searchParams.get('startTs')
+  const endTsQ = searchParams.get('endTs')
 
   const [form] = Form.useForm()
   const [loading, setLoading] = useState(false)
   const [rows, setRows] = useState<GameOrderRow[]>([])
   const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [total, setTotal] = useState(0)
+  const { startTs, endTs } = useMemo(() => {
+    let start = startTsQ
+      ? Number(startTsQ)
+      : dayjs().subtract(89, 'day').startOf('day').valueOf()
+    let end = endTsQ ? Number(endTsQ) : dayjs().endOf('day').valueOf()
+    return { startTs: start, endTs: end }
+  }, [startTsQ, endTsQ])
 
-  const load = async (p = page) => {
+  const load = async (p = page, ps = pageSize) => {
     setLoading(true)
-    const v = form.getFieldsValue()
-    const res = await getBetSingleList({
-      gameId: Number(gameId),
-      memberUserId: Number(memberId),
-      statisticBegin: Number(dayjs(+startTs).format('YYYYMMDD')),
-      statisticEnd: Number(dayjs(+endTs).format('YYYYMMDD')),
-      current: p,
-      size: 10,
-    })
-    setRows(res.data.records)
-    setTotal(res.data.total)
-    setLoading(false)
+    try {
+      const res = await getBetSingleList({
+        gameId: Number(gameId),
+        memberUserId: Number(memberId),
+        statisticBegin: Number(dayjs(startTs).format('YYYYMMDD')),
+        statisticEnd: Number(dayjs(endTs).format('YYYYMMDD')),
+        current: p,
+        size: ps,
+      })
+      setRows(res?.data?.records ?? [])
+      setTotal(res?.data?.total ?? 0)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
     setPage(1)
-    load(1)
-  }, [])
+    load(1, pageSize)
+  }, [memberId, gameId, startTs, endTs])
 
   const columns = [
     {
-      title: '投注時間',
+      title: '投注时间',
       dataIndex: 'transactionTime',
-      render: (timeStamp) => {
-        return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
-      },
+      render: (ts: number) => dayjs(ts).format('YYYY-MM-DD HH:mm:ss'),
     },
-    { title: '投注單號', dataIndex: 'transactionId' },
+    { title: '投注单号', dataIndex: 'transactionId' },
     {
-      title: '遊戲類型',
+      title: '游戏类型',
       dataIndex: 'gameType',
-      render: (gameId) => {
-        return gameTypeOptions()?.find((item) => item.value === gameId)?.label
-      },
+      render: (gid: number) =>
+        gameTypeOptions()?.find((it) => it.value === gid)?.label,
     },
-    { title: '下注金額', dataIndex: 'betAmount' },
-    { title: '派彩金額', dataIndex: 'settleAmount' },
+    { title: '下注金额', dataIndex: 'betAmount' },
+    { title: '派奖金额', dataIndex: 'settleAmount' },
     {
-      title: '輸贏',
+      title: '输赢',
       dataIndex: 'settlementProfit',
       render: (v: number) => (
         <Text style={{ color: v < 0 ? '#0a0' : v > 0 ? '#a00' : 'inherit' }}>
@@ -91,27 +84,34 @@ const GameOrdersPage: React.FC = () => {
   return (
     <>
       <div style={{ marginBottom: 8 }}>
-        <Text>會員帳號：</Text>
+        <Text>会员账号：</Text>
         <Text type="secondary">{userName}</Text>
       </div>
 
-      <div>
-        數據時間段：{dayjs(Number(startTs)).format('YYYY-MM-DD HH:mm:ss')}~
-        {dayjs(Number(endTs)).format('YYYY-MM-DD HH:mm:ss')}
+      <div style={{ marginBottom: 12 }}>
+        数据时间段：{dayjs(startTs).format('YYYY-MM-DD HH:mm:ss')} ~{' '}
+        {dayjs(endTs).format('YYYY-MM-DD HH:mm:ss')}
       </div>
 
       <Table
-        rowKey="orderNo"
+        rowKey="transactionId"
         loading={loading}
         columns={columns as any}
         data={rows}
         pagination={{
           current: page,
-          pageSize: DEFAULT_PAGE_SIZE,
+          pageSize,
           total,
-          onChange: (p) => {
+          showTotal: true,
+          sizeCanChange: true,
+          pageSizeChangeResetCurrent: true,
+          showJumper: true,
+          onChange: (nextPage, nextPageSize) => {
+            const p = nextPage
+            const ps = nextPageSize ?? pageSize
             setPage(p)
-            load(p)
+            setPageSize(ps)
+            load(p, ps)
           },
         }}
       />

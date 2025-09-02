@@ -6,18 +6,16 @@ export default function Breadcrumbs() {
   const { pathname } = useLocation()
   const { memberId } = useParams()
 
-  const items: Array<{ label: string; to?: string }> = [
-    { label: '會員管理', to: '/agent/members' },
-  ]
+  const items: Array<{ label: string; to?: string }> = [{ label: '会员管理' }]
 
   if (pathname.includes('/games')) {
     items.push({
-      label: '遊戲輸贏明細',
+      label: '游戏输赢明细',
       to: memberId ? `/agent/members/${memberId}/games` : undefined,
     })
   }
   if (pathname.includes('/orders')) {
-    items.push({ label: '指定遊戲' })
+    items.push({ label: '指定游戏' })
   }
 
   return (

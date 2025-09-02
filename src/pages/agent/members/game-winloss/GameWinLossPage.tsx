@@ -25,9 +25,8 @@ const GameWinLossPage: React.FC = () => {
   const [form] = Form.useForm()
   const [loading, setLoading] = useState(false)
   const [rows, setRows] = useState<GameSummaryRow[]>([])
-  const [activeKey, setActiveKey] = useState<string | null>(null) // 今日/昨日/本月/上月 高亮
+  const [activeKey, setActiveKey] = useState<string | null>(null)
 
-  // ---- 快捷日期區間 ----
   const ranges: Record<string, [Dayjs, Dayjs]> = {
     today: [dayjs().startOf('day'), dayjs().endOf('day')],
     yesterday: [
@@ -66,11 +65,10 @@ const GameWinLossPage: React.FC = () => {
     const range = v.range as [any, any] | undefined
     let [start, end] = range || []
 
-    // 沒選時間 → 預設近 90 天
     if (!start || !end) {
       start = dayjs().subtract(89, 'day').startOf('day')
       end = dayjs().endOf('day')
-      form.setFieldsValue({ range: [start, end] }) // 同步到表單
+      form.setFieldsValue({ range: [start, end] })
     }
 
     try {
@@ -82,21 +80,17 @@ const GameWinLossPage: React.FC = () => {
         size: 50,
       })
       setRows(res.data ?? [])
-
-      // 更新快捷鍵高亮
       syncActiveKeyByRange([start, end])
     } finally {
       setLoading(false)
     }
   }
 
-  // 進頁：預設今日
   useEffect(() => {
     const today = ranges.today
     form.setFieldsValue({ range: today })
     setActiveKey('today')
     load()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [memberId])
 
   const setRangeAndSearch = (key: keyof typeof ranges) => {
@@ -108,19 +102,17 @@ const GameWinLossPage: React.FC = () => {
 
   const onRangeChange = (val: [Dayjs, Dayjs] | null) => {
     syncActiveKeyByRange(val || null)
-    // 選到就查；清空也會觸發 load 進行清空
     load()
   }
 
   const columns = [
     {
-      title: '遊戲名稱',
+      title: '游戏名称',
       dataIndex: 'gameName',
       render: (_: any, r: GameSummaryRow) => (
         <a
           style={{ cursor: 'pointer', color: '#165dff' }}
           onClick={() => {
-            // 取目前表單的 range；若沒選，補近 90 天
             const v = form.getFieldsValue()
             let [start, end] = (v.range || []) as any[]
 
@@ -129,12 +121,11 @@ const GameWinLossPage: React.FC = () => {
               end = dayjs().endOf('day')
             }
 
-            // 用毫秒時間戳帶過去（更通用）
             const startTs = dayjs(start).startOf('day').valueOf()
             const endTs = dayjs(end).endOf('day').valueOf()
 
             const qs = new URLSearchParams({
-              userName, // 你原本也會帶
+              userName,
               startTs: String(startTs),
               endTs: String(endTs),
             })
@@ -150,10 +141,10 @@ const GameWinLossPage: React.FC = () => {
         </a>
       ),
     },
-    { title: '投注金額', dataIndex: 'validBetAmount' },
-    { title: '派彩金額', dataIndex: 'settlementAmount' },
+    { title: '投注金额', dataIndex: 'validBetAmount' },
+    { title: '派奖金额', dataIndex: 'settlementAmount' },
     {
-      title: '輸贏',
+      title: '输赢',
       dataIndex: 'profit',
       render: (v: number) => (
         <Text style={{ color: v < 0 ? '#0a0' : v > 0 ? '#a00' : 'inherit' }}>
@@ -166,12 +157,12 @@ const GameWinLossPage: React.FC = () => {
   return (
     <>
       <div style={{ marginBottom: 8 }}>
-        <Text>會員帳號：</Text>
+        <Text>会员账号：</Text>
         <Text type="secondary">{userName}</Text>
       </div>
 
       <Form form={form} layout="inline" style={{ marginBottom: 12 }}>
-        <Form.Item label="投注時間" field="range">
+        <Form.Item label="投注时间" field="range">
           <RangePicker
             allowClear
             style={{ width: 260 }}
@@ -183,7 +174,7 @@ const GameWinLossPage: React.FC = () => {
         <Form.Item>
           <Space>
             <Button type="primary" onClick={() => load()}>
-              查詢
+              查询
             </Button>
             <Button
               type={activeKey === 'today' ? 'primary' : 'default'}
@@ -229,7 +220,7 @@ const GameWinLossPage: React.FC = () => {
           return (
             <Table.Summary>
               <Table.Summary.Row>
-                <Table.Summary.Cell index={0}>匯總</Table.Summary.Cell>
+                <Table.Summary.Cell index={0}>汇总</Table.Summary.Cell>
                 <Table.Summary.Cell index={1}>{sumBet}</Table.Summary.Cell>
                 <Table.Summary.Cell index={2}>{sumSettle}</Table.Summary.Cell>
                 <Table.Summary.Cell index={3}>

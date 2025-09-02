@@ -13,46 +13,49 @@ const WinLossView: React.FC<Props> = ({ userId, defaultRange }) => {
   const [loading, setLoading] = useState(false)
   const [rows, setRows] = useState<any[]>([])
   const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [total, setTotal] = useState(0)
 
-  const load = async (p = page) => {
+  const load = async (p = page, ps = pageSize) => {
     setLoading(true)
-    const [start, end] = defaultRange
-    const res = await getOrders({
-      current: p,
-      size: DEFAULT_PAGE_SIZE,
-      userId,
-      startTime: start.valueOf(),
-      endTime: end.valueOf(),
-      searchTimeType: 1,
-    })
-    setRows(res?.data?.records ?? [])
-    setTotal(res?.data?.total ?? 0)
-    setLoading(false)
+    try {
+      const [start, end] = defaultRange
+      const res = await getOrders({
+        current: p,
+        size: ps,
+        userId,
+        startTime: start.valueOf(),
+        endTime: end.valueOf(),
+        searchTimeType: 1,
+      })
+      setRows(res?.data?.records ?? [])
+      setTotal(res?.data?.total ?? 0)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
     setPage(1)
-    load(1) /* eslint-disable-line */
-  }, [userId])
+    load(1, pageSize)
+  }, [userId, defaultRange])
 
   const columns = [
     {
-      title: '投注時間',
+      title: '投注时间',
       dataIndex: 'transactionTime',
       render: (v: string) => dayjs(v).format('YYYY-MM-DD HH:mm:ss'),
     },
     {
-      title: '遊戲類型',
+      title: '游戏类型',
       dataIndex: 'gameType',
-      render: (gameId) => {
-        return gameTypeOptions()?.find((item) => item.value === gameId)?.label
-      },
+      render: (gameId: any) =>
+        gameTypeOptions()?.find((item: any) => item.value === gameId)?.label,
     },
-    { title: '投注金額', dataIndex: 'betAmount' },
+    { title: '投注金额', dataIndex: 'betAmount' },
     { title: '有效注金', dataIndex: 'validBetAmount' },
     {
-      title: '輸贏',
+      title: '输赢',
       dataIndex: 'settlementProfit',
       render: (v: number) => (
         <Text style={{ color: v < 0 ? '#0a0' : v > 0 ? '#a00' : undefined }}>
@@ -64,20 +67,30 @@ const WinLossView: React.FC<Props> = ({ userId, defaultRange }) => {
 
   return (
     <Table
-      rowKey={(r) => `${r.transactionTime}-${r.gameType}-${r.betAmount}`}
+      rowKey={(r) =>
+        r.id ?? `${r.transactionTime}-${r.gameType}-${r.betAmount}`
+      }
       loading={loading}
       columns={columns as any}
       data={rows}
       pagination={{
         current: page,
-        pageSize: DEFAULT_PAGE_SIZE,
+        pageSize,
         total,
-        onChange: (p) => {
+        showTotal: true,
+        sizeCanChange: true,
+        pageSizeChangeResetCurrent: true,
+        showJumper: true,
+        onChange: (nextPage, nextPageSize) => {
+          const p = nextPage
+          const ps = nextPageSize ?? pageSize
           setPage(p)
-          load(p)
+          setPageSize(ps)
+          load(p, ps)
         },
       }}
     />
   )
 }
+
 export default WinLossView
