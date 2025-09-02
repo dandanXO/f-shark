@@ -53,6 +53,13 @@ const CommissionPanel: React.FC<CommissionPanelProps> = ({ data }) => {
         title="本月会员佣金"
         showInfoIcon={true}
         className={styles.panelHeader}
+        tooltipContent={`本月佣金帮助
+1.总盈利：本账号时间段内的投注输赢金额；
+2.净盈利：公司输赢-成本（红利+平台费+ 存提手续费+上月抵扣）；
+3.代理佣金=净盈利*佣金比例-反水
+4.预计会员佣金：当前账号下级会员投注亏损产生的佣金；当会员佣金为负或为0时，佣金比例显示为100%；
+5.每月1日-5日进行上月的总佣金结算
+6.红色正数代表公司盈利，绿色负数代表公司成本。`}
       />
 
       {/* 数据网格：4列2行 */}

@@ -121,7 +121,20 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
   return (
     <Card className={styles.operationalDataPanel} style={{ marginBottom: 20 }}>
       <div className={styles.panelHeader}>
-        <PanelTitle title="运营数据" showInfoIcon />
+        <PanelTitle
+          title="运营数据"
+          showInfoIcon
+          tooltipContent={`运营数据帮助
+1.总盈利：本账号时间段内的投注输赢金额；
+2.下注会员数：时间段内有投注行为的会员数；
+3.下注金额：会员真实下注包含已取消、和局、无效、有效订单数量；
+4.首存会员数：第一次充值的会员数，包括充值和代充；
+5.首存金额：时间段内会员第一次充值的总金额，包括充值和代充；
+6.充值会员数：只统计会员自己充值的人数；
+7.充值金额：只统计会员自己充值的金额；
+8.代充会员数：只统计会员通过代理代充渠道的人数；
+9.代充金额：只统计会员通过代理代充渠道的充值金额；`}
+        />
         <TabSelector
           activeTab={activeTab}
           onChange={setActiveTab}
