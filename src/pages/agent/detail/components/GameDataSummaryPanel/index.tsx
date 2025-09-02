@@ -1,9 +1,17 @@
 import React, { useState } from 'react'
 import { Card, Typography, Tabs, Table, Button } from '@arco-design/web-react'
 import styles from './index.module.less'
+import { PanelTitle } from '../shared'
+import { amountFilter } from '@/utils/common'
 
 const { Title } = Typography
 const TabPane = Tabs.TabPane
+
+enum TabKey {
+  TODAY = 'today',
+  YESTERDAY = 'yesterday',
+  THIS_MONTH = 'thisMonth',
+}
 
 interface GameData {
   name: string
@@ -22,26 +30,19 @@ interface GameDataSummaryPanelProps {
 const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
   data,
 }) => {
-  const [activeTab, setActiveTab] = useState('today')
+  const [activeTab, setActiveTab] = useState(TabKey.TODAY)
 
   const getCurrentData = () => {
     switch (activeTab) {
-      case 'today':
+      case TabKey.TODAY:
         return data.today
-      case 'yesterday':
+      case TabKey.YESTERDAY:
         return data.yesterday
-      case 'thisMonth':
+      case TabKey.THIS_MONTH:
         return data.thisMonth
       default:
         return []
     }
-  }
-
-  const formatNumber = (num: number) => {
-    if (num >= 0) {
-      return `+${num.toLocaleString()}`
-    }
-    return num.toLocaleString()
   }
 
   const getNumberColor = (num: number) => {
@@ -54,14 +55,13 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
       dataIndex: 'name',
       key: 'name',
       width: 120,
-      fixed: 'left',
+      fixed: 'left' as const,
     },
     ...getCurrentData().map((game, index) => ({
       title: game.name,
       dataIndex: `game_${index}`,
       key: `game_${index}`,
       width: 120,
-      render: () => null,
     })),
   ]
 
@@ -70,7 +70,7 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
       key: 'validBet',
       name: '有效投注',
       ...getCurrentData().reduce((acc, game, index) => {
-        acc[`game_${index}`] = game.validBet.toLocaleString()
+        acc[`game_${index}`] = amountFilter(game.validBet)
         return acc
       }, {} as any),
     },
@@ -80,7 +80,7 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
       ...getCurrentData().reduce((acc, game, index) => {
         acc[`game_${index}`] = (
           <span style={{ color: getNumberColor(game.platformWinLoss) }}>
-            {formatNumber(game.platformWinLoss)}
+            {amountFilter(game.platformWinLoss, { symbol: true })}
           </span>
         )
         return acc
@@ -91,10 +91,10 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
   return (
     <Card className={styles.gameDataSummaryPanel}>
       <div className={styles.panelHeader}>
-        <Title level={4}>游戏数据汇总</Title>
+        <PanelTitle title="游戏数据汇总" />
         <Tabs
           activeTab={activeTab}
-          onChange={setActiveTab}
+          onChange={(key: string) => setActiveTab(key as TabKey)}
           className={styles.tabSelector}
         >
           <TabPane key="today" title="今天" />
@@ -106,6 +106,8 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
       <div className={styles.tableContainer}>
         <Table
           columns={columns}
+          borderCell
+          border
           data={tableData}
           pagination={false}
           size="small"

@@ -382,7 +382,7 @@ export default function Page() {
         </Row>
 
         {/* 游戏数据汇总 */}
-        {/* <GameDataSummaryPanel data={gameData} /> */}
+        <GameDataSummaryPanel data={gameData} />
 
         {/* 消息弹窗 */}
         <MessageModal
