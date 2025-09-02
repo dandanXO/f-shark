@@ -77,7 +77,6 @@ export type Pager = { page: number; pageSize: number; total: number }
 export const DEFAULT_PAGE_SIZE = 10
 
 // 代充彈窗相關
-export type ProxyOperationType = '代充'
 
 export interface ProxyQuota {
   balance: number // 代充餘額

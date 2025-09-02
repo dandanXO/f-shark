@@ -1,0 +1,50 @@
+import http from '@/service'
+import {
+  AgentRechargHistoryAPI,
+  IAgentRechargHistoryRequest,
+  IAgentRechargHistoryResponse,
+  RechargHistoryAPI,
+  IRechargHistoryRequest,
+  IRechargHistoryResponse,
+  WithdrawalHistoryAPI,
+  IWithdrawalHistoryRequest,
+  IWithdrawalHistoryResponse,
+  BetHistoryAPI,
+  IBetOrderRequest,
+  IBetHistoryRequest,
+  IBetHistoryResponse,
+  IBetSingleListRequest,
+  IBetSingleListResponse,
+} from './types'
+import { Records, Result } from '@/service/types'
+
+export function getAgentRechargHistory(data: IAgentRechargHistoryRequest) {
+  return http.post<Result<Records<IAgentRechargHistoryResponse>>>(
+    AgentRechargHistoryAPI.AgentRechargHistory,
+    data
+  )
+}
+
+export function getRechargHistory(data: IRechargHistoryRequest) {
+  return http.post<Result<Records<IRechargHistoryResponse>>>(
+    RechargHistoryAPI.RechargHistory,
+    data
+  )
+}
+
+export function getWithdrawalHistory(data: IWithdrawalHistoryRequest) {
+  return http.post<Result<Records<IWithdrawalHistoryResponse>>>(
+    WithdrawalHistoryAPI.WithdrawalHistory,
+    data
+  )
+}
+
+export function getBetHistory(data: IBetHistoryRequest) {
+  return http.get<Result<IBetHistoryResponse>>(BetHistoryAPI.BetHistory, {
+    params: data,
+  })
+}
+
+export function getOrders(data: IBetOrderRequest) {
+  return http.post<Result<Records<any>>>(BetHistoryAPI.betOrder, data)
+}

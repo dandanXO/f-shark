@@ -12,12 +12,15 @@ import {
   Message,
 } from '@arco-design/web-react'
 import { fetchProxyQuota, submitProxyOperation } from '../api/fetchers'
+import { getProxyBalance, addRecharged } from '../api'
 import {
   MemberRow,
   ProxyOperationType,
   ProxySubmitPayload,
   ProxyQuota,
 } from '../constants'
+import { setTimeDisplay } from '@/utils/setTimeDisplay'
+import { amountFilter } from '@/utils/common'
 
 const { Row, Col } = Grid
 const Option = Select.Option
@@ -33,6 +36,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const [loading, setLoading] = useState(false)
   const [quota, setQuota] = useState<ProxyQuota | null>(null)
   const [form] = Form.useForm()
+  const [proxyBalance, setProxyBalance] = useState()
 
   // 預設帶入會員帳號
   useEffect(() => {
@@ -45,6 +49,8 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
     ;(async () => {
       setLoading(true)
       try {
+        const res = await getProxyBalance()
+        setProxyBalance(res?.data)
         const q = await fetchProxyQuota({ memberId: member?.id })
         setQuota(q)
       } finally {
@@ -59,19 +65,15 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
       <Row gutter={16} style={{ marginBottom: 12 }}>
         <Col span={8}>
           <Text>賬號代充餘額：</Text>
-          <Text strong>
-            {quota.balance.toLocaleString()} {quota.currency}
-          </Text>
+          <Text>{amountFilter(proxyBalance.balance)}¥</Text>
         </Col>
         <Col span={8}>
-          <Text>额度金：</Text>
-          <Text strong>
-            {quota.credit.toLocaleString()} {quota.currency}
-          </Text>
+          <Text>體驗金：</Text>
+          <Text>{amountFilter(proxyBalance.trailFee)}¥</Text>
         </Col>
         <Col span={8}>
           <Text>逾期時間：</Text>
-          <Text strong>{quota.expireAt}</Text>
+          <Text> {setTimeDisplay(proxyBalance.expirationTime)}</Text>
         </Col>
       </Row>
     )
@@ -79,22 +81,22 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
 
   const handleSubmit = async () => {
     const values = await form.validate()
-    const payload: ProxySubmitPayload = {
-      opType: values.opType as ProxyOperationType,
-      accounts: normalizeAccounts(values.accounts),
-      amount: Number(values.amount),
-      fee: values.fee ? Number(values.fee) : 0,
-      remark: values.remark?.trim(),
+    console.log('handleSubmit', values)
+    const params = {
+      rechargeType: Number(values.opType),
+      userNames: [values.account],
+      amount: values.amount,
+      remark: values.remark,
+      turnoverMultiple: values.turnoverMultiple,
     }
-
-    if (payload.accounts.length === 0) {
+    if (params.userNames.length === 0) {
       Message.warning('請輸入至少一個會員帳號')
       return
     }
 
     setLoading(true)
     try {
-      await submitProxyOperation(payload)
+      await addRecharged(params)
       Message.success('提交成功')
       onClose()
     } catch (e) {
@@ -125,19 +127,19 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
       <Form
         form={form}
         layout="vertical"
-        initialValues={{ opType: '代充' }}
+        initialValues={{ opType: '1' }}
         wrapperCol={{ span: 24 }}
       >
         <Form.Item label="操作類型" field="opType" rules={[{ required: true }]}>
           <Select placeholder="請選擇">
-            <Option value="代充">代充</Option>
-            {/* 未來若還有「提款」、「調帳」等再加 */}
+            <Option value="1">代充</Option>
+            <Option value="2">體驗金</Option>
           </Select>
         </Form.Item>
 
         <Form.Item
           label="會員帳號"
-          field="accounts"
+          field="account"
           rules={[{ required: true, message: '請輸入會員帳號' }]}
           extra="可批量輸入，多個帳號以逗號、空白或換行分隔"
         >
@@ -166,13 +168,12 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
             min={1}
             precision={0}
             style={{ width: '100%' }}
-            suffix={quota?.currency}
           />
         </Form.Item>
 
         <Form.Item
-          label="手續費"
-          field="fee"
+          label="流水"
+          field="turnoverMultiple"
           tooltip="可選，整數或小數；為方便先簡化為金額（不是百分比）"
         >
           <InputNumber

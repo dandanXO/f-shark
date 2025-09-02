@@ -21,19 +21,21 @@ import {
   RechargeRecord,
   WinLossDetailRow,
   OrderCountRow,
+  defaultRangePickerValue,
 } from '../constants'
-import {
-  fetchMemberOverview,
-  fetchProxyRecords,
-  fetchWithdrawRecords,
-  fetchRechargeRecords,
-  fetchWinLossDetail,
-  fetchOrderCount,
-} from '../api/fetchers'
 import ProxyModal from '../proxy/ProxyModal'
+import { getmemberDetail } from '../api'
+import {
+  getAgentRechargHistory,
+  getRechargHistory,
+  getWithdrawalHistory,
+  getBetHistory,
+  getOrders,
+} from './api'
+import dayjs from 'dayjs'
+import { amountFilter } from '@/utils/common'
 
 const { Text } = Typography
-const { RangePicker } = DatePicker
 
 type Props = {
   visible: boolean
@@ -74,12 +76,18 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
     if (!visible) return
     setView('overview')
     setPage(1)
-    form.resetFields()
-    ;(async () => {
-      const ov = await fetchMemberOverview({ memberId: member?.id || '' })
-      setOverview(ov)
-    })()
+    getMemberInfo()
   }, [visible, member])
+
+  const getMemberInfo = async () => {
+    form.resetFields()
+    const res = await getmemberDetail({
+      memberUserId: member.userId,
+      statisticBegin: Number(defaultRangePickerValue[0].format('YYYYMMDD')),
+      statisticEnd: Number(defaultRangePickerValue[1].format('YYYYMMDD')),
+    })
+    setOverview(res.data)
+  }
 
   // 載入子頁資料
   const load = async (_view = view, p = page) => {
@@ -91,53 +99,56 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
 
     try {
       if (_view === 'proxy') {
-        const res = await fetchProxyRecords({
-          memberId: member.id,
-          page: p,
-          pageSize: DEFAULT_PAGE_SIZE,
-          dateFrom,
-          dateTo,
+        const res = await getAgentRechargHistory({
+          current: p,
+          size: DEFAULT_PAGE_SIZE,
+          memberUserId: member.userId,
+          statisticBegin: Number(defaultRangePickerValue[0].format('YYYYMMDD')),
+          statisticEnd: Number(defaultRangePickerValue[1].format('YYYYMMDD')),
         })
-        setProxyRows(res.list)
-        setTotal(res.pager.total)
+        setProxyRows(res.data.records)
+        setTotal(res.data.total)
       } else if (_view === 'withdraw') {
-        const res = await fetchWithdrawRecords({
-          memberId: member.id,
-          page: p,
-          pageSize: DEFAULT_PAGE_SIZE,
-          dateFrom,
-          dateTo,
+        const res = await getWithdrawalHistory({
+          current: p,
+          size: DEFAULT_PAGE_SIZE,
+          memberUserId: member.userId,
+          statisticBegin: Number(defaultRangePickerValue[0].format('YYYYMMDD')),
+          statisticEnd: Number(defaultRangePickerValue[1].format('YYYYMMDD')),
         })
-        setWithdrawRows(res.list)
-        setTotal(res.pager.total)
+        setWithdrawRows(res.data.records)
+        setTotal(res.data.total)
       } else if (_view === 'recharge') {
-        const res = await fetchRechargeRecords({
-          memberId: member.id,
-          page: p,
-          pageSize: DEFAULT_PAGE_SIZE,
-          dateFrom,
-          dateTo,
+        const res = await getRechargHistory({
+          current: p,
+          size: DEFAULT_PAGE_SIZE,
+          memberUserId: member.userId,
+          statisticBegin: Number(defaultRangePickerValue[0].format('YYYYMMDD')),
+          statisticEnd: Number(defaultRangePickerValue[1].format('YYYYMMDD')),
         })
-        setRechargeRows(res.list)
-        setTotal(res.pager.total)
+        setRechargeRows(res.data.records)
+        setTotal(res.data.total)
       } else if (_view === 'winloss') {
-        const res = await fetchWinLossDetail({
-          memberId: member.id,
-          page: p,
-          pageSize: DEFAULT_PAGE_SIZE,
-          dateFrom,
-          dateTo,
+        const res = await getOrders({
+          current: p,
+          size: DEFAULT_PAGE_SIZE,
+          userId: member.userId,
+          startTime: defaultRangePickerValue[0].valueOf(),
+          endTime: defaultRangePickerValue[1].valueOf(),
+          searchTimeType: 1,
         })
-        setWinLossRows(res.list)
-        setTotal(res.pager.total)
+        setWinLossRows(res.data.records)
+        setTotal(res.data.total)
       } else if (_view === 'orderCount') {
-        const res = await fetchOrderCount({
-          memberId: member.id,
-          dateFrom,
-          dateTo,
+        const res = await getBetHistory({
+          current: p,
+          size: DEFAULT_PAGE_SIZE,
+          memberUserId: member.userId,
+          statisticBegin: Number(defaultRangePickerValue[0].format('YYYYMMDD')),
+          statisticEnd: Number(defaultRangePickerValue[1].format('YYYYMMDD')),
         })
-        setOrderCountRows(res.list)
-        setTotal(res.list.length)
+        setOrderCountRows(res.data)
+        setTotal(0)
       }
     } finally {
       setLoading(false)
@@ -149,12 +160,17 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
     <div className={styles.headerCard}>
       <div className={styles.headerMeta}>
         <div>
-          會員帳號：<b>{member?.account}</b>
+          會員帳號：<b>{overview?.userName}</b>
         </div>
-        <div>註冊時間：{overview?.registerAt}</div>
-        <div>最近登入：{overview?.lastLoginAt}</div>
         <div>
-          關聯資訊：{overview?.channel ?? '—'}　
+          註冊時間：{dayjs(overview?.createTime).format('YYYY-MM-DD HH:mm:ss')}
+        </div>
+        <div>
+          最近登入：{dayjs(overview?.loginTime).format('YYYY-MM-DD HH:mm:ss')}
+        </div>
+        <div>
+          <Text style={{ color: '#0a0' }}>✓ 有效會員</Text>
+          <Text style={{ color: '#0a0' }}>✓ 綁定銀行卡</Text>
           <Text style={{ color: '#0a0' }}>✓ 已綁定手機號</Text>
         </div>
       </div>
@@ -170,10 +186,17 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const overviewGrid = (
     <div className={styles.overviewGrid}>
       {[
-        { label: '首存金額', value: overview?.firstDeposit ?? 0 },
+        { label: '首存金額', value: overview?.firstRechargeAmount ?? 0 },
+        {
+          label: '輸贏',
+          value: overview?.profitAmount ?? 0,
+          link: 'winloss' as const,
+          valueColor: (v: number) =>
+            v < 0 ? '#0a0' : v > 0 ? '#a00' : undefined,
+        },
         {
           label: '代充金額',
-          value: overview?.proxyAmount ?? 0,
+          value: overview?.insteadRechargeAmount ?? 0,
           link: 'proxy' as const,
         },
         {
@@ -182,21 +205,35 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
           link: 'recharge' as const,
         },
         {
-          label: '提款金額',
+          label: '提現金額',
           value: overview?.withdrawAmount ?? 0,
           link: 'withdraw' as const,
         },
         {
-          label: '輸贏',
-          value: overview?.winLoss ?? 0,
+          label: '紅利',
+          value: overview?.dividend ?? 0,
+        },
+        {
+          label: '返水',
+          value: overview?.rebate ?? 0,
+        },
+        {
+          label: '投注金額',
+          value: overview?.betAmount ?? 0,
           link: 'winloss' as const,
-          valueColor: (v: number) =>
-            v < 0 ? '#0a0' : v > 0 ? '#a00' : undefined,
         },
         {
           label: '下注單數',
-          value: overview?.orderCount ?? 0,
+          value: overview?.betCount ?? 0,
           link: 'orderCount' as const,
+        },
+        {
+          label: '註冊設備',
+          value: overview?.device ?? 0,
+        },
+        {
+          label: '註冊域名備註',
+          value: overview?.fromLink ?? 0,
         },
       ].map((it, idx) => (
         <div key={idx} className={styles.itemRow}>
@@ -231,63 +268,62 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
 
   // 代充記錄
   const proxyCols = [
-    { title: '操作時間', dataIndex: 'time' },
-    { title: '代充金額', dataIndex: 'amount' },
-    { title: '單號', dataIndex: 'orderNo' },
+    {
+      title: '操作時間',
+      dataIndex: 'createTime',
+      render: (v) => dayjs(v).format('YYYY-MM-DD HH:mm:ss'),
+    },
+    { title: '代充金額', dataIndex: 'amount', render: (v) => amountFilter(v) },
+    { title: '單號', dataIndex: 'number' },
     { title: '備註', dataIndex: 'remark' },
     {
       title: '狀態',
       dataIndex: 'status',
-      render: (s: string) =>
-        s === '成功' ? (
-          <Tag color="green">成功</Tag>
-        ) : (
-          <Tag color="red">失敗</Tag>
-        ),
+      render: () => <Tag color="red">成功</Tag>,
     },
   ]
 
   // 提現記錄
   const withdrawCols = [
-    { title: '交易時間', dataIndex: 'time' },
-    { title: '金額', dataIndex: 'amount' },
+    {
+      title: '交易時間',
+      dataIndex: 'createTime',
+      render: (v) => dayjs(v).format('YYYY-MM-DD HH:mm:ss'),
+    },
+    { title: '金額', dataIndex: 'amount', render: (v) => amountFilter(v) },
     {
       title: '狀態',
       dataIndex: 'status',
-      render: (s: string) =>
-        s === '成功' ? (
-          <Tag color="green">成功</Tag>
-        ) : (
-          <Tag color="red">失敗</Tag>
-        ),
     },
   ]
 
   // 充值記錄
   const rechargeCols = [
-    { title: '充值時間', dataIndex: 'time' },
-    { title: '金額', dataIndex: 'amount' },
+    {
+      title: '充值時間',
+      dataIndex: 'createTime',
+      render: (v) => dayjs(v).format('YYYY-MM-DD HH:mm:ss'),
+    },
+    { title: '金額', dataIndex: 'amount', render: (v) => amountFilter(v) },
     {
       title: '狀態',
       dataIndex: 'status',
-      render: (s: string) =>
-        s === '成功' ? (
-          <Tag color="green">成功</Tag>
-        ) : (
-          <Tag color="red">失敗</Tag>
-        ),
     },
   ]
 
   // 會員輸贏詳情
   const winlossCols = [
-    { title: '投注時間', dataIndex: 'time' },
+    {
+      title: '投注時間',
+      dataIndex: 'transactionTime',
+      render: (v) => dayjs(v).format('YYYY-MM-DD HH:mm:ss'),
+    },
     { title: '遊戲類型', dataIndex: 'gameType' },
     { title: '投注金額', dataIndex: 'betAmount' },
-    { title: '有效注金', dataIndex: 'validAmount' },
+    { title: '有效注金', dataIndex: 'validBetAmount' },
     {
       title: '輸贏',
-      dataIndex: 'winLoss',
+      dataIndex: 'settlementProfit',
       render: (v: number) => (
         <Text style={{ color: v < 0 ? '#0a0' : v > 0 ? '#a00' : undefined }}>
           {v}
@@ -299,52 +335,12 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
   // 下注單數
   const orderCountCols = [
     { title: '遊戲名稱', dataIndex: 'gameName' },
-    { title: '下注單數', dataIndex: 'count' },
+    { title: '下注單數', dataIndex: 'betCount' },
   ]
 
   // 子頁（下半部）
   const subView = (
     <>
-      <div className={styles.subHeader}>
-        <Space align="center">
-          <Button
-            type="text"
-            icon={<IconLeft />}
-            onClick={() => setView('overview')}
-          >
-            返回
-          </Button>
-          <Text style={{ fontWeight: 600 }}>{TITLE_MAP[view]}</Text>
-        </Space>
-        <Form form={form} layout="inline">
-          <Form.Item label="查詢時間" field="range">
-            <RangePicker style={{ width: 260 }} />
-          </Form.Item>
-          <Form.Item>
-            <Space>
-              <Button
-                type="primary"
-                onClick={() => {
-                  setPage(1)
-                  load(view, 1)
-                }}
-              >
-                查詢
-              </Button>
-              <Button
-                onClick={() => {
-                  form.resetFields()
-                  setPage(1)
-                  load(view, 1)
-                }}
-              >
-                重置
-              </Button>
-            </Space>
-          </Form.Item>
-        </Form>
-      </div>
-
       {view === 'proxy' && (
         <Table
           rowKey="orderNo"
@@ -437,6 +433,17 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
         maskClosable={false}
         unmountOnExit={false}
       >
+        {view !== 'overview' && (
+          <Space align="center">
+            <Button
+              type="text"
+              icon={<IconLeft />}
+              onClick={() => setView('overview')}
+            >
+              返回
+            </Button>
+          </Space>
+        )}
         {header}
         <Divider style={{ margin: '12px 0' }} />
         {view === 'overview' ? overviewGrid : subView}
