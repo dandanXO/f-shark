@@ -13,8 +13,8 @@ import {
   IBetOrderRequest,
   IBetHistoryRequest,
   IBetHistoryResponse,
-  IBetSingleListRequest,
-  IBetSingleListResponse,
+  IWithdrawInfoRequest,
+  IWithdrawInfo,
 } from './types'
 import { Records, Result } from '@/service/types'
 
@@ -47,4 +47,11 @@ export function getBetHistory(data: IBetHistoryRequest) {
 
 export function getOrders(data: IBetOrderRequest) {
   return http.post<Result<Records<any>>>(BetHistoryAPI.betOrder, data)
+}
+
+export function getWithdrawInfo(data: IWithdrawInfoRequest) {
+  return http.post<Result<IWithdrawInfo>>(
+    WithdrawalHistoryAPI.GetWithdrawInfo,
+    data
+  )
 }

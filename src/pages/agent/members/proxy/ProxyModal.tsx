@@ -11,16 +11,10 @@ import {
   Grid,
   Message,
 } from '@arco-design/web-react'
-import { fetchProxyQuota, submitProxyOperation } from '../api/fetchers'
 import { getProxyBalance, addRecharged } from '../api'
-import {
-  MemberRow,
-  ProxyOperationType,
-  ProxySubmitPayload,
-  ProxyQuota,
-} from '../constants'
-import { setTimeDisplay } from '@/utils/setTimeDisplay'
+import { MemberRow } from '../constants'
 import { amountFilter } from '@/utils/common'
+import dayjs from 'dayjs'
 
 const { Row, Col } = Grid
 const Option = Select.Option
@@ -34,7 +28,6 @@ type Props = {
 
 const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const [loading, setLoading] = useState(false)
-  const [quota, setQuota] = useState<ProxyQuota | null>(null)
   const [form] = Form.useForm()
   const [proxyBalance, setProxyBalance] = useState()
 
@@ -51,8 +44,6 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
       try {
         const res = await getProxyBalance()
         setProxyBalance(res?.data)
-        const q = await fetchProxyQuota({ memberId: member?.id })
-        setQuota(q)
       } finally {
         setLoading(false)
       }
@@ -60,24 +51,27 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
   }, [visible, member])
 
   const headerInfo = useMemo(() => {
-    if (!quota) return null
+    if (!proxyBalance) return null
     return (
-      <Row gutter={16} style={{ marginBottom: 12 }}>
-        <Col span={8}>
+      <>
+        <div>
           <Text>賬號代充餘額：</Text>
           <Text>{amountFilter(proxyBalance.balance)}¥</Text>
-        </Col>
-        <Col span={8}>
+        </div>
+        <div>
           <Text>體驗金：</Text>
           <Text>{amountFilter(proxyBalance.trailFee)}¥</Text>
-        </Col>
-        <Col span={8}>
+        </div>
+        <div>
           <Text>逾期時間：</Text>
-          <Text> {setTimeDisplay(proxyBalance.expirationTime)}</Text>
-        </Col>
-      </Row>
+          <Text>
+            {' '}
+            {dayjs(proxyBalance.expirationTime).format('YYYY-MM-DD HH-mm-ss')}
+          </Text>
+        </div>
+      </>
     )
-  }, [quota])
+  }, [proxyBalance])
 
   const handleSubmit = async () => {
     const values = await form.validate()

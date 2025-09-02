@@ -146,6 +146,7 @@ export interface IAgentRechargHistoryResponse {
 export enum WithdrawalHistoryAPI {
   WithdrawalHistory = '/agent/user/withdrawList',
   changeWithdrawalHistoryStatus = '/external/agent/promoteLink/changeStatus',
+  GetWithdrawInfo = '/fund/withdraw/info',
 }
 
 export interface IWithdrawalHistoryStatusRequest {
@@ -374,4 +375,83 @@ export interface IBetOrderRequest {
    */
   ticketStatus?: number
   [property: string]: any
+}
+
+export interface IWithdrawInfoRequest {
+  /**
+   * 是否代理后台提交，true:代理后台提交，其它地方不用传
+   */
+  agentWallet?: boolean
+}
+
+export interface IWithdrawInfo {
+  /**
+   * 余额
+   */
+  balance: number
+  /**
+   * 银行卡提现是否开启
+   */
+  bankWithdrawOpen: boolean
+  /**
+   * 玩家已绑定的银行卡
+   */
+  cardList: Card[]
+  /**
+   * 币种
+   */
+  coin: string
+  /**
+   * 提现配置
+   */
+  config?: WithdrawIConfig
+  /**
+   * 剩余流水
+   */
+  leftAmount?: number
+  /**
+   * 手机号
+   */
+  mobile: string
+  /**
+   * 真实姓名
+   */
+  name: string
+  /**
+   * 是否需要短信验证，这版本没有
+   */
+  needSms: boolean
+  /**
+   * 支持数字货币协议
+   */
+  protocols: string[]
+  /**
+   * 推荐金额
+   */
+  recommendAmount: number[]
+  usdtRecommendAmount: number[]
+  /**
+   * 所需流水
+   */
+  requireAmount: number
+  /**
+   * 已绑定USDT地址
+   */
+  usdtList: Usdt[]
+  /**
+   * 玩家今日提现额度
+   */
+  withdrawSumAmount?: number
+  /**
+   * 玩家今日提现次数
+   */
+  withdrawTimes?: number
+  /**
+   * 提现限额最小值
+   */
+  minAmount: number
+  /**
+   * 提现限额最大值
+   */
+  maxAmount: number
 }

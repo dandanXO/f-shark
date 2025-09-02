@@ -3,13 +3,13 @@ import dayjs from 'dayjs'
 export const defaultRangePickerValue = [
   dayjs().subtract(29, 'days').startOf('d'),
   dayjs().endOf('d'),
-] as any
+]
 
 export interface MemberRow {
   id: string
   account: string
   vipLevel: string
-  isActive: boolean
+  status: boolean
   firstDeposit: number
   recharge: number
   proxyDeposit: number
@@ -92,3 +92,49 @@ export interface ProxySubmitPayload {
   fee?: number // 手續費（金額）
   remark?: string
 }
+
+enum GameType {
+  sport = 1,
+  live = 2,
+  boardGame = 3,
+  slots = 4,
+  lottery = 5,
+  eSport = 6,
+  fish = 7,
+  cockFight = 8,
+}
+
+export const gameTypeOptions = () => [
+  {
+    value: GameType.sport,
+    label: '体育',
+  },
+  {
+    value: GameType.live,
+    label: '真人',
+  },
+  {
+    value: GameType.boardGame,
+    label: '棋牌',
+  },
+  {
+    value: GameType.slots,
+    label: '电子',
+  },
+  {
+    value: GameType.lottery,
+    label: '彩票',
+  },
+  {
+    value: GameType.eSport,
+    label: '电竞',
+  },
+  {
+    value: GameType.fish,
+    label: '捕鱼',
+  },
+  {
+    value: GameType.cockFight,
+    label: '斗鸡',
+  },
+]

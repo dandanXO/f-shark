@@ -1,5 +1,6 @@
 // members/list/MemberListPage.tsx
 import React, { useEffect, useState } from 'react'
+import { useRequest } from 'ahooks'
 import {
   Button,
   DatePicker,
@@ -10,6 +11,8 @@ import {
   Table,
   Tag,
   Message,
+  Checkbox,
+  Grid,
 } from '@arco-design/web-react'
 import { useHistory } from 'react-router-dom'
 import {
@@ -17,18 +20,17 @@ import {
   MemberRow,
   defaultRangePickerValue,
 } from '../constants'
-import { fetchMembers } from '../api/fetchers'
-import { getMemberList } from '../api'
+import { getMemberList, getVipLevelList } from '../api'
+import { IVipLevelList } from '../api/types'
 import MemberDetailModal from '../detail-modal/MemberDetailModal'
 import ProxyModal from '../proxy/ProxyModal'
 import dayjs from '@/utils/timeZone'
+import styles from '../styles/member-list-page.module.less'
 import { setTimeDisplay } from '@/utils/setTimeDisplay'
-// export const defaultRangePickerValue = [
-//   dayjs().subtract(29, 'days').startOf('d'),
-//   dayjs().endOf('d'),
-// ] as any
 const { RangePicker } = DatePicker
 const Option = Select.Option
+const Row = Grid.Row
+const Col = Grid.Col
 
 const MemberListPage: React.FC = () => {
   const history = useHistory()
@@ -39,6 +41,7 @@ const MemberListPage: React.FC = () => {
   const [data, setData] = useState<MemberRow[]>([])
   const [page, setPage] = useState(1)
   const [total, setTotal] = useState(0)
+  const [vipLevelList, setVipLevelList] = useState<any>()
 
   // 詳情彈窗
   const [detailVisible, setDetailVisible] = useState(false)
@@ -49,26 +52,40 @@ const MemberListPage: React.FC = () => {
     setLoading(true)
     try {
       const values = form.getFieldsValue()
-      const res = await getMemberList({
-        // beginTime: Number(values.range?.[0]),
-        // endTime: Number(values.range?.[1]),
-        // vipLevels: values.vip,
-        // isActive: values.active,
-        current: p,
-        size: DEFAULT_PAGE_SIZE,
-        memberUserName: '',
-        // statisticBeginDate: Number(dayjs(values.range?.[0]).format('YYYYMMDD')),
-        // statisticEndDate: Number(dayjs(values.range?.[1]).format('YYYYMMDD')),
-        beginTime: Number(defaultRangePickerValue[0]),
-        endTime: Number(defaultRangePickerValue[1]),
-        statisticBeginDate: Number(
-          dayjs(defaultRangePickerValue[0]).format('YYYYMMDD')
-        ),
-        statisticEndDate: Number(
-          dayjs(defaultRangePickerValue[1]).format('YYYYMMDD')
-        ),
-        timeType: 1,
-      })
+      let [rStart, rEnd] = values.range || []
+      let [mStart, mEnd] = values.memberTime || []
+
+      const fbStart = dayjs().subtract(89, 'day').startOf('day')
+      const fbEnd = dayjs().endOf('day')
+
+      if (!rStart || !rEnd) {
+        rStart = fbStart
+        rEnd = fbEnd
+        form.setFieldsValue({ range: [rStart, rEnd] })
+      }
+      if (!mStart || !mEnd) {
+        mStart = fbStart
+        mEnd = fbEnd
+        form.setFieldsValue({ memberTime: [mStart, mEnd] })
+      }
+
+      const params: any = {
+        statisticBeginDate: Number(dayjs(rStart).format('YYYYMMDD')),
+        statisticEndDate: Number(dayjs(rEnd).format('YYYYMMDD')),
+        beginTime: dayjs(mStart).valueOf(),
+        endTime: dayjs(mEnd).valueOf(),
+        timeType: values.searchType === 'createTime' ? 1 : 4,
+        memberUserName: values.account,
+        matchType: values.fuzzy ? 'LIKE' : 'EQ',
+      }
+
+      if (values.vipLevel !== 'all') params.vipLevels = [values.vipLevel]
+      else delete params.vipLevels
+      if (values.active !== 'all') params.validMember = values.active
+      else delete params.validMember
+      if (values.memberUserName) params.memberUserName = values.account
+
+      const res = await getMemberList(params)
       setData(res.data?.records)
       setTotal(res.data.total)
     } catch (e) {
@@ -79,11 +96,20 @@ const MemberListPage: React.FC = () => {
     }
   }
 
+  useRequest(async () => {
+    const { data } = await getVipLevelList()
+    data.unshift({ level: 0, levelName: 'V0' })
+    setVipLevelList(
+      data.map((item: IVipLevelList) => ({
+        value: item.level,
+        label: item.levelName.replace('V', 'VIP'),
+      }))
+    )
+  })
   useEffect(() => {
-    // 預設條件
     form.setFieldsValue({ active: 'all', vip: 'all' })
+    getVipLevelList()
     load(1)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const openDetail = (row: MemberRow) => {
@@ -96,14 +122,14 @@ const MemberListPage: React.FC = () => {
       title: '註冊時間',
       dataIndex: 'createTime',
       render: (timeStamp) => {
-        return setTimeDisplay(timeStamp)
+        return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
       },
     },
     {
       title: '最近登入時間',
       dataIndex: 'loginTime',
       render: (timeStamp) => {
-        return setTimeDisplay(timeStamp)
+        return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
       },
     },
     {
@@ -111,6 +137,7 @@ const MemberListPage: React.FC = () => {
       dataIndex: 'userName',
       render: (_: any, r: MemberRow) => (
         <a
+          style={{ cursor: 'pointer', color: '#165dff' }}
           onClick={() =>
             history.push(
               `/agent/members/${r.userId}/games?userName=${r.userName}`
@@ -124,11 +151,10 @@ const MemberListPage: React.FC = () => {
     { title: 'VIP等級', dataIndex: 'vipLevel' },
     {
       title: '有效會員',
-      dataIndex: 'status',
-      render: (status) => {
-        if (status === 0 || status === 3) return <Tag color="green">有效</Tag>
-        else if (status === 1 || status === 2)
-          return <Tag color="red">無效</Tag>
+      dataIndex: 'vipLevel',
+      render: (level) => {
+        if (level > 0) return <Tag color="red">有效</Tag>
+        else return <Tag color="green">無效</Tag>
       },
     },
     {
@@ -158,15 +184,18 @@ const MemberListPage: React.FC = () => {
       title: '操作',
       render: (_: any, r: MemberRow) => (
         <Space>
-          <a onClick={() => openDetail(r)}>詳情</a>
-          <a
+          <Button type={'outline'} onClick={() => openDetail(r)}>
+            詳情
+          </Button>
+          <Button
+            type={'outline'}
             onClick={() => {
               setCurrentMember(r)
               setProxyVisible(true)
             }}
           >
             代充
-          </a>
+          </Button>
         </Space>
       ),
     },
@@ -174,33 +203,57 @@ const MemberListPage: React.FC = () => {
 
   return (
     <>
-      {/* 查詢條件 */}
-      <Form form={form} layout="inline" style={{ marginBottom: 12 }}>
-        <Form.Item label="註冊時間" field="range">
-          <RangePicker style={{ width: 260 }} />
+      <Form
+        form={form}
+        layout="inline"
+        style={{ marginBottom: 12 }}
+        size="small"
+      >
+        <Form.Item
+          label="數據時間段"
+          field="range"
+          initialValue={defaultRangePickerValue}
+        >
+          <DatePicker.RangePicker allowClear style={{ width: 240 }} />
+        </Form.Item>
+
+        <Form.Item>
+          <Form.Item field="searchType" noStyle initialValue="createTime">
+            <Select style={{ width: 140 }}>
+              <Select.Option value="createTime">會員註冊時間</Select.Option>
+              <Select.Option value="loginTime">會員登入時間</Select.Option>
+            </Select>
+          </Form.Item>
+          <span style={{ margin: '0 8px' }} />
+          <Form.Item
+            field="memberTime"
+            noStyle
+            initialValue={defaultRangePickerValue}
+          >
+            <DatePicker.RangePicker allowClear style={{ width: 240 }} />
+          </Form.Item>
         </Form.Item>
 
         <Form.Item label="有效會員" field="active" initialValue="all">
           <Select style={{ width: 120 }}>
-            <Option value="all">全部</Option>
-            <Option value="yes">有效</Option>
-            <Option value="no">無效</Option>
+            <Select.Option value="all">全部</Select.Option>
+            <Select.Option value={true}>有效</Select.Option>
+            <Select.Option value={false}>無效</Select.Option>
           </Select>
         </Form.Item>
 
-        <Form.Item label="VIP等級" field="vip" initialValue="all">
-          <Select style={{ width: 120 }}>
-            <Option value="all">全部</Option>
-            <Option value="VIP0">VIP0</Option>
-            <Option value="VIP1">VIP1</Option>
-            <Option value="VIP2">VIP2</Option>
-            <Option value="VIP3">VIP3</Option>
-            {/* 需要更多等級就再補 */}
+        <Form.Item label="VIP等級" field="vipLevel" initialValue="all">
+          <Select style={{ width: 120 }} options={vipLevelList}>
+            <Select.Option value="all">全部</Select.Option>
           </Select>
         </Form.Item>
 
-        <Form.Item label="會員帳號" field="keyword">
-          <Input placeholder="輸入帳號" style={{ width: 160 }} allowClear />
+        <Form.Item label="會員帳號" field="account">
+          <Input placeholder="輸入帳號" allowClear style={{ width: 140 }} />
+        </Form.Item>
+
+        <Form.Item field="fuzzy">
+          <Checkbox>模糊搜尋</Checkbox>
         </Form.Item>
 
         <Form.Item>
@@ -214,20 +267,10 @@ const MemberListPage: React.FC = () => {
             >
               查詢
             </Button>
-            <Button
-              onClick={() => {
-                form.resetFields()
-                setPage(1)
-                load(1)
-              }}
-            >
-              重置
-            </Button>
           </Space>
         </Form.Item>
       </Form>
 
-      {/* 資料表 */}
       <Table
         rowKey="id"
         loading={loading}
@@ -245,7 +288,6 @@ const MemberListPage: React.FC = () => {
         }}
       />
 
-      {/* 會員詳情彈窗（上半灰底 + 下半 5 子頁） */}
       <MemberDetailModal
         visible={detailVisible}
         onClose={() => setDetailVisible(false)}
