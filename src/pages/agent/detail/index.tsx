@@ -111,8 +111,8 @@ export default function Page() {
   const operationalData = useMemo(() => {
     const dataOverviewToday = dashBoredData?.dataOverviewToday
     const dataOverviewYesterday = dashBoredData?.dataOverviewYesterday
-    const dataOverviewThisMonth = dashBoredData?.dataOverviewThisMonday
-    const dataOverviewLastMonth = dashBoredData?.dataOverviewLastMonday
+    const dataOverviewThisMonth = dashBoredData?.dataOverviewThisMonth
+    const dataOverviewLastMonth = dashBoredData?.dataOverviewLastMonth
 
     if (
       !dataOverviewToday ||
@@ -120,74 +120,127 @@ export default function Page() {
       !dataOverviewThisMonth ||
       !dataOverviewLastMonth
     ) {
-      return {}
+      return {
+        memberCounts: {
+          newRegistered: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          betting: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          firstDeposit: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          recharge: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          proxyRecharge: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+        },
+        financialData: {
+          totalProfit: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          bettingAmount: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          firstDepositAmount: {
+            today: 0,
+            yesterday: 0,
+            thisMonth: 0,
+            lastMonth: 0,
+          },
+          rechargeAmount: {
+            today: 0,
+            yesterday: 0,
+            thisMonth: 0,
+            lastMonth: 0,
+          },
+          proxyRechargeAmount: {
+            today: 0,
+            yesterday: 0,
+            thisMonth: 0,
+            lastMonth: 0,
+          },
+        },
+      }
     }
 
     const param = {
       memberCounts: {
         newRegistered: {
-          today: dataOverviewToday.newMembers || 0,
-          yesterday: dataOverviewYesterday.newMembers || 0,
-          thisMonth: dataOverviewThisMonth.newMembers || 0,
-          lastMonth: dataOverviewLastMonth.newMembers || 0,
+          today: Number(dataOverviewToday.newMembers) || 0,
+          yesterday: Number(dataOverviewYesterday.newMembers) || 0,
+          thisMonth: Number(dataOverviewThisMonth.newMembers) || 0,
+          lastMonth: Number(dataOverviewLastMonth.newMembers) || 0,
         },
         betting: {
-          today: dataOverviewToday.betMemberCount || 0,
-          yesterday: dataOverviewYesterday.betMemberCount || 0,
-          thisMonth: dataOverviewThisMonth.betMemberCount || 0,
-          lastMonth: dataOverviewLastMonth.betMemberCount || 0,
+          today: Number(dataOverviewToday.betMemberCount) || 0,
+          yesterday: Number(dataOverviewYesterday.betMemberCount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.betMemberCount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.betMemberCount) || 0,
         },
         firstDeposit: {
-          today: dataOverviewToday.firstRechargeMemberCount || 0,
-          yesterday: dataOverviewYesterday.firstRechargeMemberCount || 0,
-          thisMonth: dataOverviewThisMonth.firstRechargeMemberCount || 0,
-          lastMonth: dataOverviewLastMonth.firstRechargeMemberCount || 0,
+          today: Number(dataOverviewToday.firstRechargeMemberCount) || 0,
+          yesterday:
+            Number(dataOverviewYesterday.firstRechargeMemberCount) || 0,
+          thisMonth:
+            Number(dataOverviewThisMonth.firstRechargeMemberCount) || 0,
+          lastMonth:
+            Number(dataOverviewLastMonth.firstRechargeMemberCount) || 0,
         },
         recharge: {
-          today: dataOverviewToday.rechargeCount || 0,
-          yesterday: dataOverviewYesterday.rechargeCount || 0,
-          thisMonth: dataOverviewThisMonth.rechargeCount || 0,
-          lastMonth: dataOverviewLastMonth.rechargeCount || 0,
+          today: Number(dataOverviewToday.rechargeCount) || 0,
+          yesterday: Number(dataOverviewYesterday.rechargeCount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.rechargeCount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.rechargeCount) || 0,
         },
         proxyRecharge: {
-          today: dataOverviewToday.insteadRechargeCount || 0,
-          yesterday: dataOverviewYesterday.insteadRechargeCount || 0,
-          thisMonth: dataOverviewThisMonth.insteadRechargeCount || 0,
-          lastMonth: dataOverviewLastMonth.insteadRechargeCount || 0,
+          today: Number(dataOverviewToday.insteadRechargeCount) || 0,
+          yesterday: Number(dataOverviewYesterday.insteadRechargeCount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.insteadRechargeCount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.insteadRechargeCount) || 0,
         },
       },
       financialData: {
         totalProfit: {
-          today: dataOverviewToday.companyProfit || 0,
-          yesterday: dataOverviewYesterday.companyProfit || 0,
-          thisMonth: dataOverviewThisMonth.companyProfit || 0,
-          lastMonth: dataOverviewLastMonth.companyProfit || 0,
+          today: Number(dataOverviewToday.companyProfit) || 0,
+          yesterday: Number(dataOverviewYesterday.companyProfit) || 0,
+          thisMonth: Number(dataOverviewThisMonth.companyProfit) || 0,
+          lastMonth: Number(dataOverviewLastMonth.companyProfit) || 0,
         },
         bettingAmount: {
-          today: dataOverviewToday.betAmount || 0,
-          yesterday: dataOverviewYesterday.betAmount || 0,
-          thisMonth: dataOverviewThisMonth.betAmount || 0,
-          lastMonth: dataOverviewLastMonth.betAmount || 0,
+          today: Number(dataOverviewToday.betAmount) || 0,
+          yesterday: Number(dataOverviewYesterday.betAmount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.betAmount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.betAmount) || 0,
         },
         firstDepositAmount: {
-          today: dataOverviewToday.firstRechargeMemberAmount || 0,
-          yesterday: dataOverviewYesterday.firstRechargeMemberAmount || 0,
-          thisMonth: dataOverviewThisMonth.firstRechargeMemberAmount || 0,
-          lastMonth: dataOverviewLastMonth.firstRechargeMemberAmount || 0,
+          today: Number(dataOverviewToday.firstRechargeMemberAmount) || 0,
+          yesterday:
+            Number(dataOverviewYesterday.firstRechargeMemberAmount) || 0,
+          thisMonth:
+            Number(dataOverviewThisMonth.firstRechargeMemberAmount) || 0,
+          lastMonth:
+            Number(dataOverviewLastMonth.firstRechargeMemberAmount) || 0,
         },
         rechargeAmount: {
-          today: dataOverviewToday.rechargeAmount || 0,
-          yesterday: dataOverviewYesterday.rechargeAmount || 0,
-          thisMonth: dataOverviewThisMonth.rechargeAmount || 0,
-          lastMonth: dataOverviewLastMonth.rechargeAmount || 0,
+          today: Number(dataOverviewToday.rechargeAmount) || 0,
+          yesterday: Number(dataOverviewYesterday.rechargeAmount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.rechargeAmount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.rechargeAmount) || 0,
         },
         proxyRechargeAmount: {
-          today: dataOverviewToday.insteadRecharge || 0,
-          yesterday: dataOverviewYesterday.insteadRecharge || 0,
-          thisMonth: dataOverviewThisMonth.insteadRecharge || 0,
-          lastMonth: dataOverviewLastMonth.insteadRecharge || 0,
+          today: Number(dataOverviewToday.insteadRecharge) || 0,
+          yesterday: Number(dataOverviewYesterday.insteadRecharge) || 0,
+          thisMonth: Number(dataOverviewThisMonth.insteadRecharge) || 0,
+          lastMonth: Number(dataOverviewLastMonth.insteadRecharge) || 0,
         },
       },
+    }
+    return param
+  }, [dashBoredData])
+
+  const topBarData = useMemo(() => {
+    const todayMemberProfile = dashBoredData?.todayMemberProfile
+    const dataOverviewThisMonth = dashBoredData?.dataOverviewThisMonth
+    if (!todayMemberProfile || !dataOverviewThisMonth) {
+      return {
+        activeMembersThisMonth: 0,
+        rechargeMembersThisMonth: 0,
+      }
+    }
+    const param = {
+      activeMembersThisMonth: Number(todayMemberProfile?.activeMembers) || 0,
+      rechargeMembersThisMonth:
+        Number(dataOverviewThisMonth?.rechargeCount) || 0,
     }
     return param
   }, [dashBoredData])
@@ -309,7 +362,12 @@ export default function Page() {
     <Layout className={styles['dashboard-layout']}>
       <Content style={{ padding: '20px' }}>
         {/* 顶部信息栏 */}
-        <TopInfoBar remainingDays={19} commissionDeadline="2025-08-31" />
+        <TopInfoBar
+          historicalRechargeMembers={topBarData.rechargeMembersThisMonth}
+          thisMonthActiveMembers={topBarData.activeMembersThisMonth}
+          onRecharge={() => console.log('账户充值')}
+          onWithdraw={() => console.log('余额提现')}
+        />
 
         {/* 运营数据和实时播报 */}
         <Row gutter={[20, 20]}>

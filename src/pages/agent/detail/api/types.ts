@@ -10,8 +10,8 @@ export interface DashboardData {
   todayMemberProfile: MemberProfile
   dataOverviewToday: DataOverview
   dataOverviewYesterday: DataOverview
-  dataOverviewThisMonday: DataOverview
-  dataOverviewLastMonday: DataOverview
+  dataOverviewThisMonth: DataOverview
+  dataOverviewLastMonth: DataOverview
   gameDatasToday: GameData[]
   gameDatasYesterday: GameData[]
   gameDatasThisMonth: GameData[]
