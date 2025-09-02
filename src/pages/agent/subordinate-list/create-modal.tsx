@@ -6,9 +6,10 @@ import {
   Modal,
 } from '@arco-design/web-react'
 import React, { memo } from 'react'
+import styles from './styles/index.module.less'
 import useLocale from '@/utils/useLocale'
 import local from '../members/locale'
-import { area_type } from './constants'
+import { area_type, agentTypeOptions } from './constants'
 import { regexOfMobileInChina } from '@/regex'
 
 export interface ModalProps {
@@ -35,7 +36,8 @@ const CreateModal = memo(
 
     return (
       <Modal
-        title={t['from.add.agent']}
+        className={styles["custom-modal"]}
+        title={<><span>{t['from.add.agent']}</span><br /><span className={styles["sub-title"]}>{t['from.add.tips']}</span></>}
         visible={visiable}
         confirmLoading={confirmLoading}
         onCancel={onCancelModal}
@@ -44,8 +46,25 @@ const CreateModal = memo(
       >
         <Form form={form}>
           <Form.Item
-            label={t['affiliateData.columns.affiliateAccount']}
-            labelAlign="left"
+            labelAlign="right"
+            field="agentType"
+            initialValue={0}
+            rules={[{ required: true }]}
+            label={t['subordinateList.columns.agentType'] + ':'}
+            labelCol={{ span: 6 }}
+            wrapperCol={{ span: 16 }}
+          >
+            <Select
+              style={{ width: 140 }}
+              options={agentTypeOptions(t)}
+              defaultValue={0}
+            ></Select>
+          </Form.Item> 
+          <Form.Item
+            label={t['subordinateList.columns.affiliateAccount'] + ':'}
+            labelCol={{ span: 6 }}
+            wrapperCol={{ span: 16 }}
+            labelAlign="right"
             field="userName"
             rules={[
               {
@@ -59,54 +78,37 @@ const CreateModal = memo(
             <Input />
           </Form.Item>
           <Form.Item
-            label={t['agent.columns.loginPassword']}
-            labelAlign="left"
+            label={t['agent.columns.loginPassword'] + ':'}
+            labelCol={{ span: 6 }}
+            wrapperCol={{ span: 16 }}
+            labelAlign="right"
             field="password"
             rules={[
               {
                 type: 'string',
                 required: true,
-                match: /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{6,}$/,
+                match: /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/,
                 message: t['agent.columns.passwordHint'],
               },
             ]}
           >
             <Input type="password" />
           </Form.Item>
-
-          <Form.Item
-            labelAlign="left"
-            field="countryId"
-            initialValue={'CHN'}
-            rules={[{ required: true }]}
-            label={t['detail.registeredArea']}
-          >
-            <Select
-              style={{ width: 140 }}
-              options={area_type(t)}
-              defaultValue={'CHN'}
-            ></Select>
-          </Form.Item>
           <Form.Item
             rules={[
               {
                 type: 'string',
-                required: true,
                 match: regexOfMobileInChina,
                 message: t['agent.columns.mobileNumberTips'],
               },
             ]}
-            wrapperCol={{ span: 8 }}
-            labelCol={{ span: 7 }}
-            label={`${t['agent.columns.phoneNumber']}(+86)`}
-            labelAlign="left"
+            label={t['agent.columns.phoneNumber'] + ':'}
+            labelCol={{ span: 6 }}
+            wrapperCol={{ span: 16 }}
+            labelAlign="right"
             field="telephone"
           >
             <Input />
-          </Form.Item>
-
-          <Form.Item label={t['constants.coin']}>
-            <span> CNY</span>
           </Form.Item>
         </Form>
       </Modal>

@@ -28,15 +28,15 @@ export const routes: IRoute[] = [
         key: 'agent/members',
         title: '会员管理',
       },
-      {
-        name: 'menu.agent.affiliateData',
-        key: 'agent/affiliate-data',
-        title: '代理数据',
-      },
+      // {
+      //   name: 'menu.agent.affiliateData',
+      //   key: 'agent/affiliate-data',
+      //   title: '代理数据',
+      // },
       {
         name: 'menu.agent.subordinateList',
         key: 'agent/subordinate-list',
-        title: '下级代理列表',
+        title: '代理管理',
       },
       {
         name: 'menu.agent.rechargeWithdraw',

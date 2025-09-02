@@ -696,7 +696,7 @@ const i18n = {
       '如果您填写的详细信息与您在银行注册的详细信息不同，存款将被拒绝',
     'global.withdraw': '提现',
     'global.confirm': '确定',
-    'menu.agent.subordinateList': '下级代理列表',
+    'menu.agent.subordinateList': '代理管理',
   },
   'vi-VN': {
     'components.generation': 'Đang tạo',

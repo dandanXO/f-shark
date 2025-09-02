@@ -41,7 +41,7 @@ const SuccessModal = memo(
           <Form.Item
             field={'userName'}
             initialValue={0}
-            label={t['affiliateData.columns.affiliateAccount'] + ':'}
+            label={t['subordinateList.columns.affiliateAccount'] + ':'}
           >
             <Typography.Text copyable> {userName} </Typography.Text>
           </Form.Item>
