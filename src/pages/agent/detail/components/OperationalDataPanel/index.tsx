@@ -7,18 +7,68 @@ const { Title } = Typography
 
 interface OperationalData {
   memberCounts: {
-    newRegistered: { today: number; yesterday: number }
-    betting: { today: number; yesterday: number }
-    firstDeposit: { today: number; yesterday: number }
-    recharge: { today: number; yesterday: number }
-    proxyRecharge: { today: number; yesterday: number }
+    newRegistered: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    betting: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    firstDeposit: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    recharge: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    proxyRecharge: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
   }
   financialData: {
-    totalProfit: { today: number; yesterday: number }
-    bettingAmount: { today: number; yesterday: number }
-    firstDepositAmount: { today: number; yesterday: number }
-    rechargeAmount: { today: number; yesterday: number }
-    proxyRechargeAmount: { today: number; yesterday: number }
+    totalProfit: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    bettingAmount: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    firstDepositAmount: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    rechargeAmount: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
+    proxyRechargeAmount: {
+      today: number
+      yesterday: number
+      thisMonth: number
+      lastMonth: number
+    }
   }
 }
 
@@ -40,6 +90,27 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
     if (num === 0) return defaultColor
     return num > 0 ? '#ff4d4f' : '#52c41a'
   }
+
+  // 根据当前选中的标签获取对应的标签文本
+  const getLabelTexts = () => {
+    if (activeTab === 'today') {
+      return { first: '今日', second: '昨日' }
+    } else {
+      return { first: '本月', second: '上月' }
+    }
+  }
+
+  // 根据当前选中的标签获取对应的数据字段
+  const getDataFields = () => {
+    if (activeTab === 'today') {
+      return { first: 'today', second: 'yesterday' }
+    } else {
+      return { first: 'thisMonth', second: 'lastMonth' }
+    }
+  }
+
+  const labelTexts = getLabelTexts()
+  const dataFields = getDataFields()
 
   return (
     <Card className={styles.operationalDataPanel} style={{ marginBottom: 20 }}>
@@ -63,33 +134,39 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
 
           <DataGrid>
             <div className={styles.gridPlaceholder}>
-              <div className={styles.gridPlaceholderToday}>昨日</div>
-              <div>今日</div>
+              <div className={styles.gridPlaceholderToday}>
+                {labelTexts.first}
+              </div>
+              <div>{labelTexts.second}</div>
             </div>
             <DataItem
               label="新注册会员数"
-              todayValue={data.memberCounts.newRegistered.today}
-              yesterdayValue={data.memberCounts.newRegistered.yesterday}
+              todayValue={data.memberCounts.newRegistered[dataFields.first]}
+              yesterdayValue={
+                data.memberCounts.newRegistered[dataFields.second]
+              }
             />
             <DataItem
               label="下注会员数"
-              todayValue={data.memberCounts.betting.today}
-              yesterdayValue={data.memberCounts.betting.yesterday}
+              todayValue={data.memberCounts.betting[dataFields.first]}
+              yesterdayValue={data.memberCounts.betting[dataFields.second]}
             />
             <DataItem
               label="首存会员数"
-              todayValue={data.memberCounts.firstDeposit.today}
-              yesterdayValue={data.memberCounts.firstDeposit.yesterday}
+              todayValue={data.memberCounts.firstDeposit[dataFields.first]}
+              yesterdayValue={data.memberCounts.firstDeposit[dataFields.second]}
             />
             <DataItem
               label="充值会员数"
-              todayValue={data.memberCounts.recharge.today}
-              yesterdayValue={data.memberCounts.recharge.yesterday}
+              todayValue={data.memberCounts.recharge[dataFields.first]}
+              yesterdayValue={data.memberCounts.recharge[dataFields.second]}
             />
             <DataItem
               label="代充会员数"
-              todayValue={data.memberCounts.proxyRecharge.today}
-              yesterdayValue={data.memberCounts.proxyRecharge.yesterday}
+              todayValue={data.memberCounts.proxyRecharge[dataFields.first]}
+              yesterdayValue={
+                data.memberCounts.proxyRecharge[dataFields.second]
+              }
             />
           </DataGrid>
         </div>
@@ -99,40 +176,54 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
           {/* <SectionTitle title="财务数据" /> */}
           <DataGrid>
             <div className={styles.gridPlaceholder}>
-              <div className={styles.gridPlaceholderToday}>昨日</div>
-              <div>今日</div>
+              <div className={styles.gridPlaceholderToday}>
+                {labelTexts.first}
+              </div>
+              <div>{labelTexts.second}</div>
             </div>
             <DataItem
               label="总盈利"
-              todayValue={data.financialData.totalProfit.today}
-              yesterdayValue={data.financialData.totalProfit.yesterday}
+              todayValue={data.financialData.totalProfit[dataFields.first]}
+              yesterdayValue={data.financialData.totalProfit[dataFields.second]}
               todayColor={getNumberColor(
-                data.financialData.totalProfit.today,
+                data.financialData.totalProfit[dataFields.first],
                 '#1890ff'
               )}
               yesterdayColor={getNumberColor(
-                data.financialData.totalProfit.yesterday
+                data.financialData.totalProfit[dataFields.second]
               )}
             />
             <DataItem
               label="下注金额"
-              todayValue={data.financialData.bettingAmount.today}
-              yesterdayValue={data.financialData.bettingAmount.yesterday}
+              todayValue={data.financialData.bettingAmount[dataFields.first]}
+              yesterdayValue={
+                data.financialData.bettingAmount[dataFields.second]
+              }
             />
             <DataItem
               label="首存金额"
-              todayValue={data.financialData.firstDepositAmount.today}
-              yesterdayValue={data.financialData.firstDepositAmount.yesterday}
+              todayValue={
+                data.financialData.firstDepositAmount[dataFields.first]
+              }
+              yesterdayValue={
+                data.financialData.firstDepositAmount[dataFields.second]
+              }
             />
             <DataItem
               label="充值金额"
-              todayValue={data.financialData.rechargeAmount.today}
-              yesterdayValue={data.financialData.rechargeAmount.yesterday}
+              todayValue={data.financialData.rechargeAmount[dataFields.first]}
+              yesterdayValue={
+                data.financialData.rechargeAmount[dataFields.second]
+              }
             />
             <DataItem
               label="代充金额"
-              todayValue={data.financialData.proxyRechargeAmount.today}
-              yesterdayValue={data.financialData.proxyRechargeAmount.yesterday}
+              todayValue={
+                data.financialData.proxyRechargeAmount[dataFields.first]
+              }
+              yesterdayValue={
+                data.financialData.proxyRechargeAmount[dataFields.second]
+              }
             />
           </DataGrid>
         </div>
