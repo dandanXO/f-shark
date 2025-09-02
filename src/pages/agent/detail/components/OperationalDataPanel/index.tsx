@@ -1,7 +1,13 @@
 import React, { useState } from 'react'
 import { Card, Typography } from '@arco-design/web-react'
 import styles from './index.module.less'
-import { TabSelector, DataItem, SectionTitle, DataGrid } from '../shared'
+import {
+  TabSelector,
+  DataItem,
+  SectionTitle,
+  DataGrid,
+  PanelTitle,
+} from '../shared'
 
 const { Title } = Typography
 
@@ -115,7 +121,7 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
   return (
     <Card className={styles.operationalDataPanel} style={{ marginBottom: 20 }}>
       <div className={styles.panelHeader}>
-        <Title heading={4}>运营数据</Title>
+        <PanelTitle title="运营数据" showInfoIcon />
         <TabSelector
           activeTab={activeTab}
           onChange={setActiveTab}
