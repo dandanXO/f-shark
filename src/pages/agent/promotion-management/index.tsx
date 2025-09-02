@@ -261,9 +261,9 @@ function PromotionManagement() {
             label={t['menu.members.remark']}
             labelAlign="left"
             field="remark"
-            initialValue={SponsoredLinks.remark}
+            initialValue={type ? SponsoredLinks.remark : ''}
           >
-            <Input type="textarea" value={SponsoredLinks.remark} allowClear />
+            <Input type="textarea" allowClear style={{ width: 380 }} max={20} />
           </Form.Item>
         </Form>
       </Modal>

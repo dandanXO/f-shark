@@ -86,7 +86,6 @@ export function getSponsoredLinksColumns(
       render: (value) => {
         return (
           <div>
-            <Text bold>{t['sponsoredLinksTable.columns.invitationCode']}</Text>
             <div>{value}</div>
           </div>
         )
@@ -101,9 +100,7 @@ export function getSponsoredLinksColumns(
       render: (value) => {
         return (
           <div>
-            <Text bold>
-              {t['sponsoredLinksTable.columns.numberOfRegisteredPeople']}
-            </Text>
+            <Text bold></Text>
             <div>{value}</div>
           </div>
         )
@@ -117,9 +114,7 @@ export function getSponsoredLinksColumns(
       render: (value) => {
         return (
           <div>
-            <Text bold>
-              {t['sponsoredLinksTable.columns.numberOfRechargeedPeople']}
-            </Text>
+            <Text bold></Text>
             <div>{value}</div>
           </div>
         )
