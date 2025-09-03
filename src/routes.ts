@@ -43,11 +43,11 @@ export const routes: IRoute[] = [
     key: 'agent/promotion-management',
     title: '推广管理',
   },
-  {
-    name: 'menu.agent.personal-center',
-    key: 'agent/personal-center',
-    title: '个人资料',
-  },
+  // {
+  //   name: 'menu.agent.personal-center',
+  //   key: 'agent/personal-center',
+  //   title: '个人中心',
+  // },
 ]
 
 export const getName = (path: string, routes) => {

@@ -97,10 +97,12 @@ function Navbar({
     if (key === 'logout') {
       logout()
     } else {
-      setPasswordModalData({
-        ...passwordModalData,
-        visiable: true,
-      })
+      // 跳转到个人中心页面
+      window.location.href = `/agent/personal-center`
+      // setPasswordModalData({
+      //   ...passwordModalData,
+      //   visiable: true,
+      // })
     }
   }
 
@@ -122,13 +124,13 @@ function Navbar({
 
   const droplist = (
     <Menu onClickMenuItem={onUserMenuItemClick}>
+      <Menu.Item key="password">
+        <IconEdit className={styles['dropdown-icon']} />
+        {t['navbar.profileSettings']}
+      </Menu.Item>
       <Menu.Item key="logout">
         <IconPoweroff className={styles['dropdown-icon']} />
         {t['navbar.logout']}
-      </Menu.Item>
-      <Menu.Item key="password">
-        <IconEdit className={styles['dropdown-icon']} />
-        {t['navbar.changePassword']}
       </Menu.Item>
     </Menu>
   )

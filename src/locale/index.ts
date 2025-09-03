@@ -509,6 +509,7 @@ const i18n = {
     'export.fileUploadFailed': '最近50条记录',
     'navbar.logout': '退出登录',
     'navbar.changePassword': '修改密码',
+    'navbar.profileSettings': '个人中心',
     'navbar.newPassword': '新密码',
     'navbar.confirmPassword': '确认密码',
     'navbar.inconsistentPassword': '新密码不一致',
@@ -697,7 +698,7 @@ const i18n = {
       '如果您填写的详细信息与您在银行注册的详细信息不同，存款将被拒绝',
     'global.withdraw': '提现',
     'global.confirm': '确定',
-    'menu.agent.subordinateList': '下级代理列表',
+    'menu.agent.subordinateList': '代理管理',
   },
   'vi-VN': {
     'components.generation': 'Đang tạo',
