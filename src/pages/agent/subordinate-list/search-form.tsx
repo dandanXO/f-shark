@@ -78,7 +78,7 @@ function SearchForm({ onSubmit, addAgent }: searchFormProps) {
         form={form}
         initialValues={initialFields}
         className={styles['form']}
-        wrapperCol={{ span: 24 }}
+        // wrapperCol={{ span: 24 }}
       >
         <div>
           <FormItem
@@ -118,19 +118,19 @@ function SearchForm({ onSubmit, addAgent }: searchFormProps) {
         </div>
       </Form>
 
+      <Row gutter={24}>
+        <Col span={12}>
+          <Button type="primary" onClick={handleSubmit}>
+            {t['subordinateList.search']}
+          </Button>
+        </Col>
+        {/* <Col span={12}>
+          <Button onClick={handleReset}>{t['subordinateList.reset']}</Button>
+        </Col> */}
+      </Row>
       <div className={styles['right-button']}>
-        <Row gutter={24}>
-          <Col span={12}>
-            <Button type="primary" onClick={handleSubmit}>
-              {t['subordinateList.search']}
-            </Button>
-          </Col>
-          {/* <Col span={12}>
-            <Button onClick={handleReset}>{t['subordinateList.reset']}</Button>
-          </Col> */}
-        </Row>
         {createAgentPermission() && (
-          <Button style={{ marginLeft: 15 }} onClick={addAgent}>
+          <Button type="primary" onClick={addAgent}>
             {t['from.add.agent']}
           </Button>
         )}

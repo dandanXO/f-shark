@@ -3,6 +3,7 @@ import { Button } from '@arco-design/web-react'
 import { ColumnProps } from '@arco-design/web-react/es/Table'
 import dayjs from '@/utils/timeZone'
 import Ellipsis from '@/components/Ellipsis'
+import { amountFilter } from '@/utils/common'
 
 export const status_option = (t) => {
   return [
@@ -66,6 +67,8 @@ export const getColumns = (
       {
         title: t['subordinateList.columns.registrationTime'],
         dataIndex: 'registerTime',
+        align: 'center',
+        width: 180,
         render: (value) => {
           return value ? dayjs(value).format('YYYY/MM/DD HH:mm:ss') : '-'
         },
@@ -73,27 +76,26 @@ export const getColumns = (
       {
         title: t['subordinateList.columns.affiliateAccount'],
         dataIndex: 'agentUserName',
-        // width: 160,
+        align: 'center',
         render: (value) => {
-          return <h4>{value || '-'}</h4>
+          return <strong>{value || '-'}</strong>
         },
       },
       {
         title: t['subordinateList.columns.agentType'],
         dataIndex: 'agentType',
-        width: 200,
         align: 'center',
+        width: 180,
         render: (value) => {
           const label = agentTypeOptions(t)?.find(
             (item) => item.value === value
           )?.label
-          return <h4>{label || '-'}</h4>
+          return <strong>{label || '-'}</strong>
         },
       },
       {
         title: t['subordinateList.columns.numberOfRegisteredMembers'],
         dataIndex: 'newMembers',
-        width: 200,
         align: 'center',
         render: (value, item) => {
           if (!value) return value
@@ -101,7 +103,6 @@ export const getColumns = (
             <Button
               type="text"
               onClick={() => {
-                // if (!value) return
                 callback(item, 'detail')
               }}
             >
@@ -115,22 +116,22 @@ export const getColumns = (
         dataIndex: 'companyProfit',
         align: 'center',
         render: (value) => {
-          if (value > 0) return <span style={{color: 'red'}}>{ '+' + value }</span>
-          if (value < 0) return <span style={{color: 'green'}}>{ value }</span>
-          return value || '-'
+          if (value > 0) return <span style={{color: 'red'}}>{ amountFilter(value, {symbol: true}) }</span>
+          if (value < 0) return <span style={{color: 'green'}}>{ amountFilter(value) }</span>
+          return value
         },
       },
       {
         title: t['subordinateList.columns.dividend'],
         dataIndex: 'dividend',
         align: 'center',
-        render: (value) => value || '-',
+        render: (value) => amountFilter(value),
       },
       {
         title: t['subordinateList.columns.rebate'],
         dataIndex: 'rebate',
         align: 'center',
-        render: (value) => value || '-',
+        render: (value) => amountFilter(value),
       },
     ]
   }

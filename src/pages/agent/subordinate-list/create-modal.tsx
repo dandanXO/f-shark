@@ -95,20 +95,35 @@ const CreateModal = memo(
             <Input type="password" />
           </Form.Item>
           <Form.Item
-            rules={[
-              {
-                type: 'string',
-                match: regexOfMobileInChina,
-                message: t['agent.columns.mobileNumberTips'],
-              },
-            ]}
-            label={t['agent.columns.phoneNumber'] + ':'}
-            labelCol={{ span: 6 }}
-            wrapperCol={{ span: 16 }}
-            labelAlign="right"
-            field="telephone"
+            shouldUpdate
+            noStyle
           >
-            <Input />
+            {(values) => (
+              <Form.Item
+                rules={[
+                  {
+                    type: 'string',
+                    match: regexOfMobileInChina,
+                    message: t['agent.columns.mobileNumberTips'],
+                  },
+                  ...(values.agentType === 1
+                    ? [
+                        {
+                          required: true,
+                          message: t['agent.columns.mobileNumberTips'],
+                        },
+                      ]
+                    : []),
+                ]}
+                label={t['agent.columns.phoneNumber'] + ':'}
+                labelCol={{ span: 6 }}
+                wrapperCol={{ span: 16 }}
+                labelAlign="right"
+                field="telephone"
+              >
+                <Input />
+              </Form.Item>
+            )}
           </Form.Item>
         </Form>
       </Modal>

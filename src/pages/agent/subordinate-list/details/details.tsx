@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { usePagination } from 'ahooks'
-import { PaginationProps, Drawer, Card, Table, Breadcrumb  } from '@arco-design/web-react'
+import { PaginationProps, Table, Breadcrumb  } from '@arco-design/web-react'
+import { IconLeft } from '@arco-design/web-react/icon';
 import useLocale from '@/utils/useLocale'
 import locale from '../locale'
 import { getAffiliateDataDetailColumn } from './constants'
@@ -121,20 +122,11 @@ export default function AffiliateDataDetail({
     )
   }
   return (
-    // <Drawer
-    //   // width={1400}
-    //   width={1680}
-    //   //   title={betData.gameName}
-    //   footer={null}
-    //   visible={visible}
-    //   onCancel={() => setVisible(false)}
-    //   afterClose={afterClose}
-    // >
     <>
       <div style={{ marginBottom: '10px'}}>
         <Breadcrumb>
           <Breadcrumb.Item onClick={() => setVisible(false)}>
-            <a style={{cursor: 'pointer'}}>{'<'} {t['subordinateList.back']}</a>
+            <a style={{cursor: 'pointer'}}><IconLeft /> {t['subordinateList.back']}</a>
           </Breadcrumb.Item>
           <Breadcrumb.Item>
             {t['subordinateList.list']}
@@ -159,6 +151,5 @@ export default function AffiliateDataDetail({
         // )}
       ></Table>
     </>
-    // </Drawer>
   )
 }

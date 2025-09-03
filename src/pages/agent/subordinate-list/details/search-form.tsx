@@ -145,7 +145,7 @@ function SearchForm({
           <Col span={3}>
             <div style={{ marginTop: '6px' }}>{t['subordinateList.columns.affiliateAccount']}: {detail?.agentUserName}</div>
           </Col>
-          <Col span={18}>
+          <Col span={16}>
             <Row 
               gutter={10}
             >
@@ -156,6 +156,8 @@ function SearchForm({
                   getValueFromEvent={(current) => {
                     return current
                   }}
+                  labelCol={{ flex: 'none' }}
+                  wrapperCol={{ flex: 1 }} 
                 >
                   <DatePicker.RangePicker
                     mode={'date'}
@@ -192,7 +194,7 @@ function SearchForm({
                 </FormItem>
               </Col>
 
-              <Col span={2}>
+              <Col span={3}>
                 <FormItem 
                   field="timeType"
                   labelCol={{ flex: 'none' }}
@@ -203,7 +205,8 @@ function SearchForm({
                   ></Select>
                 </FormItem>
               </Col>
-              <Col span={8}>
+
+              <Col span={7}>
                 <FormItem 
                   field="timePeriod"
                   labelCol={{ flex: 'none' }}

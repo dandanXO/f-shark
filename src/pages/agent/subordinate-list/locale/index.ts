@@ -67,7 +67,7 @@ const i18n = {
     'subordinateList.detail.columns.withdrawalAmount': '提现金额',
     'subordinateList.detail.columns.reloadAmount': '代充金额',
     'subordinateList.detail.columns.normalMember': '普通会员',
-    'subordinateList.detail.search.depositTime': '充值时间',
+    'subordinateList.detail.column.depositTime': '充值时间',
   },
   'vi-VN': {
     'subordinateList.columns.affiliateAccount': 'Tài khoản đại lý',

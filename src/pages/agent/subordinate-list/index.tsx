@@ -111,7 +111,7 @@ function SubordinateList() {
   //  提交代理弹窗
   const handleCreateModal = useCallback(() => {
     CreateModalForm.validate().then(async (res) => {
-      console.log(res, 'res')
+      // console.log(res, 'res')
       // !!!注册下级代理，国家code要用  CHN，后端文档未注释
       await creatAgent({
         ...res,
