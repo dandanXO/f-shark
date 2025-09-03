@@ -1,7 +1,7 @@
 .operationalDataPanel {
   border: 1px solid #e8e8e8;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 6%);
 
   :global(.arco-card-body) {
     padding: 16px 24px;
@@ -31,10 +31,11 @@
 
 .dataSection {
   margin-bottom: 32px;
-  
+
   &:last-child {
     margin-bottom: 0;
   }
+
   .gridPlaceholder {
     display: flex;
     flex-direction: column;
@@ -42,12 +43,12 @@
     margin: 12px 0;
     padding: 8px 0;
     font-size: 12px;
+
     .gridPlaceholderToday {
       color: #000;
       margin-bottom: 8px;
     }
   }
-
 }
 
 .sectionTitle {
@@ -70,7 +71,7 @@
   transition: all 0.3s ease;
 
   &:hover {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 10%);
     transform: translateY(-1px);
   }
 }

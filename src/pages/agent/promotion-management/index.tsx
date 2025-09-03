@@ -75,7 +75,6 @@ function PromotionManagement() {
     }
     if (type === 'export') {
       // 状态管理
-      const [qrcodeVisible, setQrcodeVisible] = useState(false) // 控制二维码显示
       getExportMemberList(record.linkCode as any)
     }
   }
@@ -183,7 +182,7 @@ function PromotionManagement() {
   )
 
   return (
-    <Card style={{ height: '100%' }}>
+    <Card style={{ minHeight: '80vh' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex' }}>
           <Title heading={5}>{t['menu.agent.link-manage']}</Title>

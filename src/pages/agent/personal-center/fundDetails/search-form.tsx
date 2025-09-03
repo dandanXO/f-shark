@@ -51,8 +51,8 @@ function SearchForm({ onSubmit }: SearchProps) {
       startTime: dayjs(rangePickerValue[0]).valueOf(),
       endTime: dayjs(rangePickerValue[1]).endOf('day').valueOf(),
       includeAgentRechargeMember: true,
-      status: values.status,
-      subTypes: values.subTypes,
+      status: values.status === -1 ? undefined : values.status,
+      subTypes: values.subTypes === -2 ? undefined : values.subTypes,
     }
     onSubmit(searchParam)
   }

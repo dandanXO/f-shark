@@ -173,7 +173,7 @@ function MyAccount() {
           <div className={styles['bank-card-list']}>
             {bankData &&
               isArray(bankData) &&
-              bankData.map((item) => {
+              bankData?.slice(0, 3).map((item) => {
                 return (
                   <div className={styles['bank-card-item']} key={item.bankId}>
                     <div className={styles['bank-card-message']}>
