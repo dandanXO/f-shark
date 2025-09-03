@@ -1,8 +1,8 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Button, Typography } from '@arco-design/web-react'
 import dayjs from 'dayjs'
 import styles from '../../styles/detail-modal.module.less'
-import { getWithdrawInfo } from '../api'
+import { getPaymentInfo } from '../api'
 import { rechargeForOthersPermission } from '@/utils/permission'
 
 const { Text } = Typography
@@ -13,9 +13,10 @@ type Props = {
   onOpenProxy: () => void
 }
 const HeaderCard: React.FC<Props> = ({ overview, member, onOpenProxy }) => {
-  console.log('member', member)
+  const [paymentInfo, setPaymentInfo] = useState()
   const load = async () => {
-    const res = await getWithdrawInfo({ agentWallet: true })
+    const res = await getPaymentInfo({ userId: member?.userId })
+    setPaymentInfo(res?.data)
   }
 
   useEffect(() => {
@@ -45,12 +46,16 @@ const HeaderCard: React.FC<Props> = ({ overview, member, onOpenProxy }) => {
               ✓ 有效会员
             </Text>
           ) : (
-            'X 无效会员'
+            <Text style={{ marginRight: 12 }}>X 无效会员</Text>
           )}
-          <Text style={{ color: 'rgb(82, 196, 26)', marginRight: 12 }}>
-            ✓ 绑定银行卡
-          </Text>
-          {member?.telephone > 0 ? (
+          {paymentInfo?.length > 0 ? (
+            <Text style={{ color: 'rgb(82, 196, 26)', marginRight: 12 }}>
+              ✓ 绑定银行卡
+            </Text>
+          ) : (
+            <Text style={{ marginRight: 12 }}>X 无绑定银行卡</Text>
+          )}
+          {overview?.telephone ? (
             <Text style={{ color: 'rgb(82, 196, 26)' }}>✓ 已绑定手机号</Text>
           ) : (
             'X 无绑定手机号'

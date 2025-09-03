@@ -1,5 +1,4 @@
 // 充值
-// api
 export enum RechargHistoryAPI {
   RechargHistory = '/agent/user/rechargeList',
   changeRechargHistoryStatus = '/external/agent/promoteLink/changeStatus',
@@ -142,7 +141,6 @@ export interface IAgentRechargHistoryResponse {
 }
 
 //提現
-// api
 export enum WithdrawalHistoryAPI {
   WithdrawalHistory = '/agent/user/withdrawList',
   changeWithdrawalHistoryStatus = '/external/agent/promoteLink/changeStatus',
@@ -215,7 +213,6 @@ export interface IWithdrawalHistoryResponse {
 }
 
 // 投注詳情
-// api
 export enum BetHistoryAPI {
   BetHistory = '/agent/user/gameBetSumList',
   changeBetHistoryStatus = '/external/agent/promoteLink/changeStatus',
@@ -454,4 +451,56 @@ export interface IWithdrawInfo {
    * 提现限额最大值
    */
   maxAmount: number
+}
+
+//會員詳情
+export enum MemberInfoAPI {
+  PaymentInfo = '/fund/withdraw/bank/userList',
+}
+
+export interface IPaymentInfoRequest {
+  /**
+   * 银行ID
+   */
+  bankId?: number
+  /**
+   * 卡号
+   */
+  cardNo?: string
+  /**
+   * 姓名, 银行卡对应真实姓名
+   */
+  name?: string
+  userId?: number
+  [property: string]: any
+}
+
+export interface IPaymentInfoResponse {
+  /**
+   * 地址
+   */
+  address: string
+  bankId: number
+  bankName: string
+  cardId: number
+  /**
+   * 卡事情
+   */
+  cardNo: string
+  createTime: number
+  /**
+   * 真实姓名
+   */
+  name: string
+  /**
+   * 选中状态, 0：未选择， 1：已选中
+   */
+  selected: number
+  /**
+   * 状态, 0：正常 1：已删除
+   */
+  status: number
+  updateTime: number
+  userId: number
+  [property: string]: any
 }

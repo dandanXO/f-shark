@@ -15,8 +15,12 @@ import {
   IBetHistoryResponse,
   IWithdrawInfoRequest,
   IWithdrawInfo,
+  MemberInfoAPI,
+  IPaymentInfoRequest,
+  IPaymentInfoResponse,
 } from './types'
 import { Records, Result } from '@/service/types'
+import { IPaymentInfo } from '@/pages/agent/recharge-withdraw/api/types'
 
 export function getAgentRechargHistory(data: IAgentRechargHistoryRequest) {
   return http.post<Result<Records<IAgentRechargHistoryResponse>>>(
@@ -52,6 +56,13 @@ export function getOrders(data: IBetOrderRequest) {
 export function getWithdrawInfo(data: IWithdrawInfoRequest) {
   return http.post<Result<IWithdrawInfo>>(
     WithdrawalHistoryAPI.GetWithdrawInfo,
+    data
+  )
+}
+
+export function getPaymentInfo(data: IPaymentInfoRequest) {
+  return http.post<Result<IPaymentInfoResponse>>(
+    MemberInfoAPI.PaymentInfo,
     data
   )
 }
