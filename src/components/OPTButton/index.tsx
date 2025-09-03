@@ -18,6 +18,7 @@ export interface ButtonProps
     | 'bindBankCard'
     | 'bindUSDT'
     | 'deleteUSDT'
+    | 'bind_telephone'
 }
 
 export interface ICaptchaResult {

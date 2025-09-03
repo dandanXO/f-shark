@@ -1,0 +1,110 @@
+.card {
+  :global(.arco-card-body) {
+    padding-top: 0;
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 50px;
+  margin-bottom: 50px;
+
+  .card_item {
+    width: 600px;
+    height: 100px;
+    display: flex;
+    background-color: var(--color-fill-2);
+    margin-bottom: 30px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+
+    .card_left_tips {
+      display: flex;
+      flex-direction: column;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 5px;
+      color: black;
+
+      &:nth-child(2) {
+        color: var(--color-text-3);
+      }
+    }
+
+    i {
+      display: block;
+      position: relative;
+      padding: 10px;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 2px solid #e0e0e0;
+      margin-right: 20px;
+    }
+
+    .card_left_tips {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card_left {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .change_password_card {
+    i::after {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      content: ' ';
+      display: block;
+      width: 20px;
+      height: 20px;
+      background: url('@/assets/common/icon_change.svg') no-repeat center center;
+      background-size: 100% 100%;
+    }
+  }
+
+  .phone_card {
+    i::after {
+      position: absolute;
+      content: ' ';
+      display: block;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: url('@/assets/common/icon_phone.svg') no-repeat center center;
+      background-size: 100% 100%;
+    }
+  }
+
+  .button {
+    width: 80px;
+    border-radius: 4px;
+  }
+}
+
+.bind-phone-modal-tips {
+  span {
+    color: blue;
+    cursor: pointer;
+  }
+}
+
+.bind-phone-modal-input {
+  :global(.arco-input-inner-wrapper) {
+    padding-right: 0;
+  }
+}

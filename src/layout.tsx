@@ -159,7 +159,18 @@ function PageLayout() {
                       () => import('./pages/agent/recharge-withdraw')
                     )}
                   ></Route>
-
+                  <Route
+                    path={`/agent/promotion-management`}
+                    component={lazyload(
+                      () => import('./pages/agent/promotion-management')
+                    )}
+                  ></Route>
+                  <Route
+                    path={`/agent/personal-center`}
+                    component={lazyload(
+                      () => import('./pages/agent/personal-center')
+                    )}
+                  ></Route>
                   <Route exact path="/">
                     <Redirect to={`/${defaultRoute}`} />
                   </Route>

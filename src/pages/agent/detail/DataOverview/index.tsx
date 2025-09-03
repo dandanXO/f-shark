@@ -147,7 +147,7 @@ export default function DataOverview({ dashBoredData }) {
 
       <Row className={'grid-demo'} justify="end">
         {t['menu.detail.dataUpdateTime']}:
-        {dayjs(dashBoredData.dataOverviewThisMonday.updateTime).format(
+        {dayjs(dashBoredData?.dataOverviewThisMonday?.updateTime).format(
           'YYYY-MM-DD HH:mm:ss'
         )}
       </Row>
