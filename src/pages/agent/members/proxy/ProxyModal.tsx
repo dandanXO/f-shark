@@ -52,9 +52,9 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const headerInfo = useMemo(() => {
     if (!proxyBalance) return null
     return (
-      <>
+      <div style={{ marginBottom: '20px' }}>
         <div>
-          <Text>账号代充余额：</Text>
+          <Text>剩余代充额度：</Text>
           <Text>{amountFilter(proxyBalance.balance)}¥</Text>
         </div>
         <div>
@@ -62,12 +62,12 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
           <Text>{amountFilter(proxyBalance.trailFee)}¥</Text>
         </div>
         <div>
-          <Text>到期时间：</Text>
+          <Text>过期时间：</Text>
           <Text>
             {dayjs(proxyBalance.expirationTime).format('YYYY-MM-DD HH-mm-ss')}
           </Text>
         </div>
-      </>
+      </div>
     )
   }, [proxyBalance])
 
@@ -119,7 +119,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
       <Form
         form={form}
         layout="vertical"
-        initialValues={{ opType: '1' }}
+        initialValues={{ opType: '1', turnoverMultiple: 1 }}
         wrapperCol={{ span: 24 }}
       >
         <Form.Item label="操作类型" field="opType" rules={[{ required: true }]}>
@@ -133,10 +133,9 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
           label="会员账号"
           field="account"
           rules={[{ required: true, message: '请输入会员账号' }]}
-          extra="可批量输入，多个账号以逗号、空格或换行分隔"
         >
           <Input.TextArea
-            placeholder="请输入会员账号，可批量输入：多个会员请以逗号、空格、或换行分隔"
+            placeholder="请输入会员账号，可快速检索；多个会员时，会员名之间加；区分"
             autoSize={{ minRows: 3, maxRows: 6 }}
           />
         </Form.Item>
@@ -156,7 +155,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
           ]}
         >
           <InputNumber
-            placeholder="仅支持输入数字"
+            placeholder="金额只支持输入数字"
             min={1}
             precision={0}
             style={{ width: '100%' }}
@@ -164,15 +163,11 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         </Form.Item>
 
         <Form.Item
-          label="流水"
+          label="流水倍数"
           field="turnoverMultiple"
-          tooltip="可选，整数或小数；示例：10"
+          rules={[{ required: true, message: '请输入流水' }]}
         >
-          <InputNumber
-            placeholder="例如 10"
-            min={0}
-            style={{ width: '100%' }}
-          />
+          <InputNumber min={0} style={{ width: '100%' }} />
         </Form.Item>
 
         <Form.Item
@@ -195,7 +190,7 @@ export default ProxyModal
 function normalizeAccounts(raw?: string): string[] {
   if (!raw) return []
   return raw
-    .split(/[\s,，\n\r]+/g)
+    .split(/[\s,，;；\n\r]+/g)
     .map((s) => s.trim())
     .filter(Boolean)
 }
