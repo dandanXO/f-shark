@@ -1,6 +1,7 @@
 import dayjs from '@/utils/timeZone'
 import { IAffiliateDataDetailListRequest } from './api/types'
 import { ColumnProps } from '@arco-design/web-react/es/Table'
+import { amountFilter } from '@/utils/common'
 
 export const defaultRangePickerValue = [
   dayjs().subtract(29, 'days').startOf('d').valueOf(),
@@ -23,8 +24,12 @@ export const getTimeType = (t: { [key: string]: string }) => {
       value: 2,
     },
     {
-      label: t['subordinateList.detail.search.depositTime'],
+      label: t['subordinateList.detail.column.depositTime'],
       value: 3,
+    },
+    {
+      label: t['subordinateList.detail.columns.loginTime'],
+      value: 4,
     },
   ]
 }
@@ -71,6 +76,9 @@ export const getAffiliateDataDetailColumn = (t: {
       title: t['subordinateList.detail.columns.memberAccount'],
       dataIndex: 'userName',
       align: 'center',
+      render: (value) => {
+        return <strong>{value || '-'}</strong>
+      }
     },
     {
       title: t['subordinateList.detail.columns.vipLevel'],
@@ -92,25 +100,29 @@ export const getAffiliateDataDetailColumn = (t: {
       title: t['subordinateList.detail.columns.firstDepositAmount'],
       dataIndex: 'firstRechargeAmount',
       align: 'center',
-      render: (value) => value || '-',
+      render: (value) => amountFilter(value),
     },
     {
       title: t['subordinateList.detail.columns.depositAmount'],
       dataIndex: 'rechargeAmount',
       align: 'center',
-      render: (value) => value || '-',
+      render: (value) => amountFilter(value),
     },
     {
       title: t['subordinateList.detail.columns.reloadAmount'],
       dataIndex: 'insteadRechargeAmount',
       align: 'center',
-      render: (value) => value || '-',
+      render: (value) => amountFilter(value),
     },
     {
       title: t['subordinateList.detail.columns.win/LossAmount'],
       dataIndex: 'profit',
       align: 'center',
-      render: (value) => value || '-',
+      render: (value) => {
+        if (value > 0) return <span style={{color: 'red'}}>{ amountFilter(value, {symbol: true}) }</span>
+        if (value < 0) return <span style={{color: 'green'}}>{ amountFilter(value) }</span>
+        return value
+      },
     },
   ]
 }
