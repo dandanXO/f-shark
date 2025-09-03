@@ -4,6 +4,10 @@ import Row from '@arco-design/web-react/es/Grid/row'
 import Col from '@arco-design/web-react/es/Grid/col'
 import styles from './index.module.less'
 import dayjs from 'dayjs'
+import {
+  rechargeForOwnPermission,
+  withdrawPermission,
+} from '@/utils/permission'
 
 const { Text } = Typography
 
@@ -64,37 +68,41 @@ const TopInfoBar: React.FC<TopInfoBarProps> = ({
       <Col span={8}>
         <Card className={styles.actionCard}>
           <div className={styles.actionContent}>
-            <div className={styles.actionItem} onClick={onRecharge}>
-              <div className={styles.actionIcon}>
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                  <circle cx="16" cy="16" r="16" fill="#52c41a" />
-                  <path d="M12 12h8v8h-8z" fill="white" />
-                  <path d="M14 14h4v4h-4z" fill="#52c41a" />
-                  <circle cx="16" cy="16" r="2" fill="white" />
-                </svg>
+            {rechargeForOwnPermission() && (
+              <div className={styles.actionItem} onClick={onRecharge}>
+                <div className={styles.actionIcon}>
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="16" fill="#52c41a" />
+                    <path d="M12 12h8v8h-8z" fill="white" />
+                    <path d="M14 14h4v4h-4z" fill="#52c41a" />
+                    <circle cx="16" cy="16" r="2" fill="white" />
+                  </svg>
+                </div>
+                <Text className={styles.actionLabel}>账户充值</Text>
               </div>
-              <Text className={styles.actionLabel}>账户充值</Text>
-            </div>
+            )}
             <div className={styles.divider}></div>
-            <div className={styles.actionItem} onClick={onWithdraw}>
-              <div className={styles.actionIcon}>
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                  <circle cx="16" cy="16" r="16" fill="#52c41a" />
-                  <path d="M8 12h16v8H8z" fill="white" />
-                  <text
-                    x="16"
-                    y="18"
-                    textAnchor="middle"
-                    fill="#52c41a"
-                    fontSize="12"
-                    fontWeight="bold"
-                  >
-                    ¥
-                  </text>
-                </svg>
+            {withdrawPermission() && (
+              <div className={styles.actionItem} onClick={onWithdraw}>
+                <div className={styles.actionIcon}>
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="16" fill="#52c41a" />
+                    <path d="M8 12h16v8H8z" fill="white" />
+                    <text
+                      x="16"
+                      y="18"
+                      textAnchor="middle"
+                      fill="#52c41a"
+                      fontSize="12"
+                      fontWeight="bold"
+                    >
+                      ¥
+                    </text>
+                  </svg>
+                </div>
+                <Text className={styles.actionLabel}>余额提现</Text>
               </div>
-              <Text className={styles.actionLabel}>余额提现</Text>
-            </div>
+            )}
           </div>
         </Card>
       </Col>
