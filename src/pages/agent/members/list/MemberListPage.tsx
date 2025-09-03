@@ -23,6 +23,7 @@ import { IVipLevelList } from '../api/types'
 import MemberDetailModal from '../detail-modal/MemberDetailModal'
 import ProxyModal from '../proxy/ProxyModal'
 import dayjs from '@/utils/timeZone'
+import { rechargeForOthersPermission } from '@/utils/permission'
 
 const MemberListPage: React.FC = () => {
   const history = useHistory()
@@ -68,6 +69,7 @@ const MemberListPage: React.FC = () => {
         timeType: values.searchType === 'createTime' ? 1 : 4,
         memberUserName: values.account,
         matchType: values.fuzzy ? 'LIKE' : 'EQ',
+        fuzzySearch: values.fuzzy ? true : false,
       }
 
       if (values.vipLevel !== 'all') params.vipLevels = [values.vipLevel]
@@ -194,15 +196,17 @@ const MemberListPage: React.FC = () => {
           <Button type={'outline'} onClick={() => openDetail(r)}>
             详情
           </Button>
-          <Button
-            type={'outline'}
-            onClick={() => {
-              setCurrentMember(r)
-              setProxyVisible(true)
-            }}
-          >
-            代充
-          </Button>
+          {rechargeForOthersPermission() && (
+            <Button
+              type={'outline'}
+              onClick={() => {
+                setCurrentMember(r)
+                setProxyVisible(true)
+              }}
+            >
+              代充
+            </Button>
+          )}
         </Space>
       ),
     },

@@ -3,6 +3,7 @@ import { Button, Typography } from '@arco-design/web-react'
 import dayjs from 'dayjs'
 import styles from '../../styles/detail-modal.module.less'
 import { getWithdrawInfo } from '../api'
+import { rechargeForOthersPermission } from '@/utils/permission'
 
 const { Text } = Typography
 
@@ -56,11 +57,18 @@ const HeaderCard: React.FC<Props> = ({ overview, member, onOpenProxy }) => {
           )}
         </div>
       </div>
-      <div>
-        <Button size="large" shape="round" type="primary" onClick={onOpenProxy}>
-          代充
-        </Button>
-      </div>
+      {rechargeForOthersPermission() && (
+        <div>
+          <Button
+            size="large"
+            shape="round"
+            type="primary"
+            onClick={onOpenProxy}
+          >
+            代充
+          </Button>
+        </div>
+      )}
     </div>
   )
 }
