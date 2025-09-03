@@ -22,6 +22,7 @@ import {
 } from '../../api/types'
 import { amountFilter } from '@/utils/common'
 import dayjs from 'dayjs'
+import { render } from 'bizcharts/lib/g-components'
 
 const { Title } = Typography
 const TabPane = Tabs.TabPane
@@ -186,8 +187,8 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
     const baseColumns = [
       {
         title: '会员账号',
-        dataIndex: 'userName',
-        key: 'userName',
+        dataIndex: 'username',
+        key: 'userame',
         width: 120,
       },
     ]
@@ -201,6 +202,13 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
             dataIndex: 'promoteRemark',
             key: 'promoteRemark',
             width: 150,
+            // render: (value: string, item) => {
+            //   if (value && value.length > 0) {
+            //     return value
+            //   } else {
+            //     return item.registerDeviceId
+            //   }
+            // },
           },
           {
             title: '注册时间',
