@@ -53,43 +53,88 @@ const WinLossView: React.FC<Props> = ({ userId, defaultRange }) => {
         gameTypeOptions()?.find((item: any) => item.value === gameId)?.label,
     },
     { title: '投注金额', dataIndex: 'betAmount' },
-    { title: '有效注金', dataIndex: 'validBetAmount' },
     {
       title: '输赢',
       dataIndex: 'settlementProfit',
       render: (v: number) => (
-        <Text style={{ color: v < 0 ? '#0a0' : v > 0 ? '#a00' : undefined }}>
+        <Text
+          style={{
+            color: v < 0 ? 'rgb(82, 196, 26)' : v > 0 ? 'red' : undefined,
+          }}
+        >
           {v}
         </Text>
       ),
     },
   ]
 
+  const sumBetAmount = rows.reduce((s, r) => s + (r.betAmount || 0), 0)
+  const sumProfit = rows.reduce((s, r) => s + (r.settlementProfit || 0), 0)
+
   return (
-    <Table
-      rowKey={(r) =>
-        r.id ?? `${r.transactionTime}-${r.gameType}-${r.betAmount}`
-      }
-      loading={loading}
-      columns={columns as any}
-      data={rows}
-      pagination={{
-        current: page,
-        pageSize,
-        total,
-        showTotal: true,
-        sizeCanChange: true,
-        pageSizeChangeResetCurrent: true,
-        showJumper: true,
-        onChange: (nextPage, nextPageSize) => {
-          const p = nextPage
-          const ps = nextPageSize ?? pageSize
-          setPage(p)
-          setPageSize(ps)
-          load(p, ps)
-        },
-      }}
-    />
+    <div>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'flex-end',
+          gap: 130,
+          padding: '8px 60px',
+          background: '#f7f8fa',
+          borderBottom: '0',
+          borderRadius: '6px 6px 0 0',
+          fontWeight: 600,
+        }}
+      >
+        <span>共计：{sumBetAmount.toLocaleString()}</span>
+        <span>
+          共计：
+          <Text
+            style={{
+              color:
+                sumProfit < 0
+                  ? 'rgb(82, 196, 26)'
+                  : sumProfit > 0
+                  ? 'red'
+                  : undefined,
+            }}
+          >
+            {sumProfit.toLocaleString()}
+          </Text>
+        </span>
+      </div>
+      <div
+        style={{
+          borderTop: 0,
+          borderRadius: '0 0 6px 6px',
+        }}
+      >
+        <Table
+          rowKey={(r) =>
+            r.id ?? `${r.transactionTime}-${r.gameType}-${r.betAmount}`
+          }
+          loading={loading}
+          columns={columns as any}
+          data={rows}
+          pagination={{
+            current: page,
+            pageSize,
+            total,
+            showTotal: true,
+            sizeCanChange: true,
+            pageSizeChangeResetCurrent: true,
+            showJumper: true,
+            onChange: (nextPage, nextPageSize) => {
+              const p = nextPage
+              const ps = nextPageSize ?? pageSize
+              setPage(p)
+              setPageSize(ps)
+              load(p, ps)
+            },
+          }}
+          border={false}
+        />
+      </div>
+    </div>
   )
 }
 

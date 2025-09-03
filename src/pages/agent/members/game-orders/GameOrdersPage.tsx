@@ -69,7 +69,7 @@ const GameOrdersPage: React.FC = () => {
         gameTypeOptions()?.find((it) => it.value === gid)?.label,
     },
     { title: '下注金额', dataIndex: 'betAmount' },
-    { title: '派奖金额', dataIndex: 'settleAmount' },
+    { title: '派彩金额', dataIndex: 'settleAmount' },
     {
       title: '输赢',
       dataIndex: 'settlementProfit',
@@ -89,8 +89,8 @@ const GameOrdersPage: React.FC = () => {
       </div>
 
       <div style={{ marginBottom: 12 }}>
-        数据时间段：{dayjs(startTs).format('YYYY-MM-DD HH:mm:ss')} ~{' '}
-        {dayjs(endTs).format('YYYY-MM-DD HH:mm:ss')}
+        数据时间段：{dayjs(startTs).format('YYYY-MM-DD')} ~{' '}
+        {dayjs(endTs + 1).format('YYYY-MM-DD')}
       </div>
 
       <Table

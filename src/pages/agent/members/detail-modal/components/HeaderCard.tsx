@@ -40,13 +40,17 @@ const HeaderCard: React.FC<Props> = ({ overview, member, onOpenProxy }) => {
         </div>
         <div>
           {member?.vipLevel > 0 ? (
-            <Text style={{ color: '#0a0', marginRight: 12 }}>✓ 有效会员</Text>
+            <Text style={{ color: 'rgb(82, 196, 26)', marginRight: 12 }}>
+              ✓ 有效会员
+            </Text>
           ) : (
             'X 无效会员'
           )}
-          <Text style={{ color: '#0a0', marginRight: 12 }}>✓ 绑定银行卡</Text>
+          <Text style={{ color: 'rgb(82, 196, 26)', marginRight: 12 }}>
+            ✓ 绑定银行卡
+          </Text>
           {member?.telephone > 0 ? (
-            <Text style={{ color: '#0a0' }}>✓ 已绑定手机号</Text>
+            <Text style={{ color: 'rgb(82, 196, 26)' }}>✓ 已绑定手机号</Text>
           ) : (
             'X 无绑定手机号'
           )}

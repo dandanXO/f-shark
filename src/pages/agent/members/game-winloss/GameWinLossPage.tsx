@@ -142,7 +142,7 @@ const GameWinLossPage: React.FC = () => {
       ),
     },
     { title: '投注金额', dataIndex: 'validBetAmount' },
-    { title: '派奖金额', dataIndex: 'settlementAmount' },
+    { title: '派彩金额', dataIndex: 'settlementAmount' },
     {
       title: '输赢',
       dataIndex: 'profit',

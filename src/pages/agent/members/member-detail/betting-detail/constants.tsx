@@ -134,7 +134,11 @@ export const getBetHistoryColumns = (
       align: 'center',
       render: (value) => {
         return (
-          <span style={{ color: value > 0 ? 'red' : value < 0 ? 'green' : '' }}>
+          <span
+            style={{
+              color: value > 0 ? 'red' : value < 0 ? 'rgb(82, 196, 26)' : '',
+            }}
+          >
             {value}
           </span>
         )

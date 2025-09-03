@@ -48,12 +48,12 @@ const ProxyRecordsView: React.FC<Props> = ({ userId, defaultRange }) => {
       dataIndex: 'amount',
       render: (v: number) => amountFilter(v),
     },
-    { title: '单号', dataIndex: 'number' },
+    { title: '账变单号', dataIndex: 'number' },
     { title: '备注', dataIndex: 'remark' },
     {
       title: '状态',
       dataIndex: 'status',
-      render: () => <Tag color="green">成功</Tag>,
+      render: () => <Tag color="rgb(82, 196, 26)">成功</Tag>,
     },
   ]
 

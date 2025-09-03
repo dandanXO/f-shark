@@ -1,4 +1,3 @@
-// members/list/MemberListPage.tsx
 import React, { useEffect, useState } from 'react'
 import { useRequest } from 'ahooks'
 import {
@@ -38,6 +37,7 @@ const MemberListPage: React.FC = () => {
   const [detailVisible, setDetailVisible] = useState(false)
   const [currentMember, setCurrentMember] = useState<MemberRow | null>(null)
   const [proxyVisible, setProxyVisible] = useState(false)
+  const [detailRange, setDetailRange] = useState()
 
   const load = async (p = page) => {
     setLoading(true)
@@ -105,6 +105,16 @@ const MemberListPage: React.FC = () => {
 
   const openDetail = (row: MemberRow) => {
     setCurrentMember(row)
+
+    const vals = form.getFieldsValue()
+    let [start, end] = (vals?.range || []) as [Dayjs, Dayjs]
+
+    if (!start || !end) {
+      start = dayjs().subtract(89, 'day').startOf('day')
+      end = dayjs().endOf('day')
+    }
+    setDetailRange([start, end])
+
     setDetailVisible(true)
   }
 
@@ -145,7 +155,7 @@ const MemberListPage: React.FC = () => {
       dataIndex: 'vipLevel',
       render: (level) => {
         if (level > 0) return <Tag color="red">有效</Tag>
-        else return <Tag color="green">无效</Tag>
+        else return <Tag color="rgb(82, 196, 26)">无效</Tag>
       },
     },
     {
@@ -170,6 +180,12 @@ const MemberListPage: React.FC = () => {
       title: '输赢',
       dataIndex: 'profit',
       sorter: (a: MemberRow, b: MemberRow) => a.profit - b.profit,
+      render: (v: number) => {
+        let color: string | undefined
+        if (v < 0) color = 'rgb(82, 196, 26)'
+        else if (v > 0) color = 'red'
+        return <span style={{ color }}>{v}</span>
+      },
     },
     {
       title: '操作',
@@ -281,11 +297,21 @@ const MemberListPage: React.FC = () => {
           },
         }}
       />
+      <div style={{ color: 'red' }}>
+        <div>红色正数代表公司盈利，绿色负数代表公司成本；</div>
+        <div>为保障数据安全及时性，只保留3个自然月内数据；</div>
+        <div>有效会员：投注金额达到1000，投注单数达到5单；</div>
+        <div>投注金额：会员下注并且已结算的注单金额，不包含取消无效注单；</div>
+        <div>下注单数：会员真实下注包含取消、和局、无效、有效订单数量；</div>
+        <div>充值金额：只统计会员自己充值的金额；</div>
+        <div>代充金额：只统计会员通过代理代充渠道的充值金额；</div>
+      </div>
 
       <MemberDetailModal
         visible={detailVisible}
         onClose={() => setDetailVisible(false)}
         member={currentMember}
+        defaultRange={detailRange}
       />
       <ProxyModal
         visible={proxyVisible}

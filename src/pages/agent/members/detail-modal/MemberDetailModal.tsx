@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Button, Divider, Modal, Space } from '@arco-design/web-react'
 import { IconLeft } from '@arco-design/web-react/icon'
-import styles from '../styles/detail-modal.module.less'
-import { MemberRow, DetailView, defaultRangePickerValue } from '../constants'
+import { MemberRow, DetailView } from '../constants'
 import ProxyModal from '../proxy/ProxyModal'
 import { getmemberDetail } from '../api'
 
@@ -13,8 +12,14 @@ import WithdrawRecordsView from './WithdrawRecordsView'
 import RechargeRecordsView from './RechargeRecordsView'
 import WinLossView from './WinLossView'
 import OrderCountView from './OrderCountView'
+import dayjs from 'dayjs'
 
-type Props = { visible: boolean; onClose: () => void; member: MemberRow | null }
+type Props = {
+  visible: boolean
+  onClose: () => void
+  member: MemberRow | null
+  defaultRange?: any
+}
 
 const TITLE_MAP: Record<DetailView, string> = {
   overview: '会员详情',
@@ -25,10 +30,19 @@ const TITLE_MAP: Record<DetailView, string> = {
   orderCount: '下注单数',
 }
 
-const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
+const MemberDetailModal: React.FC<Props> = ({
+  visible,
+  onClose,
+  member,
+  defaultRange,
+}) => {
   const [view, setView] = useState<DetailView>('overview')
   const [proxyVisible, setProxyVisible] = useState(false)
   const [overview, setOverview] = useState<any>(null)
+  const range =
+    defaultRange && defaultRange[0] && defaultRange[1]
+      ? defaultRange
+      : [dayjs().subtract(89, 'day').startOf('day'), dayjs().endOf('day')]
 
   useEffect(() => {
     if (!visible || !member) return
@@ -36,14 +50,12 @@ const MemberDetailModal: React.FC<Props> = ({ visible, onClose, member }) => {
     ;(async () => {
       const res = await getmemberDetail({
         memberUserId: member.userId,
-        statisticBegin: Number(defaultRangePickerValue[0].format('YYYYMMDD')),
-        statisticEnd: Number(defaultRangePickerValue[1].format('YYYYMMDD')),
+        statisticBegin: Number(range[0].format('YYYYMMDD')),
+        statisticEnd: Number(range[1].format('YYYYMMDD')),
       })
       setOverview(res.data)
     })()
   }, [visible, member])
-
-  const range = defaultRangePickerValue as [any, any]
 
   const overviewItems = [
     { label: '首存金额', value: overview?.firstRechargeAmount ?? 0 },

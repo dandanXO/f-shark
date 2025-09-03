@@ -57,7 +57,7 @@ const WithdrawRecordsView: React.FC<Props> = ({ userId, defaultRange }) => {
           (i) => i.value === status
         )?.label
         const color =
-          status === 30 ? 'red' : status === 31 ? 'green' : undefined
+          status === 30 ? 'red' : status === 31 ? 'rgb(82, 196, 26)' : undefined
         return <span style={{ color }}>{label}</span>
       },
     },
