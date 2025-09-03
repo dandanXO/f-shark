@@ -249,6 +249,46 @@ export default function Page() {
     return param
   }, [dashBoredData])
 
+  // 游戏数据 - 基于实际API数据
+  const gameData = useMemo(() => {
+    const params = {
+      today:
+        dashBoredData?.gameDatasToday?.map((game) => ({
+          name: game.name,
+          validBet: game.validBetAmount,
+          platformWinLoss: game.profit,
+        })) ||
+        [
+          // { name: '赢点体育', validBet: 888888, platformWinLoss: 50000 },
+          // { name: 'DB体育', validBet: 888888, platformWinLoss: 40000 },
+          // { name: 'Saba体育', validBet: 888888, platformWinLoss: -50 },
+          // { name: 'IM体育', validBet: 888888, platformWinLoss: -60 },
+          // { name: 'PLAYTECH真人', validBet: 888888, platformWinLoss: -170 },
+        ],
+      yesterday:
+        dashBoredData?.gameDatasYesterday?.map((game) => ({
+          name: game.name,
+          validBet: game.validBetAmount,
+          platformWinLoss: game.profit,
+        })) ||
+        [
+          // { name: '赢点体育', validBet: 666666, platformWinLoss: 30000 },
+          // { name: 'DB体育', validBet: 666666, platformWinLoss: 20000 },
+        ],
+      thisMonth:
+        dashBoredData?.gameDatasThisMonth?.map((game) => ({
+          name: game.name,
+          validBet: game.validBetAmount,
+          platformWinLoss: game.profit,
+        })) ||
+        [
+          // { name: '赢点体育', validBet: 999999, platformWinLoss: 100000 },
+          // { name: 'DB体育', validBet: 999999, platformWinLoss: 80000 },
+        ],
+    }
+    return params
+  }, [dashBoredData])
+
   // 获取消息数据
   const { data: messageData, refresh: refreshMessage } = useRequest(
     async () => {
@@ -309,59 +349,6 @@ export default function Page() {
     )
   }
 
-  const broadcastData = {
-    newMemberRegistration: [
-      {
-        memberAccount: 'max001',
-        domainRemark: '推广链接备注',
-        registrationTime: '2025-06-22 13:11:00',
-      },
-      {
-        memberAccount: 'max002',
-        domainRemark: '推广链接备注',
-        registrationTime: '2025-06-22 13:10:00',
-      },
-      {
-        memberAccount: 'max003',
-        domainRemark: '推广链接备注',
-        registrationTime: '2025-06-22 13:09:00',
-      },
-    ],
-    memberRecharge: [],
-    memberFirstDeposit: [],
-  }
-
-  // 游戏数据 - 基于实际API数据
-  const gameData = {
-    today: dashBoredData?.gameDatasToday?.map((game) => ({
-      name: game.name,
-      validBet: game.validBetAmount,
-      platformWinLoss: game.profit,
-    })) || [
-      { name: '赢点体育', validBet: 888888, platformWinLoss: 50000 },
-      { name: 'DB体育', validBet: 888888, platformWinLoss: 40000 },
-      { name: 'Saba体育', validBet: 888888, platformWinLoss: -50 },
-      { name: 'IM体育', validBet: 888888, platformWinLoss: -60 },
-      { name: 'PLAYTECH真人', validBet: 888888, platformWinLoss: -170 },
-    ],
-    yesterday: dashBoredData?.gameDatasYesterday?.map((game) => ({
-      name: game.name,
-      validBet: game.validBetAmount,
-      platformWinLoss: game.profit,
-    })) || [
-      { name: '赢点体育', validBet: 666666, platformWinLoss: 30000 },
-      { name: 'DB体育', validBet: 666666, platformWinLoss: 20000 },
-    ],
-    thisMonth: dashBoredData?.gameDatasThisMonth?.map((game) => ({
-      name: game.name,
-      validBet: game.validBetAmount,
-      platformWinLoss: game.profit,
-    })) || [
-      { name: '赢点体育', validBet: 999999, platformWinLoss: 100000 },
-      { name: 'DB体育', validBet: 999999, platformWinLoss: 80000 },
-    ],
-  }
-
   return (
     <Layout className={styles['dashboard-layout']}>
       <Content style={{ padding: '20px' }}>
@@ -381,7 +368,7 @@ export default function Page() {
             <OperationalDataPanel data={operationalData} />
           </Col>
           <Col span={10}>
-            <RealTimeBroadcastPanel data={broadcastData} />
+            <RealTimeBroadcastPanel />
           </Col>
         </Row>
 

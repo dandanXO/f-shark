@@ -45,6 +45,9 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
     }
   }
 
+  const currentData = getCurrentData()
+  const hasGameData = currentData && currentData.length > 0
+
   const getNumberColor = (num: number) => {
     return num >= 0 ? '#ff4d4f' : '#52c41a'
   }
@@ -57,36 +60,40 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
       width: 120,
       fixed: 'left' as const,
     },
-    ...getCurrentData().map((game, index) => ({
-      title: game.name,
-      dataIndex: `game_${index}`,
-      key: `game_${index}`,
-      width: 120,
-    })),
+    ...(hasGameData
+      ? currentData.map((game, index) => ({
+          title: game.name,
+          dataIndex: `game_${index}`,
+          key: `game_${index}`,
+          width: 120,
+        }))
+      : []),
   ]
 
-  const tableData = [
-    {
-      key: 'validBet',
-      name: '有效投注',
-      ...getCurrentData().reduce((acc, game, index) => {
-        acc[`game_${index}`] = amountFilter(game.validBet)
-        return acc
-      }, {} as any),
-    },
-    {
-      key: 'platformWinLoss',
-      name: '平台输赢',
-      ...getCurrentData().reduce((acc, game, index) => {
-        acc[`game_${index}`] = (
-          <span style={{ color: getNumberColor(game.platformWinLoss) }}>
-            {amountFilter(game.platformWinLoss, { symbol: true })}
-          </span>
-        )
-        return acc
-      }, {} as any),
-    },
-  ]
+  const tableData = hasGameData
+    ? [
+        {
+          key: 'validBet',
+          name: '有效投注',
+          ...currentData.reduce((acc, game, index) => {
+            acc[`game_${index}`] = amountFilter(game.validBet)
+            return acc
+          }, {} as any),
+        },
+        {
+          key: 'platformWinLoss',
+          name: '平台输赢',
+          ...currentData.reduce((acc, game, index) => {
+            acc[`game_${index}`] = (
+              <span style={{ color: getNumberColor(game.platformWinLoss) }}>
+                {amountFilter(game.platformWinLoss, { symbol: true })}
+              </span>
+            )
+            return acc
+          }, {} as any),
+        },
+      ]
+    : []
 
   return (
     <Card className={styles.gameDataSummaryPanel}>
@@ -106,13 +113,25 @@ const GameDataSummaryPanel: React.FC<GameDataSummaryPanelProps> = ({
       <div className={styles.tableContainer}>
         <Table
           columns={columns}
-          borderCell
-          border
           data={tableData}
+          border
+          borderCell
           pagination={false}
           size="small"
           className={styles.gameDataTable}
           scroll={{ x: 'max-content' }}
+          noDataElement={
+            <div
+              style={{
+                textAlign: 'center',
+                padding: '40px 20px',
+                color: '#999',
+                fontSize: '14px',
+              }}
+            >
+              暂无数据
+            </div>
+          }
         />
       </div>
     </Card>

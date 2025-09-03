@@ -79,6 +79,9 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
     refresh: refreshNewMember,
   } = useRequest(
     async () => {
+      if (activeTab !== 'newMemberRegistration') {
+        return { records: [] }
+      }
       const request: RealtimeNewMemberRequest = {
         current: currentPage,
         size: pageSize,
@@ -89,7 +92,6 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
     },
     {
       refreshDeps: [currentPage, activeTab],
-      ready: activeTab === 'newMemberRegistration',
     }
   )
 
@@ -100,6 +102,9 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
     refresh: refreshRecharge,
   } = useRequest(
     async () => {
+      if (activeTab !== 'memberRecharge') {
+        return { records: [] }
+      }
       const request: RealtimeRechargeRequest = {
         current: currentPage,
         size: pageSize,
@@ -109,7 +114,6 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
     },
     {
       refreshDeps: [currentPage, activeTab],
-      ready: activeTab === 'memberRecharge',
     }
   )
 
@@ -120,6 +124,9 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
     refresh: refreshFirstRecharge,
   } = useRequest(
     async () => {
+      if (activeTab !== 'memberFirstDeposit') {
+        return { records: [] }
+      }
       const request: RealtimeRechargeRequest = {
         current: currentPage,
         size: pageSize,
@@ -129,7 +136,6 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
     },
     {
       refreshDeps: [currentPage, activeTab],
-      ready: activeTab === 'memberFirstDeposit',
     }
   )
 
