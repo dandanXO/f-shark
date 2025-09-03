@@ -23,6 +23,7 @@ import {
 import { amountFilter } from '@/utils/common'
 import dayjs from 'dayjs'
 import { render } from 'bizcharts/lib/g-components'
+import { Records } from '@/service/types'
 
 const { Title } = Typography
 const TabPane = Tabs.TabPane
@@ -81,7 +82,7 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
   } = useRequest(
     async () => {
       if (activeTab !== 'newMemberRegistration') {
-        return { records: [] }
+        return { records: [], total: 0 }
       }
       const request: RealtimeNewMemberRequest = {
         current: currentPage,
@@ -104,7 +105,7 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
   } = useRequest(
     async () => {
       if (activeTab !== 'memberRecharge') {
-        return { records: [] }
+        return { records: [], total: 0 }
       }
       const request: RealtimeRechargeRequest = {
         current: currentPage,
@@ -126,7 +127,7 @@ const RealTimeBroadcastPanel: React.FC<RealTimeBroadcastPanelProps> = ({
   } = useRequest(
     async () => {
       if (activeTab !== 'memberFirstDeposit') {
-        return { records: [] }
+        return { records: [], total: 0 }
       }
       const request: RealtimeRechargeRequest = {
         current: currentPage,

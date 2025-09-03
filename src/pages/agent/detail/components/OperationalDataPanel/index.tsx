@@ -211,6 +211,8 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
               yesterdayColor={getNumberColor(
                 data.financialData.totalProfit[dataFields.second]
               )}
+              showAsMoney
+              showSymbol
             />
             <DataItem
               label="下注金额"
@@ -218,6 +220,7 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
               yesterdayValue={
                 data.financialData.bettingAmount[dataFields.second]
               }
+              showAsMoney
             />
             <DataItem
               label="首存金额"
@@ -227,6 +230,7 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
               yesterdayValue={
                 data.financialData.firstDepositAmount[dataFields.second]
               }
+              showAsMoney
             />
             <DataItem
               label="充值金额"
@@ -234,6 +238,7 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
               yesterdayValue={
                 data.financialData.rechargeAmount[dataFields.second]
               }
+              showAsMoney
             />
             <DataItem
               label="代充金额"
@@ -243,6 +248,7 @@ const OperationalDataPanel: React.FC<OperationalDataPanelProps> = ({
               yesterdayValue={
                 data.financialData.proxyRechargeAmount[dataFields.second]
               }
+              showAsMoney
             />
           </DataGrid>
         </div>

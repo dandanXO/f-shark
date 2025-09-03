@@ -11,6 +11,8 @@ interface DataItemProps {
   yesterdayValue: number | string
   todayColor?: string
   yesterdayColor?: string
+  showAsMoney?: boolean
+  showSymbol?: boolean
   className?: string
 }
 
@@ -18,8 +20,10 @@ const DataItem: React.FC<DataItemProps> = ({
   label,
   todayValue,
   yesterdayValue,
-  todayColor = '#1890ff',
-  yesterdayColor = '#333',
+  todayColor = '#000',
+  yesterdayColor = '#999',
+  showAsMoney = false,
+  showSymbol = false,
   className = '',
 }) => {
   return (
@@ -27,13 +31,17 @@ const DataItem: React.FC<DataItemProps> = ({
       <div className={styles.dataLabel}>{label}</div>
       <div className={styles.dataValues}>
         <span className={styles.todayValue} style={{ color: todayColor }}>
-          {amountFilter(todayValue, { symbol: true })}
+          {showAsMoney
+            ? amountFilter(todayValue, { symbol: showSymbol })
+            : todayValue}
         </span>
         <span
           className={styles.yesterdayValue}
           style={{ color: yesterdayColor }}
         >
-          {amountFilter(yesterdayValue, { symbol: true })}
+          {showAsMoney
+            ? amountFilter(yesterdayValue, { symbol: showSymbol })
+            : yesterdayValue}
         </span>
       </div>
     </div>

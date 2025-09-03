@@ -6,7 +6,7 @@ interface DataCardProps {
   title: string
   thisMonth: number
   lastMonth: number
-  showSign?: boolean
+  digit?: boolean
   className?: string
 }
 
@@ -14,6 +14,8 @@ const DataCard: React.FC<DataCardProps> = ({
   title,
   thisMonth,
   lastMonth,
+  // 是否显示为钱数格式，默认 false
+  digit = false,
   className = '',
 }) => {
   const getNumberColor = (num: number, { isLastMonth = false } = {}) => {
@@ -29,7 +31,7 @@ const DataCard: React.FC<DataCardProps> = ({
         <div className={styles.cardDataItem}>
           <div className={styles.thisMonth}>本月</div>
           <div style={{ color: getNumberColor(thisMonth) }}>
-            {amountFilter(thisMonth, { symbol: true })}
+            {digit ? amountFilter(thisMonth, { symbol: true }) : thisMonth}
           </div>
         </div>
         <div className={styles.cardDataItem}>
@@ -37,7 +39,7 @@ const DataCard: React.FC<DataCardProps> = ({
           <div
             style={{ color: getNumberColor(lastMonth, { isLastMonth: true }) }}
           >
-            {amountFilter(lastMonth, { symbol: true })}
+            {digit ? amountFilter(lastMonth, { symbol: true }) : lastMonth}
           </div>
         </div>
       </div>

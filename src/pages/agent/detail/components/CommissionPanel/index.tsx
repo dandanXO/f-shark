@@ -93,7 +93,6 @@ const CommissionPanel: React.FC<CommissionPanelProps> = ({ data }) => {
             title="总盈利"
             thisMonth={data.totalProfit.thisMonth}
             lastMonth={data.totalProfit.lastMonth}
-            showSign={true}
           />
 
           {/* 净盈利 */}
@@ -101,7 +100,6 @@ const CommissionPanel: React.FC<CommissionPanelProps> = ({ data }) => {
             title="净盈利"
             thisMonth={data.netProfit.thisMonth}
             lastMonth={data.netProfit.lastMonth}
-            showSign={true}
           />
 
           {/* 红利 */}
@@ -126,7 +124,6 @@ const CommissionPanel: React.FC<CommissionPanelProps> = ({ data }) => {
             title="平台费"
             thisMonth={data.platformFee.thisMonth}
             lastMonth={data.platformFee.lastMonth}
-            showSign={true}
           />
 
           {/* 存提手续费 */}
