@@ -132,7 +132,7 @@ export function getSponsoredLinksColumns(
               type="text"
               style={{ marginTop: '6px', marginRight: '2px' }}
               onClick={() => {
-                callback(record, 'export')
+                callback(record, 'download')
               }}
             >
               {t['sponsoredLinksTable.columns.export']}

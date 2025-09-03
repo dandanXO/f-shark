@@ -164,8 +164,9 @@ function SearchForm({ onSubmit }: SearchProps) {
                 initialValue={-2}
               >
                 <Select
+                  mode="multiple"
                   options={transactionOptions(t)}
-                  style={{ width: 150 }}
+                  style={{ width: 300 }}
                 ></Select>
               </Form.Item>
             </Col>

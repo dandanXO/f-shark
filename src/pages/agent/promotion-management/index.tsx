@@ -19,7 +19,6 @@ import {
   checkSponsoredLinks,
   editSponsoredLinks,
   getSponsoredLinksList,
-  getExportMemberList,
 } from './api'
 import {
   ISponsoredLinksListRequest,
@@ -66,19 +65,27 @@ function PromotionManagement() {
   ) => {
     setSponsoredLinks(record)
     if (type === 'qrco') {
-      setQrcodeVisible(true)
+      setQrcodeInfo({
+        visible: true,
+        isChceck: true,
+      })
     }
     if (type === 'edit') {
       setType(1)
       form.setFieldValue('remark', record.remark)
       setVisible(true)
     }
-    if (type === 'export') {
-      // 状态管理
-      getExportMemberList(record.linkCode as any)
+    if (type === 'download') {
+      setQrcodeInfo({
+        visible: true,
+        isChceck: false,
+      })
     }
   }
-  const [qrcodeVisible, setQrcodeVisible] = useState(false)
+  const [qrcodeInfo, setQrcodeInfo] = useState({
+    visible: false,
+    isChceck: false,
+  })
   const [visible, setVisible] = React.useState(false)
   const [type, setType] = React.useState(0)
   const [loading1, setLoading1] = React.useState(false)
@@ -223,9 +230,15 @@ function PromotionManagement() {
         />
       </div>
       <QRModal
-        visiable={qrcodeVisible}
+        visiable={qrcodeInfo.visible}
         link={getSponsoredPromoteLink(SponsoredLinks.promoteLink)}
-        setVisible={setQrcodeVisible}
+        setVisible={(value: boolean) => {
+          setQrcodeInfo({
+            ...qrcodeInfo,
+            visible: value,
+          })
+        }}
+        isCheck={qrcodeInfo.isChceck}
       />
       <Modal
         title={`${type ? t['menu.manage.modify'] : t['menu.manage.newLink']}`}
