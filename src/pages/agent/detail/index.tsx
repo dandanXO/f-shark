@@ -69,7 +69,7 @@ export default function Page() {
       }
     }
     const param = {
-      commissionRate: commissionOverviewLastMonth?.commissionRate || 0,
+      commissionRate: commissionOverviewThisMonth?.commissionRate || 0,
       lastMonthDeduction: commissionOverviewThisMonth?.deductLastMonth || 0,
       monthBeforeLastDeduction:
         commissionOverviewLastMonth?.deductLastMonth || 0,
