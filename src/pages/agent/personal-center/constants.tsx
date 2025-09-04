@@ -32,3 +32,11 @@ export const MaintainTags = (t: { [key: string]: string }) => [
     content: <Mail />,
   },
 ]
+
+export enum PersonalCenterEnum {
+  Material = 'material',
+  Account = 'account',
+  FundDetails = 'fundDetails',
+  SecurityCenter = 'securityCenter',
+  Mail = 'mail',
+}

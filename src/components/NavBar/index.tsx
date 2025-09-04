@@ -49,13 +49,14 @@ import useStorage from '@/utils/useStorage'
 import RechargeModal from '../Recharge'
 import PasswordModal, { PasswordModalProps } from './password-modal'
 import useForm from '@arco-design/web-react/es/Form/useForm'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useHistory } from 'react-router-dom'
 import { useRequest } from 'ahooks'
 import { getResetPassword, getFeeInfo } from './api'
 import dayjs from '@/utils/timeZone'
 import { rechargeForOthersPermission } from '@/utils/permission'
 import { IRoute } from '@/routes'
 import ChatwootWidget from '../Chatwoot'
+import { PersonalCenterEnum } from '@/pages/agent/personal-center/constants'
 const { VITE_PLATFORM } = import.meta.env
 const MenuItem = Menu.Item
 const { Text } = Typography
@@ -77,9 +78,13 @@ function Navbar({
   openKeys: string[]
   onOpenKeysChange: (keys: string[]) => void
 }) {
+  const history = useHistory()
   const [rechargeVisible, setRechargeVisible] = useState(false)
   const t = useLocale()
   const userInfo = useSelector((state: GlobalState) => state.userInfo)
+  // 获取store数据
+  const initTab = useSelector((state: GlobalState) => state.initTab)
+
   const dispatch = useDispatch()
 
   const [userStorage, setUser] = useStorage('user')
@@ -102,26 +107,40 @@ function Navbar({
     window.location.href = '/login?_=' + new Date().getTime()
   }
 
+  // 处理跳转个人中心
+  const onGoPage = (key) => {
+    dispatch({
+      type: 'update-personal-center-tab',
+      payload: {
+        initTab: key,
+      },
+    })
+    // 如果选中的当前不是个人中心就push到当前页面
+    if (path !== '/agent/personal-center') {
+      history.push('/agent/personal-center')
+    }
+  }
+
   // 重命名内部函数以避免混淆
   function onUserMenuItemClick(key) {
     switch (key) {
       case 'profile':
-        window.location.href = `/agent/personal-center/profile`
+        onGoPage(PersonalCenterEnum.Material)
         break
       case 'account':
-        window.location.href = `/agent/personal-center/profile`
+        onGoPage(PersonalCenterEnum.Account)
         break
       case 'fundDetail':
-        window.location.href = `/agent/personal-center/profile`
+        onGoPage(PersonalCenterEnum.FundDetails)
         break
       case 'safeCenter':
-        window.location.href = `/agent/personal-center/profile`
+        onGoPage(PersonalCenterEnum.SecurityCenter)
         break
       case 'service':
         ChatwootWidget.handleChatwoot()
         break
       case 'message':
-        window.location.href = `/agent/personal-center/profile`
+        onGoPage(PersonalCenterEnum.Mail)
         break
       case 'download':
         // window.location.href = `/agent/personal-center/download`
