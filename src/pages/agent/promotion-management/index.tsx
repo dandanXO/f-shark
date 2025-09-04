@@ -224,7 +224,7 @@ function PromotionManagement() {
           border
           borderCell
           scroll={{
-            y: 500,
+            y: 600,
           }}
           loading={loading}
           pagination={{

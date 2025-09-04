@@ -166,12 +166,15 @@ function FundDetails() {
             </div>
           </div>
           <Button
-            className={styles['button']}
-            type="primary"
+            className={reactClassNameJoin(
+              styles['button'],
+              isBindPhone ? styles['disable-button'] : ''
+            )}
+            type={isBindPhone ? 'secondary' : 'primary'}
             onClick={() => onButtonClick('phone')}
             disabled={isBindPhone}
           >
-            绑定
+            {isBindPhone ? '已绑定' : '绑定'}
           </Button>
         </div>
       </div>
