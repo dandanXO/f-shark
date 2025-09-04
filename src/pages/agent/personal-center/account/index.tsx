@@ -339,7 +339,6 @@ function MyAccount() {
       </div>
     )
   }
-
   return (
     <Card className={styles['card']}>
       <Title heading={5}>我的账户</Title>

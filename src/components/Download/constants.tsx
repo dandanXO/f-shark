@@ -51,9 +51,15 @@ export function getColumns(
             >
               下载
             </Button>
-            {/* <Button type="text" status={'danger'}>
+            <Button
+              type="text"
+              status={'danger'}
+              onClick={() => {
+                tableCallback('delete', record)
+              }}
+            >
               删除
-            </Button> */}
+            </Button>
           </>
         )
       },

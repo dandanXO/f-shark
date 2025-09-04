@@ -1,6 +1,7 @@
 // api
 export enum MemberListAPI {
   Smscode = '/user/send/smsCode',
+  smsCodeByTelephone = '/user/send/smsCodeByTelephone',
   balance = '/fund/userAccount/proxyBalance',
   AddRecharged = '/agent/user/rechangeTo',
   checkDirectSubs = '/agent/user/checkDirectSubs',

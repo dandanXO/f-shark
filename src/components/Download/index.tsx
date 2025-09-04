@@ -1,4 +1,11 @@
-import { Card, Modal, Table, Typography } from '@arco-design/web-react'
+import {
+  Button,
+  Card,
+  Message,
+  Modal,
+  Table,
+  Typography,
+} from '@arco-design/web-react'
 import { useEffect, useMemo, useRef } from 'react'
 import styles from './style/index.module.less'
 import { getExportExcelList } from '@/service/common'
@@ -9,6 +16,7 @@ import useLocale from '@/utils/useLocale'
 import { domain } from '@fenix/sdk'
 import { getColumns, status_list } from './constants'
 import locale from './locale'
+import { delExport, delExportAll } from './api'
 // title
 const { Title } = Typography
 
@@ -23,6 +31,22 @@ export default function Download({ visible, onClose }: DownloadProps) {
   const { data, refresh, loading } = useRequest(async () => {
     const { data } = await getExportExcelList({})
     return data
+  })
+
+  // 删除某个导出
+  const { run: delExportReq } = useRequest(delExport, {
+    onSuccess: () => {
+      Message.success('删除成功')
+      refresh()
+    },
+  })
+
+  // 清楚所有
+  const { run: delExportAllReq } = useRequest(delExportAll, {
+    onSuccess: () => {
+      Message.success('清理成功')
+      refresh()
+    },
   })
 
   useEffect(() => {
@@ -83,12 +107,15 @@ export default function Download({ visible, onClose }: DownloadProps) {
 
   // tableCallback
   const tableCallback = async (type, record) => {
-    debugger
     if (type === 'download') {
       handleDownload(record)
     }
-    // if (type === 'delete') {
-    // }
+    if (type === 'delete') {
+      delExportReq({ id: record?.id })
+    }
+    if (type === 'deleteAll') {
+      delExportAllReq()
+    }
   }
 
   // table columns
@@ -104,7 +131,18 @@ export default function Download({ visible, onClose }: DownloadProps) {
       footer={[]}
     >
       <Card className={styles['detail']} ref={detailRef}>
-        <Title heading={5}>{'下载列表'}</Title>
+        <div className={styles['top_view']}>
+          <Title heading={5}>{'下载列表'}</Title>
+          <Button
+            type="primary"
+            status="success"
+            onClick={() => {
+              tableCallback('deleteAll', {})
+            }}
+          >
+            全部清理
+          </Button>
+        </div>
         <Table
           rowKey="id"
           scroll={{ x: true, y: 600 }}

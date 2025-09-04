@@ -30,6 +30,7 @@ const BindPhoneModal = memo(
     handleChatwoot,
   }: BindPhoneModalProps) => {
     const t = useLocale()
+    const telephone = Form.useWatch('telephone', form)
     return (
       <Modal
         title={t['agent.columns.bindPhone']}
@@ -50,7 +51,6 @@ const BindPhoneModal = memo(
                 message: t['agent.columns.mobileNumberTips'],
               },
             ]}
-            // label={'(+86)'}
             label={t['agent.columns.phoneNumber']}
             field="telephone"
           >
@@ -81,7 +81,13 @@ const BindPhoneModal = memo(
               allowClear
               placeholder={t['agent.columns.phoneTips']}
               style={{ width: 350, paddingRight: 0 }}
-              suffix={<OTPButton validateType={'bind_telephone'} />}
+              suffix={
+                <OTPButton
+                  validateType={'bind_telephone'}
+                  telArea={'+86'}
+                  telephone={telephone}
+                />
+              }
             />
           </Form.Item>
           <Form.Item label={' '}>
