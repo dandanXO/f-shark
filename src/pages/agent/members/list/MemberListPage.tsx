@@ -109,14 +109,8 @@ const MemberListPage: React.FC = () => {
     setCurrentMember(row)
 
     const vals = form.getFieldsValue()
-    let [start, end] = (vals?.range || []) as [Dayjs, Dayjs]
-
-    if (!start || !end) {
-      start = dayjs().subtract(89, 'day').startOf('day')
-      end = dayjs().endOf('day')
-    }
+    let [start, end] = vals?.range || []
     setDetailRange([start, end])
-
     setDetailVisible(true)
   }
 
@@ -155,6 +149,7 @@ const MemberListPage: React.FC = () => {
     {
       title: '有效会员',
       dataIndex: 'vipLevel',
+      key: 'isActiveMember',
       render: (level) => {
         if (level > 0) return <Tag color="red">有效</Tag>
         else return <Tag color="rgb(82, 196, 26)">无效</Tag>
@@ -283,7 +278,7 @@ const MemberListPage: React.FC = () => {
       </Form>
 
       <Table
-        rowKey="id"
+        rowKey="userId"
         loading={loading}
         columns={columns as any}
         data={data}

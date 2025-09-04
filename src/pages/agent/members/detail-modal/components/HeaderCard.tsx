@@ -58,7 +58,7 @@ const HeaderCard: React.FC<Props> = ({ overview, member, onOpenProxy }) => {
           {overview?.telephone ? (
             <Text style={{ color: 'rgb(82, 196, 26)' }}>✓ 已绑定手机号</Text>
           ) : (
-            'X 无绑定手机号'
+            <Text>X 无绑定手机号</Text>
           )}
         </div>
       </div>

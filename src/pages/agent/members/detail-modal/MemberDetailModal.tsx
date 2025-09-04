@@ -50,8 +50,8 @@ const MemberDetailModal: React.FC<Props> = ({
     ;(async () => {
       const res = await getmemberDetail({
         memberUserId: member.userId,
-        statisticBegin: Number(range[0].format('YYYYMMDD')),
-        statisticEnd: Number(range[1].format('YYYYMMDD')),
+        statisticBegin: Number(dayjs(range[0]).format('YYYYMMDD')),
+        statisticEnd: Number(dayjs(range[1]).format('YYYYMMDD')),
       })
       setOverview(res.data)
     })()

@@ -1,8 +1,8 @@
 import dayjs from 'dayjs'
 
 export const defaultRangePickerValue = [
-  dayjs().subtract(29, 'days').startOf('d'),
-  dayjs().endOf('d'),
+  dayjs().subtract(29, 'days').startOf('d').valueOf(),
+  dayjs().endOf('d').valueOf(),
 ]
 
 export interface MemberRow {
