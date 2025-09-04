@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import useLocale from '@/utils/useLocale'
 import { useRequest } from 'ahooks'
-import { getSmsCode } from '../Recharge/api'
+import { getSmsCode, getSmsCodeByTelephone } from '../Recharge/api'
 import { Button, Message } from '@arco-design/web-react'
 
 export interface ButtonProps
@@ -11,6 +11,8 @@ export interface ButtonProps
   onClick?: (validate: any) => void
   isCountdown?: boolean
   countdown?: number
+  telephone?: number | string
+  telArea?: number | string
   validateType:
     | 'withdraw'
     | 'deleteBankCard'
@@ -18,6 +20,7 @@ export interface ButtonProps
     | 'bindBankCard'
     | 'bindUSDT'
     | 'deleteUSDT'
+    | 'bind_telephone'
 }
 
 export interface ICaptchaResult {
@@ -40,25 +43,28 @@ const OTPButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     //剩余秒数
     const [countdown, setCountdown] = useState(60)
 
-    const { run: vaildMutate } = useRequest(getSmsCode, {
-      manual: true,
-      onSuccess: (result) => {
-        setIsCountdown(true)
-        Message.success({
-          content: t['global.captchaCode.sentSuccessfully'],
-          duration: 5000,
-        })
-        if (import.meta.env.VITE_APP_ENV !== 'production') {
+    const { run: vaildMutate } = useRequest(
+      validateType === 'bind_telephone' ? getSmsCodeByTelephone : getSmsCode,
+      {
+        manual: true,
+        onSuccess: (result) => {
+          setIsCountdown(true)
           Message.success({
-            content: 'OTP: ' + result.data,
+            content: t['global.captchaCode.sentSuccessfully'],
             duration: 5000,
           })
-        }
-      },
-      onError: () => {
-        setIsCountdown(false)
-      },
-    })
+          if (import.meta.env.VITE_APP_ENV !== 'production') {
+            Message.success({
+              content: 'OTP: ' + result.data,
+              duration: 5000,
+            })
+          }
+        },
+        onError: () => {
+          setIsCountdown(false)
+        },
+      }
+    )
     useEffect(() => {
       if (isCountdown) {
         const timer = setInterval(() => {
@@ -98,9 +104,20 @@ const OTPButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
             lotNumber: result.lot_number,
             passToken: result.pass_token,
           }
+          // 额外参数
+          let extreParams = {}
+          // 绑定手机号
+          if (validateType === 'bind_telephone') {
+            extreParams = {
+              telephone: props.telephone,
+              telArea: props.telArea,
+            }
+          }
+          await vaildMutate
           vaildMutate({
             ...validate,
             validateType,
+            ...extreParams,
           })
           captcha.reset()
           captcha.destroy()

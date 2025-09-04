@@ -19,6 +19,15 @@ export function getSmsCode(request: IGetSmsCodeRequest) {
   return http.post<Result<string>>(MemberListAPI.Smscode, request)
 }
 
+/**
+ * 验证码
+ * @param request
+ * @returns
+ */
+export function getSmsCodeByTelephone(request: IGetSmsCodeRequest) {
+  return http.post<Result<string>>(MemberListAPI.smsCodeByTelephone, request)
+}
+
 export async function addRecharged(request: IAddRechargedRequest) {
   const { code, data, message } = await http.post<Result<boolean>>(
     MemberListAPI.AddRecharged,

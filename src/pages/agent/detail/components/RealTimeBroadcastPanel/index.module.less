@@ -1,0 +1,86 @@
+.realTimeBroadcastPanel {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 6%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  :global(.arco-card-body) {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+
+  :global(.arco-typography) {
+    margin: 0;
+  }
+}
+
+.tabSelector {
+  :global(.arco-tabs-nav-tab) {
+    background: #f5f5f5;
+    border-radius: 6px;
+    padding: 4px;
+  }
+
+  :global(.arco-tabs-tab) {
+    border-radius: 4px;
+    margin: 0 2px;
+
+    &.arco-tabs-tab-active {
+      background: #1890ff;
+      color: white;
+    }
+  }
+}
+
+.tableContainer {
+  margin-top: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.broadcastTable {
+  flex: 1;
+
+  :global(.arco-table-th) {
+    background: #fafafa;
+    font-weight: 600;
+    color: #333;
+  }
+
+  :global(.arco-table-td) {
+    padding: 12px 8px;
+  }
+
+  :global(.arco-table-tr:hover) {
+    background: #f5f5f5;
+  }
+}
+
+.paginationContainer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.pageSizeInfo {
+  font-size: 14px;
+  color: #666;
+}

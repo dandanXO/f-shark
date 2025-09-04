@@ -52,3 +52,6 @@ export function exportMemberList(data) {
   return http.post<Result>(MemberListAPI.ExportMemberList, data)
 }
 
+export function getProxyBalance() {
+  return http.post<Result>(MemberListAPI.ProxyBalance)
+}

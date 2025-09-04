@@ -1,45 +1,52 @@
-import { Card } from '@arco-design/web-react'
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Button,
+  Card,
+  Message,
+  Modal,
+  Table,
+  Typography,
+} from '@arco-design/web-react'
+import { useEffect, useMemo, useRef } from 'react'
 import styles from './style/index.module.less'
-import { IconDown } from '@arco-design/web-react/icon'
-import cs from 'classnames'
 import { getExportExcelList } from '@/service/common'
 import { useRequest } from 'ahooks'
 import dayjs from '@/utils/timeZone'
 import eventBus from '@/utils/eventBus'
 import useLocale from '@/utils/useLocale'
 import { domain } from '@fenix/sdk'
-// import { getAwsHost } from '@fenix/sdk/dist/utils/domain'
-const status_list = (t) => {
-  return [
-    {
-      label: t['components.generation'],
-      value: 1,
-    },
-    {
-      label: t['components.download'],
-      value: 2,
-    },
-    {
-      label: t['status.fail'],
-      value: -1,
-    },
-  ]
-}
+import { getColumns, status_list } from './constants'
+import locale from './locale'
+import { delExport, delExportAll } from './api'
+// title
+const { Title } = Typography
 
-export default function Download() {
-  const [visible, setVisible] = useState(false)
-  const t = useLocale()
+interface DownloadProps {
+  visible?: boolean // 是否显示弹窗
+  onClose?: () => void // 关闭弹窗的回调函数
+}
+export default function Download({ visible, onClose }: DownloadProps) {
+  const t = useLocale(locale)
   const detailRef = useRef(null)
 
-  const toggleVisible = (e) => {
-    e.stopPropagation()
-    setVisible(!visible)
-  }
-
-  const { data, refresh } = useRequest(async () => {
+  const { data, refresh, loading } = useRequest(async () => {
     const { data } = await getExportExcelList({})
     return data
+  })
+
+  // 删除某个导出
+  const { run: delExportReq } = useRequest(delExport, {
+    onSuccess: () => {
+      Message.success('删除成功')
+      refresh()
+    },
+  })
+
+  // 清楚所有
+  const { run: delExportAllReq } = useRequest(delExportAll, {
+    onSuccess: () => {
+      Message.success('清理成功')
+      refresh()
+    },
   })
 
   useEffect(() => {
@@ -65,28 +72,13 @@ export default function Download() {
     }
   }, [refresh, visible])
 
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        detailRef.current &&
-        !detailRef.current.contains(event.target) &&
-        event.target.id !== 'exportExcel'
-      ) {
-        setVisible(false)
-      }
-    }
-
-    document.addEventListener('click', handleClickOutside)
-    return () => {
-      document.removeEventListener('click', handleClickOutside)
-    }
-  }, [])
-
+  // 数据
   const filteredData = useMemo(() => {
     return (
       data
         ?.map((item) => {
           return {
+            id: item.id,
             createTime: item.createTime,
             formatedTime: item.createTime
               ? dayjs(item.createTime).format('YYYY-MM-DD HH:mm:ss')
@@ -102,8 +94,7 @@ export default function Download() {
     )
   }, [data, t])
 
-  const handleDownload = async (e, item) => {
-    e.stopPropagation()
+  const handleDownload = async (item) => {
     const { status, filePath, title } = item
     if (status === 2) {
       const url = `${domain.getAwsHost()}${filePath}`
@@ -111,56 +102,55 @@ export default function Download() {
       a_dom.download = title
       a_dom.href = url
       a_dom.click()
-      /* const res = await getExcel(url)
-      Message.success('下载成功')
-      const blob = new Blob([res.data], {
-        type: 'application/vnd.ms-excel',
-      })
-      const a_dom = document.getElementById('exportExcel') as HTMLAnchorElement
-      a_dom.download = title
-      a_dom.href = window.URL.createObjectURL(blob)
-      a_dom.click() */
     }
   }
-  return (
-    <div className={styles['download']}>
-      <div className={styles['title']} onClick={toggleVisible}>
-        {t['downloadList']}
-        {filteredData.length}{' '}
-        <IconDown
-          className={cs(styles['icon'], {
-            [styles['visible']]: visible,
-          })}
-        />
-      </div>
-      {visible && (
-        <Card className={styles['detail']} ref={detailRef}>
-          <div className={styles['scroll-list-container']}>
-            <ul>
-              {filteredData.map((item, index) => {
-                console.log(item)
 
-                return (
-                  <li key={index}>
-                    <div>{item.formatedTime}</div>
-                    <div title={item.title}>{item.title}</div>
-                    <div
-                      className={styles['status' + item.status]}
-                      onClick={(e) => handleDownload(e, item)}
-                    >
-                      {item.label}{' '}
-                      {/* {item.status === -1 && (
-                        <IconRefresh style={{ cursor: 'pointer' }} />
-                      )} */}
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-          <div className={styles['footer']}>{t['export.fileUploadFailed']}</div>
-        </Card>
-      )}
-    </div>
+  // tableCallback
+  const tableCallback = async (type, record) => {
+    if (type === 'download') {
+      handleDownload(record)
+    }
+    if (type === 'delete') {
+      delExportReq({ id: record?.id })
+    }
+    if (type === 'deleteAll') {
+      delExportAllReq()
+    }
+  }
+
+  // table columns
+  const columns = useMemo(() => {
+    return getColumns(t, tableCallback)
+  }, [t, tableCallback])
+
+  return (
+    <Modal
+      visible={visible}
+      onCancel={onClose}
+      style={{ width: 800 }}
+      footer={[]}
+    >
+      <Card className={styles['detail']} ref={detailRef}>
+        <div className={styles['top_view']}>
+          <Title heading={5}>{'下载列表'}</Title>
+          <Button
+            type="primary"
+            status="success"
+            onClick={() => {
+              tableCallback('deleteAll', {})
+            }}
+          >
+            全部清理
+          </Button>
+        </div>
+        <Table
+          rowKey="id"
+          scroll={{ x: true, y: 600 }}
+          loading={loading}
+          columns={columns}
+          data={filteredData}
+        />
+      </Card>
+    </Modal>
   )
 }

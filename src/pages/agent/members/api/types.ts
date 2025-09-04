@@ -8,6 +8,7 @@ export enum MemberListAPI {
   CheckMemberList = '/agent/promoteLink/checkAddPromoteLink',
   VipLevelList = '/user/vipList',
   ExportMemberList = '/agent/user/exportMemberListV2',
+  ProxyBalance = '/fund/userAccount/proxyBalance',
 }
 
 export interface IMemberListListRequest {
@@ -137,7 +138,8 @@ export interface IAddRechargedRequest {
   amount: number
   turnoverMultiple: number
   userNames: string[]
-  code: string
+  code?: string
+  rechargeType: number
 }
 
 export interface IPlatformFeeDetailRequest {
@@ -201,5 +203,3 @@ export interface IExportMemberListRequest {
   userId?: number
   [property: string]: any
 }
-
-

@@ -1,0 +1,59 @@
+.metricDisplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #e8e8e8;
+  transition: all 0.3s ease;
+  min-width: 100px;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 10%);
+    transform: translateY(-1px);
+  }
+
+  .label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .value {
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.small {
+  .label {
+    font-size: 11px;
+  }
+
+  .value {
+    font-size: 14px;
+  }
+}
+
+.medium {
+  .label {
+    font-size: 12px;
+  }
+
+  .value {
+    font-size: 16px;
+  }
+}
+
+.large {
+  .label {
+    font-size: 14px;
+  }
+
+  .value {
+    font-size: 18px;
+  }
+}

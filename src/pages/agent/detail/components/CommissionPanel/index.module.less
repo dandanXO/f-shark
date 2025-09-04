@@ -1,0 +1,99 @@
+.commissionPanel {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 6%);
+
+  :global(.arco-card-body) {
+    padding: 16px 24px;
+  }
+}
+
+.panelHeader {
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.dataGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gridRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.commissionInfoBlock {
+  padding: 16px 16px 16px 0;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  min-width: 140px;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 10%);
+    transform: translateY(-2px);
+  }
+}
+
+.blockTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.infoContent {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid #1890ff;
+  padding-left: 8px;
+  gap: 4px;
+  flex: 1;
+}
+
+.infoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+
+.infoLabel {
+  color: #666 !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+
+.infoValue {
+  color: #1890ff !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+  .gridRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gridRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .commissionInfoBlock {
+    height: auto;
+    min-height: 100px;
+  }
+}

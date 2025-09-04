@@ -78,13 +78,13 @@ function dayjsSettings(date?: string | number | Date, timeFormat?: string) {
   dayjs.updateLocale(dayjsLang, {
     weekStart: 1, // Monday is the first day of the week
   })
-  const defaultTimezone = localCache.getCache('user')?.timezone
+  const defaultTimezone = localCache.getCache('user')?.timezone || 'UTC+8' // 没设置默认北京时间
   const ianaDefaultTimezone = utcToIanaMap[defaultTimezone]
   return dayjs(date, timeFormat).tz(ianaDefaultTimezone)
 }
 
 export const defaultTimezone =
-  utcToIanaMap[localCache.getCache('user')?.timezone]
+  utcToIanaMap[localCache.getCache('user')?.timezone || 'UTC+8']
 
 export const handlePreviousDate = (form, dateType, dateTypeProps) => {
   const type = dateTypeProps[dateType]

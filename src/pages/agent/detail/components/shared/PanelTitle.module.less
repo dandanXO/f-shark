@@ -1,0 +1,30 @@
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  // margin-bottom: 16px;
+
+  .title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    margin: 0 !important;
+  }
+
+  .infoIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

@@ -7,23 +7,60 @@
  * @returns
  */
 export function amountFilter(
-  value = 0,
-  options: { symbol?: boolean; absoult?: boolean } = {
+  value: number | string = 0,
+  options: { symbol?: boolean; digit?: number; absoult?: boolean } = {
     symbol: false,
+    digit: 2,
     absoult: false,
   }
 ): string {
-  const { symbol, absoult } = options
-  const isPositive = value > 0
-  const prefix = symbol && isPositive ? '+' : ''
+  const { symbol = false, absoult = false, digit = 2 } = options
 
-  // 正数向下取整，负数向上取整
-  let amount = isPositive ? Math.floor(value) : Math.ceil(value)
-  if (absoult) {
-    amount = Math.abs(amount)
+  if (value === null || value === undefined || value === '') {
+    return '0.00'
   }
-  return prefix + amount.toLocaleString()
-}
+  // 正则 表达式匹配数字 可选的一个正负号，整数或小数
+  const validNumberRegex = /^[+-]?(\d+(\.\d*)?|\.\d+)$/
+  if (!validNumberRegex.test(String(value))) {
+    return digit === 0 ? '0' : '0.' + '0'.repeat(digit)
+  }
 
-export const sleep = (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms))
+  let processedValue = 0
+  // 如果是以 - 号开头的字符串，则转换为负数
+  if (typeof value === 'string' && value.startsWith('-')) {
+    processedValue = -Number(value.slice(1))
+  } else {
+    processedValue = Number(value)
+  }
+
+  if (isNaN(processedValue)) {
+    return digit === 0 ? '0' : '0.' + '0'.repeat(digit)
+  }
+
+  const wasNegative = processedValue < 0
+
+  if (absoult) {
+    processedValue = Math.abs(processedValue)
+  }
+  const shouldShowPlus = symbol && processedValue > 0
+  const prefix = shouldShowPlus ? '+' : ''
+  // 截断小数，不进行四舍五入
+  const multiplier = Math.pow(10, digit)
+  const truncatedValue = Math.trunc(processedValue * multiplier) / multiplier
+
+  // 格式化为指定小数位数
+  const amount = Number(truncatedValue.toFixed(digit))
+
+  // 🔧 修复：处理 -0 的情况
+  // if (amount === 0) {
+  //   amount = 0 // 强制转换 -0 为 0
+  // }
+
+  return (
+    prefix +
+    amount.toLocaleString('en-US', {
+      minimumFractionDigits: digit,
+      maximumFractionDigits: digit,
+    })
+  )
+}

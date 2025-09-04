@@ -1,5 +1,13 @@
 import http from '@/service'
-import { ICreatAgentRequest, ICreatAgentResponse, IGetSubordinateListRequest, IGetSubordinateListResponse, SubordinateListAPI } from './types'
+import { 
+  ICreatAgentRequest,
+  ICreatAgentResponse,
+  IGetSubordinateListRequest,
+  IGetSubordinateListResponse,
+  SubordinateListAPI,
+  IAffiliateStatisticListRequest,
+  IAffiliateStatisticListResponse,
+} from './types'
 import { Records, Result } from '@/service/types'
 
 /**
@@ -21,4 +29,13 @@ export function getSubordinateList(data: IGetSubordinateListRequest) {
  */
 export function creatAgent(data: ICreatAgentRequest) {
   return http.post<ICreatAgentResponse>(SubordinateListAPI.CreatAgent, data)
+}
+
+export const getAffiliateStatisticList = (
+  data: IAffiliateStatisticListRequest
+) => {
+  return http.post<Result<Records<IAffiliateStatisticListResponse>>>(
+    SubordinateListAPI.AffiliateStatisticList,
+    data
+  )
 }

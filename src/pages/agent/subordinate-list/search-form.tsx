@@ -7,11 +7,12 @@ import {
   Select,
 } from '@arco-design/web-react'
 import React from 'react'
+import { useState } from 'react'
 import styles from './styles/index.module.less'
 import useForm from '@arco-design/web-react/es/Form/useForm'
-import { status_option } from './constants'
 import useLocale from '@/utils/useLocale'
 import locale from './locale'
+import { allOptions, agentTypeOptions, defaultdataTimePeriodValue } from './constants'
 import { createAgentPermission } from '@/utils/permission'
 import { isUndefined } from 'lodash'
 import dayjs from '@/utils/timeZone'
@@ -24,24 +25,49 @@ const FormItem = Form.Item
 const Col = Grid.Col
 const Row = Grid.Row
 
+const initialFields = {
+  date: defaultdataTimePeriodValue,
+}
+
+const getAgentTypeOptions = (t) => {
+  return [
+    ...allOptions(t),
+    ...agentTypeOptions(t)
+  ]
+}
+
 function SearchForm({ onSubmit, addAgent }: searchFormProps) {
   const t = useLocale(locale)
   const [form] = useForm()
+ 
   const handleSubmit = () => {
-    const values = form.getFieldsValue()
-    const searchParam = {}
-    if (!isUndefined(values.rangeDate)) {
-      searchParam['registerTimeBegin'] = values.rangeDate[0].valueOf()
-      searchParam['registerTimeEnd'] = values.rangeDate[1].valueOf()
+    const values = form.getFieldsValue() as {
+      agentType: number
+      agentUserName: string
+      date?: string
     }
-    if (values.userName) {
-      searchParam['userName'] = values.userName
+
+    const searchParam = {
+      type: 1,
+      searchType: 1,
+      agentUserName: values.agentUserName,
     }
-    if (values.status) {
-      searchParam['status'] = values.status
+
+    if (!isUndefined(values.date)) {
+      searchParam['beginDate'] = Number(dayjs(values.date[0]).format('YYYYMMDD'))
+      searchParam['endDate'] = Number(dayjs(values.date[1]).format('YYYYMMDD'))
+    } else {
+      searchParam['beginDate'] = Number(dayjs().subtract(3, 'month').format('YYYYMMDD'))
+      searchParam['endDate'] = Number(dayjs().format('YYYYMMDD'))
     }
+
+    if (!isUndefined(values.agentType) && values.agentType !== -1) {
+      searchParam['agentType'] = values.agentType
+    }
+
     onSubmit(searchParam)
   }
+  
   const handleReset = () => {
     form.resetFields()
     onSubmit({})
@@ -50,57 +76,61 @@ function SearchForm({ onSubmit, addAgent }: searchFormProps) {
     <div className={styles['form-wrapper']}>
       <Form
         form={form}
-        initialValues={{}}
+        initialValues={initialFields}
         className={styles['form']}
-        wrapperCol={{ span: 24 }}
+        // wrapperCol={{ span: 24 }}
       >
         <div>
           <FormItem
-            label={t['subordinateList.columns.registrationTime']}
-            field="rangeDate"
-            getValueFromEvent={(_, current) => {
+            label={t['subordinateList.columns.affiliateAccount'] + ':'}
+            field="agentUserName"
+          >
+            <Input allowClear/>
+          </FormItem>
+        </div>
+        <div>
+          <FormItem
+            label={t['subordinateList.columns.agentType'] + ':'}
+            field="agentType"
+          >
+             <Select
+              allowClear
+              style={{ width: 140 }}
+              options={getAgentTypeOptions(t)}
+            ></Select>
+          </FormItem>
+        </div>
+        <div>
+          <FormItem
+            label={t['subordinateList.columns.dataTimePeriod'] + ':'}
+            field={'date'}
+            getValueFromEvent={(current) => {
               return current
             }}
           >
             <DatePicker.RangePicker
-              allowClear={false}
-              showTime
-              timezone="Etc/GMT-7"
-            />
-          </FormItem>
-        </div>
-        <div>
-          <FormItem
-            label={t['subordinateList.columns.affiliateAccount']}
-            field="userName"
-          >
-            <Input />
-          </FormItem>
-        </div>
-        <div>
-          <FormItem label={t['subordinateList.columns.status']} field="status">
-            <Select
+              mode={'date'}
               allowClear
-              style={{ width: 120 }}
-              options={status_option(t)}
+              style={{ width: 280, marginBottom: 24, marginRight: 24 }}
+              disabledDate={(current) => current.isAfter(dayjs())}
             />
           </FormItem>
         </div>
       </Form>
 
+      <Row gutter={24}>
+        <Col span={12}>
+          <Button type="primary" onClick={handleSubmit}>
+            {t['subordinateList.search']}
+          </Button>
+        </Col>
+        {/* <Col span={12}>
+          <Button onClick={handleReset}>{t['subordinateList.reset']}</Button>
+        </Col> */}
+      </Row>
       <div className={styles['right-button']}>
-        <Row gutter={24}>
-          <Col span={12}>
-            <Button type="primary" onClick={handleSubmit}>
-              {t['subordinateList.search']}
-            </Button>
-          </Col>
-          <Col span={12}>
-            <Button onClick={handleReset}>{t['subordinateList.reset']}</Button>
-          </Col>
-        </Row>
         {createAgentPermission() && (
-          <Button style={{ marginLeft: 15 }} onClick={addAgent}>
+          <Button type="primary" onClick={addAgent}>
             {t['from.add.agent']}
           </Button>
         )}

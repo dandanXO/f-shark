@@ -1,21 +1,59 @@
-import React, { useState } from 'react'
-import MemberDetail from './member-detail'
-import MemberList from './member-list'
-import styles from './styles/index.module.less'
-import { IMemberInfo } from './constants'
+import React from 'react'
+import { Switch, Route, Redirect, useRouteMatch } from 'react-router-dom'
+import { Layout } from '@arco-design/web-react'
 
-function MemberManagement() {
-  const [visibleDetail, setVisibleDetail] = useState<boolean>(false)
-  const [memberInfo, setMemberInfo] = useState<IMemberInfo>()
+import PageTopBar from './common/PageTopBar'
+import MemberListPage from './list/MemberListPage'
+import GameWinLossPage from './game-winloss/GameWinLossPage'
+import GameOrdersPage from './game-orders/GameOrdersPage'
+
+import styles from './styles/index.module.less'
+
+const FullPageLayout: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   return (
-    <div className={styles['container']}>
-      <MemberList
-        setVisbleDetail={setVisibleDetail}
-        setMemberInfo={setMemberInfo}
-      ></MemberList>
-      {visibleDetail && <MemberDetail memberInfo={memberInfo}></MemberDetail>}
-    </div>
+    <Layout className={styles.container}>
+      <Layout.Header className={styles.header}>
+        <PageTopBar />
+      </Layout.Header>
+      <Layout.Content className={styles.content}>{children}</Layout.Content>
+    </Layout>
   )
 }
 
-export default MemberManagement
+const MembersModule: React.FC = () => {
+  const { path } = useRouteMatch()
+
+  return (
+    <FullPageLayout>
+      <Switch>
+        <Route exact path={path} component={MemberListPage} />
+
+        <Route
+          exact
+          path={`${path}/:memberId/games`}
+          render={(props) => (
+            <GameWinLossPage key={props.match.params.memberId} />
+          )}
+        />
+
+        <Route
+          exact
+          path={`${path}/:memberId/games/:gameId/orders`}
+          render={(props) => (
+            <GameOrdersPage
+              key={`${props.match.params.memberId}-${
+                props.match.params.gameId
+              }-${props.location.search || ''}`}
+            />
+          )}
+        />
+
+        <Redirect to={path} />
+      </Switch>
+    </FullPageLayout>
+  )
+}
+
+export default MembersModule

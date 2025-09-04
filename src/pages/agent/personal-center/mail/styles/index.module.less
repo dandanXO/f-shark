@@ -1,0 +1,40 @@
+.app-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.announcement {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.red {
+  position: absolute;
+  left: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: red;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.card {
+  :global(.arco-card-body) {
+    padding-top: 0;
+  }
+  :global(.arco-list) {
+    padding-left: 100px;
+  }
+  :global(.arco-list-item) {
+    position: relative;
+    overflow: visible;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}

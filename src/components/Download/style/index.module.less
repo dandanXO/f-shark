@@ -1,82 +1,9 @@
-.download {
-  position: relative;
-  color: var(--color-text-1);
-
-  .title {
-    cursor: pointer;
-    border: solid thin #999;
-    padding: 0 5px; /* 火狐 */
-    user-select: none; /* webkit浏览器 */
-    user-select: none; /* IE10 */
-    user-select: none; /* 早期浏览器 */
-    user-select: none;
-
-    .icon {
-      transition: all ease-in 0.2s;
-
-      &.visible {
-        transform: rotate(180deg);
-      }
-    }
-  }
-
-  .detail {
-    width: 400px;
-    height: 300px;
-    position: absolute;
-    top: 40px;
-    left: -200px;
-    border: solid thin #999;
-    font-size: 13px;
-
-    .scroll-list-container {
-      height: 250px;
-      overflow-y: auto;
-
-      ul {
-        li {
-          display: flex;
-          justify-content: space-between;
-          text-align: left;
-          line-height: 25px;
-
-          > div:nth-child(1) {
-            width: 140px;
-          }
-
-          > div:nth-child(2) {
-            width: 135px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-          }
-
-          > div:nth-child(3) {
-            width: 50px;
-
-            &.status1 {
-              color: #072ca6;
-            }
-
-            &.status2 {
-              color: #008026;
-              cursor: pointer;
-            }
-
-            &.status-1 {
-              color: #cb272d;
-            }
-          }
-        }
-      }
-    }
-
-    .footer {
-      color: #999;
-      font-size: 12px;
-      position: absolute;
-      left: 30px;
-      bottom: 10px;
-    }
+.top_view {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  h5 {
+    margin-bottom: 0;
   }
 }

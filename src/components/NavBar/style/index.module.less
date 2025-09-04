@@ -95,6 +95,21 @@
   vertical-align: text-bottom;
 }
 
+// 个人中心下拉框样式
+:global(.arco-dropdown-menu) {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+// 确保下拉框容器有足够的高度显示所有菜单项
+:global(.arco-dropdown) {
+  .arco-dropdown-menu {
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    min-width: 160px;
+  }
+}
+
 .fixed-settings {
   position: fixed;
   top: 280px;

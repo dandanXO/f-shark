@@ -1,3 +1,4 @@
+import { PersonalCenterEnum } from '@/pages/agent/personal-center/constants'
 import defaultSettings from '../settings.json'
 export interface GlobalState {
   settings?: typeof defaultSettings
@@ -10,8 +11,10 @@ export interface GlobalState {
     email?: string
     withdrawVal?: number
     permissions: Record<string, string[]>
+    createTime?: number
   }
   balance: number
+  initTab: PersonalCenterEnum
   userLoading?: boolean
 }
 
@@ -22,6 +25,7 @@ const initialState: GlobalState = {
   },
 
   balance: 0,
+  initTab: PersonalCenterEnum.Material,
 }
 
 export default function store(state = initialState, action) {
@@ -46,6 +50,13 @@ export default function store(state = initialState, action) {
       return {
         ...state,
         balance,
+      }
+    }
+    case 'update-personal-center-tab': {
+      const { initTab } = action.payload
+      return {
+        ...state,
+        initTab,
       }
     }
     default:

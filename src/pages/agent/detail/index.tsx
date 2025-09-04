@@ -1,372 +1,396 @@
-import Row from '@arco-design/web-react/es/Grid/row'
-import React, { useEffect, useMemo, useState } from 'react'
-import styles from './styles/index.module.less'
-import { getMemberManagement } from './api'
-import { Card, Layout } from '@arco-design/web-react'
-import Title from '@arco-design/web-react/es/Typography/title'
-import DataOverview from './DataOverview'
-import AgentChage from './AgentChange'
-import locale from './locale'
-import useLocale from '@/utils/useLocale'
-import LinkMessage from '@/pages/agent/detail/LinkManage'
-import { getAgentMessageList, getHasRead } from '@/components/MessageBox/api'
+import React, { useEffect, useState, useCallback, useMemo } from 'react'
 import { useRequest } from 'ahooks'
-import MessageModal from '@/components/MessageBox/modal'
+import { Layout, Spin } from '@arco-design/web-react'
+import Row from '@arco-design/web-react/es/Grid/row'
+import Col from '@arco-design/web-react/es/Grid/col'
+import styles from './styles/dashboard.module.less'
 
-const Sider = Layout.Sider
-const Content = Layout.Content
+// 导入API和类型
+import { getMemberManagement } from './api'
+import { DashboardData } from './api/types'
+import { getAgentMessageList, getHasRead } from '@/components/MessageBox/api'
+import MessageModal, { MessageModalProps } from '@/components/MessageBox/modal'
+
+// 导入新创建的组件
+import {
+  TopInfoBar,
+  CommissionPanel,
+  OperationalDataPanel,
+  RealTimeBroadcastPanel,
+  GameDataSummaryPanel,
+} from './components'
+import { CommissionData } from './components/CommissionPanel'
+import WithdrawModal from '../recharge-withdraw/withdraw'
+import RechargeModal from '../recharge-withdraw/recharge'
+
+const { Content } = Layout
 
 export default function Page() {
-  const DashboardCard = ({
-    title,
-    firstTitle,
-    secondTitle,
-    firstData,
-    secondData,
-  }) => {
-    return (
-      <div className={styles['dashboard-card']}>
-        {title && <div className={styles['card-title']}>{title}</div>}
+  // API数据状态
+  // const [dashBoredData, setDashBoredData] = useState<DashboardData | null>(null)
+  const [messageModalData, setMessageModalData] =
+    useState<MessageModalProps | null>()
+  const [withdrawVisible, setWithdrawVisible] = useState(false)
+  const [rechargeVisible, setRechargeVisible] = useState(false)
+  // const [isLoading, setIsLoading] = useState(true)
 
-        <div className={styles['card-subtitle']}>
-          <span style={{ marginRight: '25px' }}>{firstTitle}</span>
-          <span style={{ fontWeight: 'bold' }}>{firstData}</span>
-        </div>
-        <div className={styles['card-content']}>
-          <span style={{ marginRight: '25px' }}>{secondTitle}</span>
-          <span>{secondData}</span>
-        </div>
-      </div>
-    )
-  }
-  const t = useLocale(locale)
-  const [dashBoredData, setDashBoredData] = React.useState<any>({})
-  useEffect(() => {
-    fetchDashBoredData()
-  }, [])
-
-  const fetchDashBoredData = async () => {
-    try {
-      const response = await getMemberManagement({}) // Replace with your API endpoint
-      // const data = await response.json();
-      setDashBoredData(response.data)
-    } catch (error) {
-      console.error('Error fetching select options:', error)
-    }
-  }
-
-  const [data, setData] = useState([])
-  const { runAsync } = useRequest(
+  const {
+    data: dashBoredData,
+    loading,
+    refresh: refreshDashBoredData,
+  } = useRequest(
     async () => {
-      const { data } = await getAgentMessageList({
-        messageType: 1,
-        size: 500,
-      })
-      const filteredRecords = data?.records?.filter(
-        (item) => item.isPopup === true && item.status === 1
-      )
-      setData(filteredRecords)
-      return filteredRecords
+      const response = await getMemberManagement()
+      return response.data
     },
     {
-      manual: true,
+      refreshDeps: [],
     }
   )
 
-  const [messageModalData, setMessageModalData] = useState({
-    visiable: false,
-  } as {
-    visiable: boolean
-    title: string
-    message: string
-    createTime: string
-    id: number
-  })
+  const commissionData: CommissionData = useMemo(() => {
+    const commissionOverviewThisMonth =
+      dashBoredData?.commissionOverviewThisMonth
+    const commissionOverviewLastMonth =
+      dashBoredData?.commissionOverviewLastMonth
 
-  useMemo(() => {
-    if (data) {
-      if (data.length) {
-        setMessageModalData({
-          visiable: true,
-          title: data[0].title,
-          message: data[0].message,
-          createTime: data[0].createTime,
-          id: data[0].id,
-        })
+    if (!commissionOverviewThisMonth || !commissionOverviewLastMonth) {
+      return {
+        commissionRate: 0,
+        lastMonthDeduction: 0,
+        monthBeforeLastDeduction: 0,
+        totalProfit: { thisMonth: 0, lastMonth: 0 },
+        netProfit: { thisMonth: 0, lastMonth: 0 },
+        bonus: { thisMonth: 0, lastMonth: 0 },
+        estimatedCommission: { thisMonth: 0, lastMonth: 0 },
+        platformFee: { thisMonth: 0, lastMonth: 0 },
+        depositWithdrawFee: { thisMonth: 0, lastMonth: 0 },
+        rebate: { thisMonth: 0, lastMonth: 0 },
       }
     }
-  }, [data])
+    const param = {
+      commissionRate: commissionOverviewThisMonth?.commissionRate || 0,
+      lastMonthDeduction: commissionOverviewThisMonth?.deductLastMonth || 0,
+      monthBeforeLastDeduction:
+        commissionOverviewLastMonth?.deductLastMonth || 0,
+      // 总盈利
+      totalProfit: {
+        thisMonth: commissionOverviewThisMonth.totalProfit || 0,
+        lastMonth: commissionOverviewLastMonth.totalProfit || 0,
+      },
+      // 净盈利
+      netProfit: {
+        thisMonth: commissionOverviewThisMonth.netProfit || 0,
+        lastMonth: commissionOverviewLastMonth.netProfit || 0,
+      },
+      // 红利
+      bonus: {
+        thisMonth: commissionOverviewThisMonth.dividend || 0,
+        lastMonth: commissionOverviewLastMonth.dividend || 0,
+      },
+      // 预计会员佣金
+      estimatedCommission: {
+        thisMonth: commissionOverviewThisMonth.commission || 0,
+        lastMonth: commissionOverviewLastMonth.commission || 0,
+      },
+      // 平台费
+      platformFee: {
+        thisMonth: commissionOverviewThisMonth.platformFee || 0,
+        lastMonth: commissionOverviewLastMonth.platformFee || 0,
+      },
+      // 存提手续费
+      depositWithdrawFee: {
+        thisMonth: commissionOverviewThisMonth.rechargeWithdrawFee || 0,
+        lastMonth: commissionOverviewLastMonth.rechargeWithdrawFee || 0,
+      },
+      // 返水
+      rebate: {
+        thisMonth: commissionOverviewThisMonth.rebate || 0,
+        lastMonth: commissionOverviewLastMonth.rebate || 0,
+      },
+    }
+    return param
+  }, [dashBoredData])
 
-  const handleModalSubmit = async () => {
-    const newData = data.slice(1)
-    setData(newData)
-    setMessageModalData({
-      ...messageModalData,
-      visiable: false,
-    })
-    await getHasRead({ id: messageModalData.id, messageType: 1 })
-  }
+  const operationalData = useMemo(() => {
+    const dataOverviewToday = dashBoredData?.dataOverviewToday
+    const dataOverviewYesterday = dashBoredData?.dataOverviewYesterday
+    const dataOverviewThisMonth = dashBoredData?.dataOverviewThisMonth
+    const dataOverviewLastMonth = dashBoredData?.dataOverviewLastMonth
 
-  const handleModalCancel = async () => {
-    const newData = data.slice(1)
-    setData(newData)
-    setMessageModalData({
-      ...messageModalData,
-      visiable: false,
-    })
-    await getHasRead({ id: messageModalData.id, messageType: 1 })
-  }
+    if (
+      !dataOverviewToday ||
+      !dataOverviewYesterday ||
+      !dataOverviewThisMonth ||
+      !dataOverviewLastMonth
+    ) {
+      return {
+        memberCounts: {
+          newRegistered: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          betting: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          firstDeposit: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          recharge: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          proxyRecharge: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+        },
+        financialData: {
+          totalProfit: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          bettingAmount: { today: 0, yesterday: 0, thisMonth: 0, lastMonth: 0 },
+          firstDepositAmount: {
+            today: 0,
+            yesterday: 0,
+            thisMonth: 0,
+            lastMonth: 0,
+          },
+          rechargeAmount: {
+            today: 0,
+            yesterday: 0,
+            thisMonth: 0,
+            lastMonth: 0,
+          },
+          proxyRechargeAmount: {
+            today: 0,
+            yesterday: 0,
+            thisMonth: 0,
+            lastMonth: 0,
+          },
+        },
+      }
+    }
+
+    const param = {
+      memberCounts: {
+        newRegistered: {
+          today: Number(dataOverviewToday.newMembers) || 0,
+          yesterday: Number(dataOverviewYesterday.newMembers) || 0,
+          thisMonth: Number(dataOverviewThisMonth.newMembers) || 0,
+          lastMonth: Number(dataOverviewLastMonth.newMembers) || 0,
+        },
+        betting: {
+          today: Number(dataOverviewToday.betMemberCount) || 0,
+          yesterday: Number(dataOverviewYesterday.betMemberCount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.betMemberCount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.betMemberCount) || 0,
+        },
+        firstDeposit: {
+          today: Number(dataOverviewToday.firstRechargeMemberCount) || 0,
+          yesterday:
+            Number(dataOverviewYesterday.firstRechargeMemberCount) || 0,
+          thisMonth:
+            Number(dataOverviewThisMonth.firstRechargeMemberCount) || 0,
+          lastMonth:
+            Number(dataOverviewLastMonth.firstRechargeMemberCount) || 0,
+        },
+        recharge: {
+          today: Number(dataOverviewToday.rechargeCount) || 0,
+          yesterday: Number(dataOverviewYesterday.rechargeCount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.rechargeCount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.rechargeCount) || 0,
+        },
+        proxyRecharge: {
+          today: Number(dataOverviewToday.insteadRechargeCount) || 0,
+          yesterday: Number(dataOverviewYesterday.insteadRechargeCount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.insteadRechargeCount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.insteadRechargeCount) || 0,
+        },
+      },
+      financialData: {
+        totalProfit: {
+          today: Number(dataOverviewToday.companyProfit) || 0,
+          yesterday: Number(dataOverviewYesterday.companyProfit) || 0,
+          thisMonth: Number(dataOverviewThisMonth.companyProfit) || 0,
+          lastMonth: Number(dataOverviewLastMonth.companyProfit) || 0,
+        },
+        bettingAmount: {
+          today: Number(dataOverviewToday.betAmount) || 0,
+          yesterday: Number(dataOverviewYesterday.betAmount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.betAmount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.betAmount) || 0,
+        },
+        firstDepositAmount: {
+          today: Number(dataOverviewToday.firstRechargeMemberAmount) || 0,
+          yesterday:
+            Number(dataOverviewYesterday.firstRechargeMemberAmount) || 0,
+          thisMonth:
+            Number(dataOverviewThisMonth.firstRechargeMemberAmount) || 0,
+          lastMonth:
+            Number(dataOverviewLastMonth.firstRechargeMemberAmount) || 0,
+        },
+        rechargeAmount: {
+          today: Number(dataOverviewToday.rechargeAmount) || 0,
+          yesterday: Number(dataOverviewYesterday.rechargeAmount) || 0,
+          thisMonth: Number(dataOverviewThisMonth.rechargeAmount) || 0,
+          lastMonth: Number(dataOverviewLastMonth.rechargeAmount) || 0,
+        },
+        proxyRechargeAmount: {
+          today: Number(dataOverviewToday.insteadRecharge) || 0,
+          yesterday: Number(dataOverviewYesterday.insteadRecharge) || 0,
+          thisMonth: Number(dataOverviewThisMonth.insteadRecharge) || 0,
+          lastMonth: Number(dataOverviewLastMonth.insteadRecharge) || 0,
+        },
+      },
+    }
+    return param
+  }, [dashBoredData])
+
+  const topBarData = useMemo(() => {
+    // const todayMemberProfile = dashBoredData?.todayMemberProfile
+    const dataOverviewThisMonth = dashBoredData?.dataOverviewThisMonth
+    if (!dataOverviewThisMonth) {
+      return {
+        activeMembersThisMonth: 0,
+        rechargeMembersThisMonth: 0,
+      }
+    }
+    const param = {
+      activeMembersThisMonth: Number(dataOverviewThisMonth?.activeMembers) || 0,
+      rechargeMembersThisMonth:
+        Number(dataOverviewThisMonth?.rechargeCount) || 0,
+    }
+    return param
+  }, [dashBoredData])
+
+  // 游戏数据 - 基于实际API数据
+  const gameData = useMemo(() => {
+    const params = {
+      today:
+        dashBoredData?.gameDatasToday?.map((game) => ({
+          name: game.name,
+          validBet: game.validBetAmount,
+          platformWinLoss: game.profit,
+        })) ||
+        [
+          // { name: '赢点体育', validBet: 888888, platformWinLoss: 50000 },
+          // { name: 'DB体育', validBet: 888888, platformWinLoss: 40000 },
+          // { name: 'Saba体育', validBet: 888888, platformWinLoss: -50 },
+          // { name: 'IM体育', validBet: 888888, platformWinLoss: -60 },
+          // { name: 'PLAYTECH真人', validBet: 888888, platformWinLoss: -170 },
+        ],
+      yesterday:
+        dashBoredData?.gameDatasYesterday?.map((game) => ({
+          name: game.name,
+          validBet: game.validBetAmount,
+          platformWinLoss: game.profit,
+        })) ||
+        [
+          // { name: '赢点体育', validBet: 666666, platformWinLoss: 30000 },
+          // { name: 'DB体育', validBet: 666666, platformWinLoss: 20000 },
+        ],
+      thisMonth:
+        dashBoredData?.gameDatasThisMonth?.map((game) => ({
+          name: game.name,
+          validBet: game.validBetAmount,
+          platformWinLoss: game.profit,
+        })) ||
+        [
+          // { name: '赢点体育', validBet: 999999, platformWinLoss: 100000 },
+          // { name: 'DB体育', validBet: 999999, platformWinLoss: 80000 },
+        ],
+    }
+    return params
+  }, [dashBoredData])
+
+  // 获取消息数据
+  const { data: messageData, refresh: refreshMessage } = useRequest(
+    async () => {
+      const res = await getAgentMessageList({
+        current: 1,
+        size: 1,
+        messageType: 1,
+      })
+      return res.data
+    },
+    {
+      loadingDelay: 100,
+    }
+  )
+
+  // useEffect(() => {
+  //   fetchDashBoredData()
+  // }, [])
 
   useEffect(() => {
-    if (!localStorage.getItem('afterLogin')) {
-      localStorage.setItem('afterLogin', 'true')
-      runAsync()
+    if (messageData?.records?.[0]?.status === 1) {
+      setMessageModalData({
+        visiable: true,
+        title: messageData.records[0].title,
+        message: messageData.records[0].message,
+        createTime: messageData.records[0].createTime,
+        onSubmitModal: handleModalSubmit,
+        onCancelModal: handleModalCancel,
+      })
     }
-  }, [runAsync])
+  }, [messageData])
+
+  // 关闭弹窗
+  const handleModalCancel = useCallback(() => {
+    setMessageModalData({
+      ...messageModalData,
+      visiable: false,
+    })
+  }, [messageModalData])
+
+  // 提交弹窗
+  const handleModalSubmit = useCallback(async () => {
+    if (messageData?.records?.[0]?.id) {
+      await getHasRead({ id: messageData.records[0].id, messageType: 1 })
+      refreshMessage()
+    }
+    handleModalCancel()
+  }, [messageData, refreshMessage, handleModalCancel])
+
+  // 如果正在加载，显示加载状态
+  if (loading) {
+    return (
+      <Layout className={styles['dashboard-layout']}>
+        <Content style={{ padding: '20px', textAlign: 'center' }}>
+          <Spin size={40} />
+        </Content>
+      </Layout>
+    )
+  }
 
   return (
-    dashBoredData?.commissionOverviewLastMonth && (
-      <Layout>
-        <Content
-          style={{
-            width: '40%',
-            overflow: 'scroll',
-            marginRight: '20px',
-            // minWidth: '1100px',
-          }}
-        >
-          <Card
-            hoverable
-            style={{ marginBottom: 20, minWidth: '800px', overflow: 'auto' }}
-          >
-            <Row align="center">
-              <Title heading={5}>{t['menu.detail.commissionOverview']}</Title>
-              <Title
-                type="secondary"
-                style={{ marginLeft: '20px' }}
-                color="red"
-                heading={6}
-              >
-                {t['AgentDetail.comissionRate']}:{' '}
-                {dashBoredData.commissionOverviewThisMonth.commissionRate || 0}%
-              </Title>
-            </Row>
-            <div className="grid-demo">
-              <Row className="grid-box" style={{ marginBottom: 16 }}>
-                <DashboardCard
-                  title={t['menu.detail.totalProfitability']}
-                  firstTitle={t['menu.detail.thisMonth']}
-                  secondTitle={t['menu.detail.lastMonth']}
-                  firstData={
-                    dashBoredData.commissionOverviewThisMonth.totalProfit ?? 0
-                  }
-                  secondData={
-                    dashBoredData.commissionOverviewLastMonth.totalProfit
-                  }
-                />
+    <Layout className={styles['dashboard-layout']}>
+      <Content style={{ padding: '20px' }}>
+        {/* 顶部信息栏 */}
+        <TopInfoBar
+          historicalRechargeMembers={topBarData.rechargeMembersThisMonth}
+          thisMonthActiveMembers={topBarData.activeMembersThisMonth}
+          onRecharge={() => setRechargeVisible(true)}
+          onWithdraw={() => setWithdrawVisible(true)}
+        />
 
-                {/* TODO 缺少有效投注額 */}
+        {/* 运营数据和实时播报 */}
+        <Row gutter={[20, 20]}>
+          <Col span={14}>
+            {/* 本月会员佣金面板 */}
+            <CommissionPanel data={commissionData} />
+            <OperationalDataPanel data={operationalData} />
+          </Col>
+          <Col span={10}>
+            <RealTimeBroadcastPanel />
+          </Col>
+        </Row>
 
-                <DashboardCard
-                  title={t['menu.detail.dividend']}
-                  firstTitle={t['menu.detail.thisMonth']}
-                  secondTitle={t['menu.detail.lastMonth']}
-                  firstData={
-                    dashBoredData.commissionOverviewThisMonth.dividend ?? 0
-                  }
-                  secondData={
-                    dashBoredData.commissionOverviewLastMonth.dividend
-                  }
-                />
-                <DashboardCard
-                  title={t['menu.detail.returnToTheWater']}
-                  firstTitle={t['menu.detail.thisMonth']}
-                  secondTitle={t['menu.detail.lastMonth']}
-                  firstData={
-                    dashBoredData.commissionOverviewThisMonth.rebate ?? 0
-                  }
-                  secondData={dashBoredData.commissionOverviewLastMonth.rebate}
-                />
+        {/* 游戏数据汇总 */}
+        <GameDataSummaryPanel data={gameData} />
 
-                <DashboardCard
-                  title={t['AgentDetail.validMemberCount']}
-                  firstTitle={t['menu.detail.thisMonth']}
-                  secondTitle={t['menu.detail.lastMonth']}
-                  firstData={
-                    dashBoredData.commissionOverviewThisMonth
-                      .validMemberCount ?? 0
-                  }
-                  secondData={
-                    dashBoredData.commissionOverviewLastMonth.validMemberCount
-                  }
-                />
-              </Row>
-            </div>
-          </Card>
-          <DataOverview dashBoredData={dashBoredData} />
-          <AgentChage />
-        </Content>
-        <Sider style={{ width: '670px' }}>
-          <LinkMessage />
-        </Sider>
-
+        {/* 消息弹窗 */}
         <MessageModal
           visiable={messageModalData?.visiable}
           {...messageModalData}
           onSubmitModal={handleModalSubmit}
           onCancelModal={handleModalCancel}
         />
-      </Layout>
-    )
+        <WithdrawModal
+          visible={withdrawVisible}
+          onCancelModal={() => setWithdrawVisible(false)}
+        />
+        <RechargeModal
+          visible={rechargeVisible}
+          onCancelModal={() => setRechargeVisible(false)}
+        />
+      </Content>
+    </Layout>
   )
 }
-
-//  <Card hoverable style={{ marginBottom: 20 }}>
-//         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-//           <Space>
-//             <Title>{t['menu.detail.gameData']}</Title>
-//             <Button
-//               disabled={!dashBoredData?.gameDatasToday}
-//               type={activeIndex === 0 ? 'primary' : 'secondary'}
-//               onClick={() => setActiveIndex(0)}
-//             >
-//               {t['menu.detail.today']}
-//             </Button>
-//             <Button
-//               disabled={!dashBoredData?.gameDatasYesterday}
-//               type={activeIndex === 1 ? 'primary' : 'secondary'}
-//               onClick={() => setActiveIndex(1)}
-//             >
-//               {t['menu.detail.yesterday']}
-//             </Button>
-//             <Button
-//               type={activeIndex === 2 ? 'primary' : 'secondary'}
-//               onClick={() => setActiveIndex(2)}
-//             >
-//               {t['menu.detail.thisMonth']}
-//             </Button>
-//             {/* <span>{updateTime}</span> */}
-//           </Space>
-//           <span>
-//             {t['menu.detail.dataUpdateTime']}:
-//             {dayjs(dashBoredData.dataOverviewThisMonday.updateTime).format(
-//               'YYYY-MM-DD HH:mm:ss'
-//             )}
-//           </span>
-//         </div>
-
-//         <div className={styles['table-container']}>
-//           {activeIndex === 0 ? (
-//             <table>
-//               <thead>
-//                 <tr>
-//                   <th className={styles['fixed-column']}>
-//                     {t['menu.detail.gameName']}
-//                   </th>
-//                   {dashBoredData.gameDatasToday?.map((item, index) => (
-//                     <th key={index}>{item.name}</th>
-//                   ))}
-//                 </tr>
-//               </thead>
-//               <tbody>
-//                 <tr>
-//                   <td className={styles['fixed-column']}>
-//                     {t['menu.detail.effectiveBet']}
-//                   </td>
-//                   {dashBoredData.gameDatasToday?.map((cell, cellIndex) => (
-//                     <td key={cellIndex}>{cell.validBetAmount}</td>
-//                   ))}
-//                 </tr>
-//                 <tr>
-//                   <td className={styles['fixed-column']}>
-//                     {t['menu.detail.winWin']}
-//                   </td>
-//                   {dashBoredData.gameDatasToday?.map((cell, cellIndex) => (
-//                     <td key={cellIndex}>{cell.profit}</td>
-//                   ))}
-//                 </tr>
-//               </tbody>
-//             </table>
-//           ) : activeIndex === 1 ? (
-//             <table>
-//               <thead>
-//                 <tr>
-//                   <th className={styles['fixed-column']}>
-//                     {t['menu.detail.gameName']}
-//                   </th>
-//                   {dashBoredData.gameDatasYesterday?.map((item, index) => (
-//                     <th key={index}>{item.name}</th>
-//                   ))}
-//                 </tr>
-//               </thead>
-//               <tbody>
-//                 <tr>
-//                   <td className={styles['fixed-column']}>
-//                     {t['menu.detail.effectiveBet']}{' '}
-//                   </td>
-//                   {dashBoredData.gameDatasYesterday?.map(
-//                     (cell, cellIndex) => (
-//                       <td key={cellIndex}>{cell.validBetAmount}</td>
-//                     )
-//                   )}
-//                 </tr>
-//                 <tr>
-//                   <td className={styles['fixed-column']}>
-//                     {t['menu.detail.winWin']}{' '}
-//                   </td>
-//                   {dashBoredData.gameDatasYesterday?.map(
-//                     (cell, cellIndex) => (
-//                       <td key={cellIndex}>{cell.profit}</td>
-//                     )
-//                   )}
-//                 </tr>
-//               </tbody>
-//             </table>
-//           ) : (
-//             <table>
-//               <thead>
-//                 <tr>
-//                   <th className={styles['fixed-column']}>
-//                     {t['menu.detail.gameName']}
-//                   </th>
-//                   {dashBoredData.gameDatasThisMonth &&
-//                     dashBoredData.gameDatasThisMonth?.map((item, index) => (
-//                       <th key={index}>{item.name}</th>
-//                     ))}
-//                 </tr>
-//               </thead>
-//               <tbody>
-//                 <tr>
-//                   <td className={styles['fixed-column']}>
-//                     {t['menu.detail.effectiveBet']}
-//                   </td>
-//                   {dashBoredData.gameDatasThisMonth &&
-//                     dashBoredData.gameDatasThisMonth.map(
-//                       (cell, cellIndex) => (
-//                         <td key={cellIndex}>{cell.validBetAmount}</td>
-//                       )
-//                     )}
-//                 </tr>
-//                 <tr>
-//                   <td className={styles['fixed-column']}>
-//                     {t['menu.detail.winWin']}{' '}
-//                   </td>
-//                   {dashBoredData.gameDatasThisMonth &&
-//                     dashBoredData.gameDatasThisMonth.map(
-//                       (cell, cellIndex) => (
-//                         <td
-//                           style={{
-//                             color: cell.profit > 0 ? 'red' : 'green',
-//                           }}
-//                           key={cellIndex}
-//                         >
-//                           {cell.profit}
-//                         </td>
-//                       )
-//                     )}
-//                 </tr>
-//               </tbody>
-//             </table>
-//           )}
-//         </div>
-//       </Card>

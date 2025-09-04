@@ -13,6 +13,7 @@ import {
   Message,
   Button,
   Typography,
+  Space,
 } from '@arco-design/web-react'
 import {
   IconLanguage,
@@ -23,6 +24,14 @@ import {
   IconEye,
   IconEyeInvisible,
   IconEdit,
+  IconCustomerService,
+  IconSave,
+  IconBook,
+  IconSelectAll,
+  IconSend,
+  IconDownload,
+  IconSafe,
+  IconExport,
 } from '@arco-design/web-react/icon'
 import { useSelector, useDispatch } from 'react-redux'
 import { GlobalState } from '@/store'
@@ -40,12 +49,14 @@ import useStorage from '@/utils/useStorage'
 import RechargeModal from '../Recharge'
 import PasswordModal, { PasswordModalProps } from './password-modal'
 import useForm from '@arco-design/web-react/es/Form/useForm'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useHistory } from 'react-router-dom'
 import { useRequest } from 'ahooks'
 import { getResetPassword, getFeeInfo } from './api'
 import dayjs from '@/utils/timeZone'
 import { rechargeForOthersPermission } from '@/utils/permission'
 import { IRoute } from '@/routes'
+import ChatwootWidget from '../Chatwoot'
+import { PersonalCenterEnum } from '@/pages/agent/personal-center/constants'
 const { VITE_PLATFORM } = import.meta.env
 const MenuItem = Menu.Item
 const { Text } = Typography
@@ -67,9 +78,11 @@ function Navbar({
   openKeys: string[]
   onOpenKeysChange: (keys: string[]) => void
 }) {
+  const history = useHistory()
   const [rechargeVisible, setRechargeVisible] = useState(false)
   const t = useLocale()
   const userInfo = useSelector((state: GlobalState) => state.userInfo)
+  const [visible, setVisible] = useState(false)
   const dispatch = useDispatch()
 
   const [userStorage, setUser] = useStorage('user')
@@ -94,13 +107,33 @@ function Navbar({
 
   // 重命名内部函数以避免混淆
   function onUserMenuItemClick(key) {
-    if (key === 'logout') {
-      logout()
-    } else {
-      setPasswordModalData({
-        ...passwordModalData,
-        visiable: true,
-      })
+    switch (key) {
+      case 'profile':
+        history.push('/agent/personal-center?tab=material')
+        break
+      case 'account':
+        history.push('/agent/personal-center?tab=account')
+        break
+      case 'fundDetail':
+        history.push('/agent/personal-center?tab=fundDetails')
+        break
+      case 'safeCenter':
+        history.push('/agent/personal-center?tab=securityCenter')
+        break
+      case 'service':
+        ChatwootWidget.handleChatwoot()
+        break
+      case 'message':
+        history.push('/agent/personal-center?tab=mail')
+        break
+      case 'download':
+        setVisible(true)
+        break
+      case 'logout':
+        logout()
+        break
+      default:
+        break
     }
   }
 
@@ -122,13 +155,37 @@ function Navbar({
 
   const droplist = (
     <Menu onClickMenuItem={onUserMenuItemClick}>
-      <Menu.Item key="logout">
-        <IconPoweroff className={styles['dropdown-icon']} />
-        {t['navbar.logout']}
+      <Menu.Item key="profile">
+        <IconUser className={styles['dropdown-icon']} />
+        {t['navbar.profileSettings']}
       </Menu.Item>
-      <Menu.Item key="password">
-        <IconEdit className={styles['dropdown-icon']} />
-        {t['navbar.changePassword']}
+      <Menu.Item key="account">
+        <IconSave className={styles['dropdown-icon']} />
+        {t['navbar.account']}
+      </Menu.Item>
+      <Menu.Item key="fundDetail">
+        <IconSelectAll className={styles['dropdown-icon']} />
+        {t['navbar.fundDetail']}
+      </Menu.Item>
+      <Menu.Item key="safeCenter">
+        <IconSafe className={styles['dropdown-icon']} />
+        {t['navbar.safeCenter']}
+      </Menu.Item>
+      <Menu.Item key="service">
+        <IconCustomerService className={styles['dropdown-icon']} />
+        {t['navbar.service']}
+      </Menu.Item>
+      <Menu.Item key="message">
+        <IconSend className={styles['dropdown-icon']} />
+        {t['navbar.message']}
+      </Menu.Item>
+      <Menu.Item key="download">
+        <IconDownload className={styles['dropdown-icon']} />
+        {t['navbar.download']}
+      </Menu.Item>
+      <Menu.Item key="logout">
+        <IconExport className={styles['dropdown-icon']} />
+        {t['navbar.logout']}
       </Menu.Item>
     </Menu>
   )
@@ -197,7 +254,6 @@ function Navbar({
       </div>
     )
   }
-
   return (
     <div className={styles.navbar}>
       <div className={styles.left}>
@@ -233,18 +289,20 @@ function Navbar({
       {userInfo && (
         <div>
           <ul className={styles.right}>
-            <li>
+            {/* <li>
               <Download />
-            </li>
+            </li> */}
             {userInfo && (
               <li>
-                <Text style={{ margin: '0 10px' }} bold>
-                  {userInfo.userName}
-                </Text>
                 <Dropdown droplist={droplist} position="br">
-                  <Avatar size={32} style={{ cursor: 'pointer' }}>
-                    <IconUser />
-                  </Avatar>
+                  <Space style={{ cursor: 'pointer' }}>
+                    <Text style={{ margin: '0 10px' }} bold>
+                      {userInfo.userName}
+                    </Text>
+                    <Avatar size={32}>
+                      <IconUser />
+                    </Avatar>
+                  </Space>
                 </Dropdown>
               </li>
             )}
@@ -301,6 +359,9 @@ function Navbar({
         onSubmitModal={handlePasswordSubmitModal}
         onCancelModal={handlePasswordCancelModal}
       />
+      {visible && (
+        <Download visible={visible} onClose={() => setVisible(false)} />
+      )}
     </div>
   )
 }
