@@ -305,9 +305,9 @@ function Navbar({
       {userInfo && (
         <div>
           <ul className={styles.right}>
-            <li>
+            {/* <li>
               <Download />
-            </li>
+            </li> */}
             {userInfo && (
               <li>
                 <Dropdown droplist={droplist} position="br">
