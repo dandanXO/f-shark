@@ -44,16 +44,12 @@ export function amountFilter(
   }
   const shouldShowPlus = symbol && processedValue > 0
   const prefix = shouldShowPlus ? '+' : ''
+  // 截断小数，不进行四舍五入
+  const multiplier = Math.pow(10, digit)
+  const truncatedValue = Math.trunc(processedValue * multiplier) / multiplier
 
-  // 正数向下取整，负数向上取整
-  let amount = 0
-  if (absoult || !wasNegative) {
-    // amount = floor(processedValue)
-    amount = processedValue
-  } else {
-    // amount = Math.ceil(processedValue)
-    amount = processedValue
-  }
+  // 格式化为指定小数位数
+  const amount = Number(truncatedValue.toFixed(digit))
 
   // 🔧 修复：处理 -0 的情况
   // if (amount === 0) {
