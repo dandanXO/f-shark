@@ -23,7 +23,7 @@ const i18n = {
     'member.detail.bind.pleaseEnterThePhoneNumber': '请输入手机号',
     'member.detail.bind.bankCard': '银行卡',
     'member.detail.bind.cardTip': '删除银行卡或更改真实姓名，请联系在线客服',
-    'member.detail.bind.virtualCurrencyAddress': '虚拟币地址',
+    'member.detail.bind.virtualCurrencyAddress': '虚拟币地址 (USDT)',
     'member.detail.bind.trustedDevice': '可信任设备',
     'member.detail.bind.cellPhone': '手机',
     'member.detail.bind.regionCode': '区号',

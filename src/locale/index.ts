@@ -642,7 +642,7 @@ const i18n = {
     'menu.promo.time': '时间',
 
     'menu.change.aWeek': '一周',
-    'menu.change.oneMonth': '一个月',
+    'menu.change.oneMonth': '本月',
     'menu.change.transactionType': '交易类型',
     'menu.change.state': '状态',
     'menu.change.successfullyEnable': '启用成功',

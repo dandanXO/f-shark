@@ -20,7 +20,7 @@ export type AgentChangeRecordSearchProps = Omit<
 >
 // 默认日期
 export const defaultRangePickerValue = [
-  dayjs().subtract(29, 'days').startOf('d').valueOf(),
+  dayjs().startOf('d').valueOf(),
   dayjs().endOf('d').valueOf(),
 ]
 type SearchProps = {
@@ -36,7 +36,7 @@ function SearchForm({ onSubmit }: SearchProps) {
 
   const t = useLocale(locale)
   const [form] = useForm()
-  const [recentDay, setRecentDay] = useState<RecentDay>('Day30')
+  const [recentDay, setRecentDay] = useState<RecentDay>('Today')
 
   const [rangePickerValue, setRangePickerValue] = useState(
     defaultRangePickerValue
@@ -65,7 +65,10 @@ function SearchForm({ onSubmit }: SearchProps) {
   useEffect(() => {
     switch (recentDay) {
       case 'Yesterday':
-        // do nothing
+        setRangePickerValue([
+          dayjs().subtract(1, 'day').startOf('d').valueOf(),
+          dayjs().subtract(1, 'day').endOf('d').valueOf(),
+        ])
         break
       case 'Today':
         setRangePickerValue([
@@ -73,16 +76,16 @@ function SearchForm({ onSubmit }: SearchProps) {
           dayjs().endOf('d').valueOf(),
         ])
         break
-      case 'Day7':
+      case 'OneMonth':
         setRangePickerValue([
-          dayjs().subtract(6, 'days').startOf('d').valueOf(),
+          dayjs().startOf('month').valueOf(),
           dayjs().endOf('d').valueOf(),
         ])
         break
-      case 'Day30':
+      case 'LastMonth':
         setRangePickerValue([
-          dayjs().subtract(29, 'days').startOf('d').valueOf(),
-          dayjs().endOf('d').valueOf(),
+          dayjs().subtract(1, 'month').startOf('month').valueOf(),
+          dayjs().subtract(1, 'month').endOf('month').valueOf(),
         ])
         break
     }
@@ -101,7 +104,7 @@ function SearchForm({ onSubmit }: SearchProps) {
 
   function handleReset() {
     form.resetFields()
-    setRecentDay('Day30')
+    setRecentDay('Today')
     onSubmit({
       startTime: dayjs(defaultRangePickerValue[0]).valueOf(),
       endTime: dayjs(defaultRangePickerValue[1]).valueOf(),
@@ -137,18 +140,26 @@ function SearchForm({ onSubmit }: SearchProps) {
                 </Col>
                 <Col span={6}>
                   <Button
-                    type={recentDay === 'Day7' ? 'primary' : 'secondary'}
-                    onClick={handleRecentDayClick('Day7')}
+                    type={recentDay === 'Yesterday' ? 'primary' : 'secondary'}
+                    onClick={handleRecentDayClick('Yesterday')}
                   >
-                    {t['menu.change.aWeek']}
+                    {t['menu.detail.yesterday']}
                   </Button>
                 </Col>
                 <Col span={6}>
                   <Button
-                    type={recentDay === 'Day30' ? 'primary' : 'secondary'}
-                    onClick={handleRecentDayClick('Day30')}
+                    type={recentDay === 'OneMonth' ? 'primary' : 'secondary'}
+                    onClick={handleRecentDayClick('OneMonth')}
                   >
                     {t['menu.change.oneMonth']}
+                  </Button>
+                </Col>
+                <Col span={6}>
+                  <Button
+                    type={recentDay === 'LastMonth' ? 'primary' : 'secondary'}
+                    onClick={handleRecentDayClick('LastMonth')}
+                  >
+                    {t['menu.detail.lastMonth']}
                   </Button>
                 </Col>
               </Row>

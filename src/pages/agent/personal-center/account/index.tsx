@@ -224,7 +224,7 @@ function MyAccount() {
   const UsdtCardView = () => {
     return (
       <div className={styles['usdt-view']}>
-        <h3>虚拟币地址</h3>
+        <h3>{t['member.detail.bind.virtualCurrencyAddress']}</h3>
         <div className={styles['usdt-card-list']}>
           <Spin loading={usdtLoading}>
             {usdtData &&

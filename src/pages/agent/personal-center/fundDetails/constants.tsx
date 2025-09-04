@@ -7,7 +7,7 @@ import { map } from 'lodash'
 import Money from '@/components/Money'
 
 export const defaultRangePickerValue = [
-  dayjs().subtract(29, 'days').startOf('d').valueOf(),
+  dayjs().startOf('d').valueOf(),
   dayjs().endOf('d').valueOf(),
 ]
 
