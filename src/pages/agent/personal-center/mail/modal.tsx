@@ -38,7 +38,7 @@ const MessageModal = memo(
         imgMatches.forEach((imgTag) => {
           const updatedImgTag = imgTag?.replace(
             /<img(.*?)>/,
-            '<img$1 width="200" height="200">'
+            '<img$1 width="100%" height="auto">'
           )
           value = value?.replace(imgTag, updatedImgTag)
         })
@@ -58,7 +58,7 @@ const MessageModal = memo(
         style={{ width: 600 }}
       >
         <div
-          style={{ textAlign: 'center', overflowWrap: 'break-word' }}
+          style={{ textAlign: 'left', overflowWrap: 'break-word' }}
           dangerouslySetInnerHTML={{
             __html: handleRichText(message),
           }}
