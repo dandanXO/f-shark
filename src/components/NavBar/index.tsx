@@ -254,7 +254,6 @@ function Navbar({
       </div>
     )
   }
-  console.log('visible', visible)
   return (
     <div className={styles.navbar}>
       <div className={styles.left}>

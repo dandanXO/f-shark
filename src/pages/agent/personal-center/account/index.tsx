@@ -249,7 +249,6 @@ function MyAccount() {
 
   // 渲染银行卡
   const BankCardView = () => {
-    console.log('bankData', bankData)
     return (
       <div className={styles['bank-view']}>
         <h3>银行卡</h3>

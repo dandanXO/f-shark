@@ -191,6 +191,12 @@ const i18n = {
     'profile.funding.receivedAmount': '到账金额',
     'profile.funding.receivedUSDT': '到账虚拟币',
     'settings.home.hello': '你好',
+
+    'agent.columns.phoneNumber': '手机号码',
+    'agent.columns.bindPhone': '绑定电话号码',
+    'agent.columns.phoneTips': '验证码',
+    'agent.columns.mobileNumberTips': '请输入您的11位数手机号码',
+    'agent.columns.mobileCodeTips': '请输入有效的6位验证码',
   },
 }
 
