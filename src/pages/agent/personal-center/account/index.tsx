@@ -25,6 +25,10 @@ import { getBindBankColumns, getBindUsdtColumns } from './constants'
 import { isArray } from '@/utils/is'
 import { domainFilter } from '@/utils/domain'
 import { localCache } from '@fenix/sdk/dist/utils/cache'
+import {
+  rechargeForOwnPermission,
+  withdrawPermission,
+} from '@/utils/permission'
 // title
 const { Title } = Typography
 
@@ -156,17 +160,25 @@ function MyAccount() {
         <div className={styles['left-view']}>
           <div className={styles['title']}>账户余额: {balance}</div>
           <div className={styles['btn']}>
-            <Button
-              type="primary"
-              size="mini"
-              style={{ marginRight: 15 }}
-              onClick={handleRechargeBtnClick}
-            >
-              账户充值
-            </Button>
-            <Button type="primary" size="mini" onClick={handleWithdrawBtnClick}>
-              余额提现
-            </Button>
+            {rechargeForOwnPermission() && (
+              <Button
+                type="primary"
+                size="mini"
+                style={{ marginRight: 15 }}
+                onClick={handleRechargeBtnClick}
+              >
+                账户充值
+              </Button>
+            )}
+            {withdrawPermission() && (
+              <Button
+                type="primary"
+                size="mini"
+                onClick={handleWithdrawBtnClick}
+              >
+                余额提现
+              </Button>
+            )}
           </div>
         </div>
         <div className={styles['right-view']} onClick={handleChatwoot}>
