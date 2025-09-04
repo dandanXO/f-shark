@@ -56,20 +56,18 @@ const WinLossView: React.FC<Props> = ({ userId, defaultRange }) => {
     {
       title: '输赢',
       dataIndex: 'settlementProfit',
-      render: (v: number) => (
-        <Text
-          style={{
-            color: v < 0 ? 'rgb(82, 196, 26)' : v > 0 ? 'red' : undefined,
-          }}
-        >
-          {v}
-        </Text>
-      ),
+      render: (v: number) => {
+        const profit = v * -1
+        let color: string | undefined
+        if (profit < 0) color = 'rgb(82, 196, 26)'
+        else if (profit > 0) color = 'red'
+        return <Text style={{ color }}>{profit}</Text>
+      },
     },
   ]
 
   const sumBetAmount = rows.reduce((s, r) => s + (r.betAmount || 0), 0)
-  const sumProfit = rows.reduce((s, r) => s + (r.settlementProfit || 0), 0)
+  const sumProfit = rows.reduce((s, r) => s + (r.settlementProfit || 0), 0) * -1
 
   return (
     <div>

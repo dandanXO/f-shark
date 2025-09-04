@@ -146,11 +146,13 @@ const GameWinLossPage: React.FC = () => {
     {
       title: '输赢',
       dataIndex: 'profit',
-      render: (v: number) => (
-        <Text style={{ color: v < 0 ? '#0a0' : v > 0 ? '#a00' : 'inherit' }}>
-          {v}
-        </Text>
-      ),
+      render: (v: number) => {
+        const profit = v * -1
+        let color: string | undefined
+        if (profit < 0) color = 'rgb(82, 196, 26)'
+        else if (profit > 0) color = 'red'
+        return <Text style={{ color }}>{profit}</Text>
+      },
     },
   ]
 
@@ -216,7 +218,7 @@ const GameWinLossPage: React.FC = () => {
             (s, r) => s + (r.settlementAmount || 0),
             0
           )
-          const sumWL = rows.reduce((s, r) => s + (r.profit || 0), 0)
+          const sumWL = rows.reduce((s, r) => s + (r.profit || 0), 0) * -1
           return (
             <Table.Summary>
               <Table.Summary.Row>
@@ -227,7 +229,11 @@ const GameWinLossPage: React.FC = () => {
                   <Text
                     style={{
                       color:
-                        sumWL < 0 ? '#0a0' : sumWL > 0 ? '#a00' : 'inherit',
+                        sumWL < 0
+                          ? 'rgb(82, 196, 26)'
+                          : sumWL > 0
+                          ? 'red'
+                          : 'inherit',
                     }}
                   >
                     {sumWL}

@@ -178,10 +178,11 @@ const MemberListPage: React.FC = () => {
       dataIndex: 'profit',
       sorter: (a: MemberRow, b: MemberRow) => a.profit - b.profit,
       render: (v: number) => {
+        const profit = v * -1
         let color: string | undefined
-        if (v < 0) color = 'rgb(82, 196, 26)'
-        else if (v > 0) color = 'red'
-        return <span style={{ color }}>{v}</span>
+        if (profit < 0) color = 'rgb(82, 196, 26)'
+        else if (profit > 0) color = 'red'
+        return <span style={{ color }}>{profit}</span>
       },
     },
     {
