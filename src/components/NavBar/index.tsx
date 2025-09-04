@@ -13,6 +13,7 @@ import {
   Message,
   Button,
   Typography,
+  Space,
 } from '@arco-design/web-react'
 import {
   IconLanguage,
@@ -23,6 +24,14 @@ import {
   IconEye,
   IconEyeInvisible,
   IconEdit,
+  IconCustomerService,
+  IconSave,
+  IconBook,
+  IconSelectAll,
+  IconSend,
+  IconDownload,
+  IconSafe,
+  IconExport,
 } from '@arco-design/web-react/icon'
 import { useSelector, useDispatch } from 'react-redux'
 import { GlobalState } from '@/store'
@@ -46,6 +55,7 @@ import { getResetPassword, getFeeInfo } from './api'
 import dayjs from '@/utils/timeZone'
 import { rechargeForOthersPermission } from '@/utils/permission'
 import { IRoute } from '@/routes'
+import ChatwootWidget from '../Chatwoot'
 const { VITE_PLATFORM } = import.meta.env
 const MenuItem = Menu.Item
 const { Text } = Typography
@@ -94,15 +104,34 @@ function Navbar({
 
   // 重命名内部函数以避免混淆
   function onUserMenuItemClick(key) {
-    if (key === 'logout') {
-      logout()
-    } else {
-      // 跳转到个人中心页面
-      window.location.href = `/agent/personal-center`
-      // setPasswordModalData({
-      //   ...passwordModalData,
-      //   visiable: true,
-      // })
+    switch (key) {
+      case 'profile':
+        window.location.href = `/agent/personal-center/profile`
+        break
+      case 'account':
+        window.location.href = `/agent/personal-center/profile`
+        break
+      case 'fundDetail':
+        window.location.href = `/agent/personal-center/profile`
+        break
+      case 'safeCenter':
+        window.location.href = `/agent/personal-center/profile`
+        break
+      case 'service':
+        ChatwootWidget.handleChatwoot()
+        break
+      case 'message':
+        window.location.href = `/agent/personal-center/profile`
+        break
+      case 'download':
+        // window.location.href = `/agent/personal-center/download`
+        // 打开下载弹窗
+        break
+      case 'logout':
+        logout()
+        break
+      default:
+        break
     }
   }
 
@@ -124,12 +153,36 @@ function Navbar({
 
   const droplist = (
     <Menu onClickMenuItem={onUserMenuItemClick}>
-      <Menu.Item key="password">
-        <IconEdit className={styles['dropdown-icon']} />
+      <Menu.Item key="profile">
+        <IconUser className={styles['dropdown-icon']} />
         {t['navbar.profileSettings']}
       </Menu.Item>
+      <Menu.Item key="account">
+        <IconSave className={styles['dropdown-icon']} />
+        {t['navbar.account']}
+      </Menu.Item>
+      <Menu.Item key="fundDetail">
+        <IconSelectAll className={styles['dropdown-icon']} />
+        {t['navbar.fundDetail']}
+      </Menu.Item>
+      <Menu.Item key="safeCenter">
+        <IconSafe className={styles['dropdown-icon']} />
+        {t['navbar.safeCenter']}
+      </Menu.Item>
+      <Menu.Item key="service">
+        <IconCustomerService className={styles['dropdown-icon']} />
+        {t['navbar.service']}
+      </Menu.Item>
+      <Menu.Item key="message">
+        <IconSend className={styles['dropdown-icon']} />
+        {t['navbar.message']}
+      </Menu.Item>
+      <Menu.Item key="download">
+        <IconDownload className={styles['dropdown-icon']} />
+        {t['navbar.download']}
+      </Menu.Item>
       <Menu.Item key="logout">
-        <IconPoweroff className={styles['dropdown-icon']} />
+        <IconExport className={styles['dropdown-icon']} />
         {t['navbar.logout']}
       </Menu.Item>
     </Menu>
@@ -240,13 +293,15 @@ function Navbar({
             </li>
             {userInfo && (
               <li>
-                <Text style={{ margin: '0 10px' }} bold>
-                  {userInfo.userName}
-                </Text>
                 <Dropdown droplist={droplist} position="br">
-                  <Avatar size={32} style={{ cursor: 'pointer' }}>
-                    <IconUser />
-                  </Avatar>
+                  <Space style={{ cursor: 'pointer' }}>
+                    <Text style={{ margin: '0 10px' }} bold>
+                      {userInfo.userName}
+                    </Text>
+                    <Avatar size={32}>
+                      <IconUser />
+                    </Avatar>
+                  </Space>
                 </Dropdown>
               </li>
             )}
