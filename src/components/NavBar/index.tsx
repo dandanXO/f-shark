@@ -123,22 +123,22 @@ function Navbar({
   function onUserMenuItemClick(key) {
     switch (key) {
       case 'profile':
-        onGoPage(PersonalCenterEnum.Material)
+        history.push('/agent/personal-center?tab=material')
         break
       case 'account':
-        onGoPage(PersonalCenterEnum.Account)
+        history.push('/agent/personal-center?tab=account')
         break
       case 'fundDetail':
-        onGoPage(PersonalCenterEnum.FundDetails)
+        history.push('/agent/personal-center?tab=fundDetails')
         break
       case 'safeCenter':
-        onGoPage(PersonalCenterEnum.SecurityCenter)
+        history.push('/agent/personal-center?tab=securityCenter')
         break
       case 'service':
         ChatwootWidget.handleChatwoot()
         break
       case 'message':
-        onGoPage(PersonalCenterEnum.Mail)
+        history.push('/agent/personal-center?tab=mail')
         break
       case 'download':
         // window.location.href = `/agent/personal-center/download`
