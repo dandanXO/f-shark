@@ -96,7 +96,11 @@ export default function Mail() {
         <div className={styles['announcement']}>
           {t['notification.announcement']}
         </div>
-        <Button type="primary" size="mini" onClick={handleAllRead}>
+        <Button
+          type="primary"
+          onClick={handleAllRead}
+          style={{ marginTop: 15, borderRadius: '4px' }}
+        >
           {t['notification.allRead']}
         </Button>
       </div>
