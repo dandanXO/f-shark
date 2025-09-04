@@ -81,7 +81,7 @@ function MyAccount() {
   })
 
   // 获取是否绑定过手机号
-  const { data: isBindPhone } = useRequest(async () => {
+  const { data: isBindPhone, refresh } = useRequest(async () => {
     const { data } = await getIsBindPhone()
     return data
   })
@@ -240,6 +240,7 @@ function MyAccount() {
     })
 
     if (isSuccess) {
+      refresh()
       Message.success(t['message.successfullyModified'])
     } else {
       Message.error(t['navbar.existingPasswordIncorrect'])
