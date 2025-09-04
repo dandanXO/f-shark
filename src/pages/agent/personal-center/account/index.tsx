@@ -211,7 +211,7 @@ function MyAccount() {
   const handleCard = (type: 'bindBankCard' | 'bindUSDT') => {
     // 如果绑定了手机号
     if (isBindPhone) {
-      setBindType('bindBankCard')
+      setBindType(type)
     } else {
       setBindPhoneModalData({
         ...bindPhoneModalData,
