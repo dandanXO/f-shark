@@ -576,7 +576,7 @@ const i18n = {
     'profile.payment.crypto.placeholder.alias': '请填写备注',
     'profile.payment.crypto.placeholder.protocol': '请选择网络',
     'profile.payment.crypto.comfirm.notAddCard.success': '添加虚拟币地址成功',
-    'profile.payment.tab.fiat': '法币',
+    'profile.payment.tab.fiat': '银行卡',
     'profile.payment.tab.cryptocurrency': '虚拟币',
 
     'profile.funding.orderNumber': '订单号',
