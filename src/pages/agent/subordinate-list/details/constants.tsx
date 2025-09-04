@@ -19,14 +19,14 @@ export const getTimeType = (t: { [key: string]: string }) => {
       label: t['subordinateList.detail.columns.registrationTime'],
       value: 1,
     },
-    {
-      label: t['subordinateList.detail.columns.firstDepositTime'],
-      value: 2,
-    },
-    {
-      label: t['subordinateList.detail.column.depositTime'],
-      value: 3,
-    },
+    // {
+    //   label: t['subordinateList.detail.columns.firstDepositTime'],
+    //   value: 2,
+    // },
+    // {
+    //   label: t['subordinateList.detail.column.depositTime'],
+    //   value: 3,
+    // },
     {
       label: t['subordinateList.detail.columns.loginTime'],
       value: 4,
@@ -64,12 +64,14 @@ export const getAffiliateDataDetailColumn = (t: {
       title: t['subordinateList.detail.columns.registrationTime'],
       dataIndex: 'createTime',
       align: 'center',
+      width: 180,
       render: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm:ss') : '-'),
     },
     {
       title: t['subordinateList.detail.columns.loginTime'],
       dataIndex: 'loginTime',
       align: 'center',
+      width: 180,
       render: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm:ss') : '-'),
     },
     {
@@ -121,7 +123,7 @@ export const getAffiliateDataDetailColumn = (t: {
       render: (value) => {
         if (value > 0) return <span style={{color: 'red'}}>{ amountFilter(value, {symbol: true}) }</span>
         if (value < 0) return <span style={{color: 'green'}}>{ amountFilter(value) }</span>
-        return value
+        return amountFilter(value)
       },
     },
   ]
