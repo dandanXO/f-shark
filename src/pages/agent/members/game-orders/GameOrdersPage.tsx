@@ -73,11 +73,13 @@ const GameOrdersPage: React.FC = () => {
     {
       title: '输赢',
       dataIndex: 'settlementProfit',
-      render: (v: number) => (
-        <Text style={{ color: v < 0 ? '#0a0' : v > 0 ? '#a00' : 'inherit' }}>
-          {v}
-        </Text>
-      ),
+      render: (v: number) => {
+        const profit = v * -1
+        let color: string | undefined
+        if (profit < 0) color = 'rgb(82, 196, 26)'
+        else if (profit > 0) color = 'red'
+        return <Text style={{ color }}>{profit}</Text>
+      },
     },
   ]
 

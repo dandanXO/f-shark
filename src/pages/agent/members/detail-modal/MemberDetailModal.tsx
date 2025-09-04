@@ -59,7 +59,12 @@ const MemberDetailModal: React.FC<Props> = ({
 
   const overviewItems = [
     { label: '首存金额', value: overview?.firstRechargeAmount ?? 0 },
-    { label: '输赢', value: overview?.profitAmount ?? 0, link: 'winloss' },
+    {
+      label: '输赢',
+      value: overview?.profitAmount ?? 0,
+      link: 'winloss',
+      isWinLoss: true,
+    },
     {
       label: '代充金额',
       value: overview?.insteadRechargeAmount ?? 0,
