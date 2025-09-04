@@ -24,7 +24,7 @@ const i18n = {
 
     'AgentDetail.search.all': '全部',
     'AgentDetail.search.pending': '处理中',
-    'AgentDetail.search.ok': '处理完成',
+    'AgentDetail.search.ok': '成功',
     'AgentDetail.search.faliled': '失败',
   },
 }

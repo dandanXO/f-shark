@@ -194,7 +194,9 @@ function MyAccount() {
     return (
       <div className={styles['bank-view']}>
         <h3>银行卡</h3>
-        <div className={styles['bank-tips']}>最多可添加3张银行卡</div>
+        {bankData && bankData?.length <= 3 && (
+          <div className={styles['bank-tips']}>最多可添加3张银行卡</div>
+        )}
         <Spin loading={bankLoading}>
           <div className={styles['bank-card-list']}>
             {bankData &&
