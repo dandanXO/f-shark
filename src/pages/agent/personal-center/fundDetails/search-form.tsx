@@ -14,6 +14,7 @@ import { Form, Button, Grid } from '@arco-design/web-react'
 import { IAgentChangeRecordRequest, IBalanceTypeResponse } from './api/types'
 // styles
 import styles from './styles/index.module.less'
+import { defaultTimezone } from '@/utils/timeZoneConversion'
 
 export type AgentChangeRecordSearchProps = Omit<
   IAgentChangeRecordRequest,
@@ -43,11 +44,46 @@ function SearchForm({ onSubmit }: SearchProps) {
     defaultRangePickerValue
   )
 
+  // 核心：判断当前日期范围是否匹配预设时间范围（今天/昨天/本月/上月）
+  const getMatchedRecentDay = (start: string, end: string) => {
+    const todayStart = dayjs().format('YYYY-MM-DD')
+    const todayEnd = dayjs().endOf('d').format('YYYY-MM-DD')
+    const yesterdayStart = dayjs()
+      .subtract(1, 'day')
+      .startOf('d')
+      .format('YYYY-MM-DD')
+    const yesterdayEnd = dayjs()
+      .subtract(1, 'day')
+      .endOf('d')
+      .format('YYYY-MM-DD')
+    const oneMonthStart = dayjs().startOf('month').format('YYYY-MM-DD')
+    const lastMonthStart = dayjs()
+      .subtract(1, 'month')
+      .startOf('month')
+      .format('YYYY-MM-DD')
+    const lastMonthEnd = dayjs()
+      .subtract(1, 'month')
+      .endOf('month')
+      .format('YYYY-MM-DD')
+
+    if (start === todayStart && end === todayEnd) {
+      return 'Today'
+    } else if (start === yesterdayStart && end === yesterdayEnd) {
+      return 'Yesterday'
+    } else if (start === oneMonthStart && end === todayEnd) {
+      return 'OneMonth'
+    } else if (start === lastMonthStart && end === lastMonthEnd) {
+      return 'LastMonth'
+    }
+    return null // 不匹配任何预设范围
+  }
+
   function handleSubmit() {
     const values = form.getFieldsValue() as {
       status: number
       subTypes?: number
     }
+
     const searchParam: AgentChangeRecordSearchProps = {
       startTime: dayjs(rangePickerValue[0]).valueOf(),
       endTime: dayjs(rangePickerValue[1]).endOf('day').valueOf(),
@@ -58,9 +94,18 @@ function SearchForm({ onSubmit }: SearchProps) {
     onSubmit(searchParam)
   }
 
+  // 日期选择变化时，自动匹配对应的预设时间范围并更新按钮高亮
   const handleDateChange = (date) => {
-    setRecentDay('Yesterday')
+    if (!date || date.length !== 2) return
     setRangePickerValue(date)
+    // 计算匹配的时间范围
+    const matchedDay = getMatchedRecentDay(date[0], date[1])
+    if (matchedDay) {
+      setRecentDay(matchedDay)
+    } else {
+      // 不匹配任何预设范围时，取消所有按钮高亮
+      setRecentDay('custom' as RecentDay) // 假设RecentDayEnum有custom或用其他值占位
+    }
   }
 
   useEffect(() => {
@@ -94,11 +139,7 @@ function SearchForm({ onSubmit }: SearchProps) {
 
   const handleRecentDayClick = useCallback(
     (day: RecentDay) => () => {
-      if (day === recentDay) {
-        setRecentDay('Today')
-      } else {
-        setRecentDay(day)
-      }
+      setRecentDay(day)
     },
     [recentDay]
   )
@@ -128,6 +169,7 @@ function SearchForm({ onSubmit }: SearchProps) {
                     style={{ width: 280, marginBottom: 24, marginRight: 24 }}
                     disabledDate={(date: any) => dayjs(date).isAfter(dayjs())}
                     value={rangePickerValue}
+                    timezone={defaultTimezone}
                     onChange={handleDateChange}
                   />
                 </Col>

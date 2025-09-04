@@ -84,7 +84,7 @@ function dayjsSettings(date?: string | number | Date, timeFormat?: string) {
 }
 
 export const defaultTimezone =
-  utcToIanaMap[localCache.getCache('user')?.timezone]
+  utcToIanaMap[localCache.getCache('user')?.timezone || 'UTC+8']
 
 export const handlePreviousDate = (form, dateType, dateTypeProps) => {
   const type = dateTypeProps[dateType]
