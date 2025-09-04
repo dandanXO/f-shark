@@ -100,7 +100,7 @@ export default function Mail() {
           {t['notification.allRead']}
         </Button>
       </div>
-      <div style={{ margin: '0 auto', width: '80%' }}>
+      <div style={{ margin: '0 auto' }}>
         <List
           wrapperStyle={{ maxWidth: '100%' }}
           size={'small'}
