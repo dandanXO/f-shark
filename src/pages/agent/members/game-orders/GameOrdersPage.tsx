@@ -4,6 +4,7 @@ import { useParams, useLocation } from 'react-router-dom'
 import { DEFAULT_PAGE_SIZE, GameOrderRow, gameTypeOptions } from '../constants'
 import { getBetSingleList } from '@/pages/agent/members/member-detail/betting-detail/api/'
 import dayjs from 'dayjs'
+import { amountFilter } from '@/utils/common'
 
 const { Text } = Typography
 
@@ -68,17 +69,30 @@ const GameOrdersPage: React.FC = () => {
       render: (gid: number) =>
         gameTypeOptions()?.find((it) => it.value === gid)?.label,
     },
-    { title: '下注金额', dataIndex: 'betAmount' },
-    { title: '派彩金额', dataIndex: 'settleAmount' },
+    {
+      title: '下注金额',
+      dataIndex: 'betAmount',
+      render: (v) => amountFilter(v),
+    },
+    {
+      title: '派彩金额',
+      dataIndex: 'settleAmount',
+      render: (v) => amountFilter(v),
+    },
     {
       title: '输赢',
       dataIndex: 'settlementProfit',
       render: (v: number) => {
         const profit = v * -1
         let color: string | undefined
-        if (profit < 0) color = 'rgb(82, 196, 26)'
+        if (v == 0) return amountFilter(v)
+        else if (profit < 0) color = 'rgb(82, 196, 26)'
         else if (profit > 0) color = 'red'
-        return <Text style={{ color }}>{profit}</Text>
+        return (
+          <span style={{ color }}>
+            {amountFilter(profit, { symbol: true })}
+          </span>
+        )
       },
     },
   ]
