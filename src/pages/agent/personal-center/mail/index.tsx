@@ -137,7 +137,7 @@ export default function Mail() {
                 title={item.title}
                 description={
                   <div
-                    style={{ height: 30 }}
+                    style={{ height: 20 }}
                     dangerouslySetInnerHTML={{
                       __html: filterImgTags(item.message),
                     }}

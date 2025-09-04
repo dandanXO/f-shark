@@ -17,12 +17,15 @@ import PasswordModal, { PasswordModalProps } from './password-modal'
 import { getBindPhone, getIsBindPhone, getResetPassword } from './api'
 import { reactClassNameJoin } from '@/utils/className'
 import BindPhoneModal, { BindPhoneModalProps } from './bindPhone-modal'
+import useStorage from '@/utils/useStorage'
 // title
 const { Title } = Typography
 
 function FundDetails() {
   // t
   const t = useLocale(locale)
+  const [_, setUserStatus] = useStorage('userStatus')
+
   // 表单
   const [form] = useForm()
   // 获取是否绑定过手机号
@@ -51,6 +54,13 @@ function FundDetails() {
     form.resetFields()
   }, [form])
 
+  // 登出
+  function logout() {
+    setUserStatus('logout')
+    localCache.clearCache(['lang', 'login', 'endpoint'])
+    window.location.href = '/login?_=' + new Date().getTime()
+  }
+
   // 提交密码弹窗
   const handlePasswordSubmitModal = useCallback(async () => {
     const res = await form.validate()
@@ -67,6 +77,7 @@ function FundDetails() {
 
     if (isSuccess) {
       Message.success(t['message.successfullyModified'])
+      logout()
     } else {
       Message.error(t['navbar.existingPasswordIncorrect'])
     }
