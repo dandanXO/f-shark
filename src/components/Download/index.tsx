@@ -97,7 +97,12 @@ export default function Download({ visible, onClose }: DownloadProps) {
   }, [t, tableCallback])
 
   return (
-    <Modal visible={visible} onCancel={onClose} style={{ width: 800 }}>
+    <Modal
+      visible={visible}
+      onCancel={onClose}
+      style={{ width: 800 }}
+      footer={[]}
+    >
       <Card className={styles['detail']} ref={detailRef}>
         <Title heading={5}>{'下载列表'}</Title>
         <Table
