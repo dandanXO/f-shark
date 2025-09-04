@@ -25,10 +25,10 @@ import { localCache } from '@fenix/sdk/dist/utils/cache'
 import styles from './styles/index.module.less'
 // title
 const { Title } = Typography
-// 用户数据
-const userId = localCache.getCache('user').id
 
 function FundDetails() {
+  // 用户数据
+  const userId = localCache.getCache('user')?.id
   // t
   const t = useLocale(locale)
 

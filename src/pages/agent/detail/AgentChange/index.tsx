@@ -21,7 +21,7 @@ import { localCache } from '@fenix/sdk/dist/utils/cache'
 const { Row, Col } = Grid
 const { useForm } = Form
 const { Title } = Typography
-const userId = localCache.getCache('user').id
+const userId = localCache.getCache('user')?.id
 
 export type AgentChangeRecordSearchProps = Omit<
   IAgentChangeRecordRequest,
