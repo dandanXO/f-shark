@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import dayjs from '@/utils/timeZone'
 import useLocale from '@/utils/useLocale'
 import locale from '../locale'
+import { isEqual } from 'lodash'
 // constant
 import { statusOptions, transactionOptions } from './constants'
 import { RecentDayEnum } from '@/service/constant'
@@ -51,8 +52,8 @@ function SearchForm({ onSubmit }: SearchProps) {
       startTime: dayjs(rangePickerValue[0]).valueOf(),
       endTime: dayjs(rangePickerValue[1]).endOf('day').valueOf(),
       includeAgentRechargeMember: true,
-      status: values.status === -1 ? undefined : values.status,
-      subTypes: values.subTypes === -2 ? undefined : values.subTypes,
+      status: isEqual(values.status, -1) ? undefined : values.status,
+      subTypes: isEqual(values.subTypes, -2) ? undefined : [values.subTypes],
     }
     onSubmit(searchParam)
   }
@@ -175,7 +176,6 @@ function SearchForm({ onSubmit }: SearchProps) {
                 initialValue={-2}
               >
                 <Select
-                  mode="multiple"
                   options={transactionOptions(t)}
                   style={{ width: 300 }}
                 ></Select>

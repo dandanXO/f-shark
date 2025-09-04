@@ -23,7 +23,7 @@ const i18n = {
     'AgentDetail.search.status': '订单状态:',
 
     'AgentDetail.search.all': '全部',
-    'AgentDetail.search.pending': '处理中:',
+    'AgentDetail.search.pending': '处理中',
     'AgentDetail.search.ok': '处理完成',
     'AgentDetail.search.faliled': '失败',
   },
