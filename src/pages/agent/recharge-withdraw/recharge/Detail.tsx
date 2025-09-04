@@ -168,7 +168,7 @@ function Details({
 
   const paymentFields = usePaymentFields(details)
 
-  const [showPaymentInfo, setShowPaymentInfo] = useState(false)
+  const [showPaymentInfo, setShowPaymentInfo] = useState(true)
 
   const onConfirm = () => {
     setShowPaymentInfo(true)
