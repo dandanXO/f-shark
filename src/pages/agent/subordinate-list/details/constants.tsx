@@ -51,7 +51,7 @@ export const validMemberOptions = (t: { [key: string]: string }) => {
     },
     {
       label: t['subordinateList.detail.columns.noValid'],
-      value: 0
+      value: 0,
     },
   ]
 }
@@ -65,14 +65,16 @@ export const getAffiliateDataDetailColumn = (t: {
       dataIndex: 'createTime',
       align: 'center',
       width: 180,
-      render: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm:ss') : '-'),
+      render: (value) =>
+        value ? dayjs(value).format('YYYY/MM/DD HH:mm:ss') : '-',
     },
     {
       title: t['subordinateList.detail.columns.loginTime'],
       dataIndex: 'loginTime',
       align: 'center',
       width: 180,
-      render: (value) => (value ? dayjs(value).format('YYYY/MM/DD HH:mm:ss') : '-'),
+      render: (value) =>
+        value ? dayjs(value).format('YYYY/MM/DD HH:mm:ss') : '-',
     },
     {
       title: t['subordinateList.detail.columns.memberAccount'],
@@ -80,7 +82,7 @@ export const getAffiliateDataDetailColumn = (t: {
       align: 'center',
       render: (value) => {
         return <strong>{value || '-'}</strong>
-      }
+      },
     },
     {
       title: t['subordinateList.detail.columns.vipLevel'],
@@ -88,15 +90,21 @@ export const getAffiliateDataDetailColumn = (t: {
       align: 'center',
       render: (value) => {
         return 'VIP' + value
-      }
+      },
     },
     {
       title: t['subordinateList.detail.columns.validMember'],
       align: 'center',
       render: (value, item) =>
-        item?.vipLevel
-          ? <span style={{ color: 'red' }}>{t['subordinateList.detail.columns.valid']}</span>
-          : <span style={{ color: 'green' }}>{t['subordinateList.detail.columns.noValid']}</span>
+        item?.vipLevel ? (
+          <span style={{ color: 'red' }}>
+            {t['subordinateList.detail.columns.valid']}
+          </span>
+        ) : (
+          <span style={{ color: 'green' }}>
+            {t['subordinateList.detail.columns.noValid']}
+          </span>
+        ),
     },
     {
       title: t['subordinateList.detail.columns.firstDepositAmount'],
@@ -121,9 +129,16 @@ export const getAffiliateDataDetailColumn = (t: {
       dataIndex: 'profit',
       align: 'center',
       render: (value) => {
-        if (value > 0) return <span style={{color: 'red'}}>{ amountFilter(value, {symbol: true}) }</span>
-        if (value < 0) return <span style={{color: 'green'}}>{ amountFilter(value) }</span>
-        return amountFilter(value)
+        const profit = value * -1
+        if (profit > 0)
+          return (
+            <span style={{ color: 'red' }}>
+              {amountFilter(profit, { symbol: true })}
+            </span>
+          )
+        else if (profit < 0)
+          return <span style={{ color: 'green' }}>{amountFilter(profit)}</span>
+        else return amountFilter(value)
       },
     },
   ]
