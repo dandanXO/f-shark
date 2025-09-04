@@ -8,9 +8,14 @@ import BindModal from './components/bind'
 import UnbindModal from './components/unbind'
 import RechargeModal from './components/recharge'
 import WithdrawModal from './components/withdraw'
+import { getBindPhone, getIsBindPhone } from '../securityCenter/api'
+import BindPhoneModal, {
+  BindPhoneModalProps,
+} from '../securityCenter/bindPhone-modal'
 // t
 import useLocale from '@/utils/useLocale'
 import locale from './locale'
+import useForm from '@arco-design/web-react/es/Form/useForm'
 // styles
 import styles from './styles/index.module.less'
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
@@ -29,6 +34,7 @@ import {
   rechargeForOwnPermission,
   withdrawPermission,
 } from '@/utils/permission'
+
 // title
 const { Title } = Typography
 
@@ -37,6 +43,12 @@ function MyAccount() {
   const { balance } = useContext(GlobalContext)
   // t
   const t = useLocale(locale)
+
+  // 表单
+  const [form] = useForm()
+  // 绑定手机号
+  const [bindPhoneModalData, setBindPhoneModalData] =
+    useState<BindPhoneModalProps | null>()
   // state
   const [bindType, setBindType] = useState<'bindBankCard' | 'bindUSDT'>()
   const [unbindType, setUnbindType] = useState<
@@ -67,6 +79,13 @@ function MyAccount() {
   const { run, loading: UserDataLoading } = useRequest(fetchUserInfo, {
     manual: true,
   })
+
+  // 获取是否绑定过手机号
+  const { data: isBindPhone } = useRequest(async () => {
+    const { data } = await getIsBindPhone()
+    return data
+  })
+
   // 观察 bindType 的变化
   useEffect(() => {
     if (bindType === 'bindBankCard') {
@@ -188,6 +207,44 @@ function MyAccount() {
       </div>
     )
   }
+  // 处理绑定卡
+  const handleBindCard = () => {
+    // 如果绑定了手机号
+    if (isBindPhone) {
+      setBindType('bindBankCard')
+    } else {
+      setBindPhoneModalData({
+        ...bindPhoneModalData,
+        visiable: true,
+      })
+    }
+  }
+
+  // 关闭密码弹窗
+  const handlePasswordCancelModal = useCallback(() => {
+    setBindPhoneModalData({
+      ...bindPhoneModalData,
+      visiable: false,
+    })
+    form.resetFields()
+  }, [form])
+
+  // 提交绑定手机号弹窗
+  const handleBindPhoneSubmit = useCallback(async () => {
+    const res = await form.validate()
+
+    const { data: isSuccess } = await getBindPhone({
+      telArea: '+86',
+      telephone: res.telephone,
+      code: res.code,
+    })
+
+    if (isSuccess) {
+      Message.success(t['message.successfullyModified'])
+    } else {
+      Message.error(t['navbar.existingPasswordIncorrect'])
+    }
+  }, [handlePasswordCancelModal, form, t])
 
   // 渲染银行卡
   const BankCardView = () => {
@@ -222,7 +279,7 @@ function MyAccount() {
             {bankData && bankData?.length < 3 && (
               <div
                 className={styles['bank-card-add']}
-                onClick={() => setBindType('bindBankCard')}
+                onClick={() => handleBindCard()}
               >
                 {/* 添加银行卡 */}
                 <IconPlus />
@@ -292,16 +349,13 @@ function MyAccount() {
       <RechargeModal
         visible={rechargeVisible}
         onCancelModal={handleCancelRechargeModal}
-        key={Math.random()}
       />
       <WithdrawModal
         visible={withdrawVisible}
         onCancelModal={handleCancelWithdrawModal}
-        key={Math.random()}
       />
       {!UserDataLoading && (
         <BindModal
-          key={Math.random()}
           visiable={!!bindType}
           onCancelModal={handleCancelBindModal}
           cardHolder={bankData?.[0]?.name}
@@ -310,12 +364,18 @@ function MyAccount() {
         />
       )}
       <UnbindModal
-        key={Math.random()}
         visiable={!!unbindType}
         onCancelModal={handleCancelUnBindModal}
         type={unbindType}
         record={tableRecord}
         onfresh={refreshTable}
+      />
+      <BindPhoneModal
+        form={form}
+        {...bindPhoneModalData}
+        onSubmitModal={handleBindPhoneSubmit}
+        onCancelModal={handlePasswordCancelModal}
+        handleChatwoot={handleChatwoot}
       />
     </Card>
   )

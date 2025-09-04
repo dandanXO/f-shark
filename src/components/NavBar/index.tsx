@@ -82,7 +82,7 @@ function Navbar({
   const [rechargeVisible, setRechargeVisible] = useState(false)
   const t = useLocale()
   const userInfo = useSelector((state: GlobalState) => state.userInfo)
-
+  const [visible, setVisible] = useState(false)
   const dispatch = useDispatch()
 
   const [userStorage, setUser] = useStorage('user')
@@ -103,20 +103,6 @@ function Navbar({
     localCache.clearCache(['lang', 'login', 'endpoint'])
 
     window.location.href = '/login?_=' + new Date().getTime()
-  }
-
-  // 处理跳转个人中心
-  const onGoPage = (key) => {
-    dispatch({
-      type: 'update-personal-center-tab',
-      payload: {
-        initTab: key,
-      },
-    })
-    // 如果选中的路由不是个人中心就push到当前页面
-    if (path !== '/agent/personal-center') {
-      history.push('/agent/personal-center')
-    }
   }
 
   // 重命名内部函数以避免混淆
@@ -141,8 +127,7 @@ function Navbar({
         history.push('/agent/personal-center?tab=mail')
         break
       case 'download':
-        // window.location.href = `/agent/personal-center/download`
-        // 打开下载弹窗
+        setVisible(true)
         break
       case 'logout':
         logout()
@@ -269,7 +254,7 @@ function Navbar({
       </div>
     )
   }
-
+  console.log('visible', visible)
   return (
     <div className={styles.navbar}>
       <div className={styles.left}>
@@ -375,6 +360,9 @@ function Navbar({
         onSubmitModal={handlePasswordSubmitModal}
         onCancelModal={handlePasswordCancelModal}
       />
+      {visible && (
+        <Download visible={visible} onClose={() => setVisible(false)} />
+      )}
     </div>
   )
 }
