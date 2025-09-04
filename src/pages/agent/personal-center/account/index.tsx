@@ -208,7 +208,7 @@ function MyAccount() {
     )
   }
   // 处理绑定卡
-  const handleBindCard = () => {
+  const handleCard = (type: 'bindBankCard' | 'bindUSDT') => {
     // 如果绑定了手机号
     if (isBindPhone) {
       setBindType('bindBankCard')
@@ -280,7 +280,7 @@ function MyAccount() {
             {bankData && bankData?.length < 3 && (
               <div
                 className={styles['bank-card-add']}
-                onClick={() => handleBindCard()}
+                onClick={() => handleCard('bindBankCard')}
               >
                 {/* 添加银行卡 */}
                 <IconPlus />
@@ -328,7 +328,7 @@ function MyAccount() {
             {usdtData && usdtData?.length < 1 && (
               <div
                 className={styles['usdt-card-add']}
-                onClick={() => setBindType('bindUSDT')}
+                onClick={() => handleCard('bindUSDT')}
               >
                 {/* 添加银行卡 */}
                 <IconPlus />
