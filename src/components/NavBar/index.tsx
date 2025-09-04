@@ -82,8 +82,6 @@ function Navbar({
   const [rechargeVisible, setRechargeVisible] = useState(false)
   const t = useLocale()
   const userInfo = useSelector((state: GlobalState) => state.userInfo)
-  // 获取store数据
-  const initTab = useSelector((state: GlobalState) => state.initTab)
 
   const dispatch = useDispatch()
 
@@ -115,7 +113,7 @@ function Navbar({
         initTab: key,
       },
     })
-    // 如果选中的当前不是个人中心就push到当前页面
+    // 如果选中的路由不是个人中心就push到当前页面
     if (path !== '/agent/personal-center') {
       history.push('/agent/personal-center')
     }
