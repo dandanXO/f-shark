@@ -202,7 +202,7 @@ function PromotionManagement() {
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex' }}>
           <Title heading={5}>{t['menu.agent.link-manage']}</Title>
-          <Select
+          {/* <Select
             value={dateType}
             onChange={handleChange}
             style={{ width: 100, marginLeft: 20 }}
@@ -212,7 +212,7 @@ function PromotionManagement() {
             <Option value="yesterday">{t['dateFilter.yesterday']}</Option>
             <Option value="thisMonth">{t['dateFilter.thisMonth']}</Option>
             <Option value="lastMonth">{t['dateFilter.lastMonth']}</Option>
-          </Select>
+          </Select> */}
         </div>
         <Button onClick={addPlan} type="primary" icon={<IconPlus />}>
           {t['menu.manage.newLink']}
@@ -284,7 +284,7 @@ function PromotionManagement() {
               maxLength={20}
               autoSize={{ minRows: 2, maxRows: 6 }}
               style={{ width: 450 }}
-              placeholder={t['sponsoredLinksTable.message..tips']}
+              placeholder={t['sponsoredLinksTable.message.tips']}
             />
           </Form.Item>
         </Form>
