@@ -1,7 +1,7 @@
 import React from 'react'
 import { ColumnProps } from '@arco-design/web-react/es/Table'
 import { Button } from '@arco-design/web-react'
-import dayjs from '@/utils/timeZone'
+import dayjs from 'dayjs'
 
 enum GameType {
   sport = 1,

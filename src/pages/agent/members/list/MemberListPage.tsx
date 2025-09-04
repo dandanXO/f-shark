@@ -22,7 +22,7 @@ import { getMemberList, getVipLevelList } from '../api'
 import { IVipLevelList } from '../api/types'
 import MemberDetailModal from '../detail-modal/MemberDetailModal'
 import ProxyModal from '../proxy/ProxyModal'
-import dayjs from '@/utils/timeZone'
+import dayjs from 'dayjs'
 import { rechargeForOthersPermission } from '@/utils/permission'
 
 const MemberListPage: React.FC = () => {
@@ -64,8 +64,8 @@ const MemberListPage: React.FC = () => {
       const params: any = {
         statisticBeginDate: Number(dayjs(rStart).format('YYYYMMDD')),
         statisticEndDate: Number(dayjs(rEnd).format('YYYYMMDD')),
-        beginTime: dayjs(mStart).valueOf(),
-        endTime: dayjs(mEnd).valueOf(),
+        beginTime: dayjs(mStart).startOf('d').valueOf(),
+        endTime: dayjs(mEnd).endOf('d').valueOf(),
         timeType: values.searchType === 'createTime' ? 1 : 4,
         memberUserName: values.account,
         matchType: values.fuzzy ? 'LIKE' : 'EQ',

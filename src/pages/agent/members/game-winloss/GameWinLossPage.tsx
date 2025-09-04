@@ -10,7 +10,7 @@ import {
 import { useHistory, useParams, useLocation } from 'react-router-dom'
 import { GameSummaryRow } from '../constants'
 import { getBetHistory } from '@/pages/agent/members/member-detail/betting-detail/api/'
-import dayjs, { Dayjs } from '@/utils/timeZone'
+import dayjs, { Dayjs } from 'dayjs'
 
 const { RangePicker } = DatePicker
 const { Text } = Typography

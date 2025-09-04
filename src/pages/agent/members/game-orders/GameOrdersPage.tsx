@@ -3,7 +3,7 @@ import { Form, Table, Typography } from '@arco-design/web-react'
 import { useParams, useLocation } from 'react-router-dom'
 import { DEFAULT_PAGE_SIZE, GameOrderRow, gameTypeOptions } from '../constants'
 import { getBetSingleList } from '@/pages/agent/members/member-detail/betting-detail/api/'
-import dayjs from '@/utils/timeZone'
+import dayjs from 'dayjs'
 
 const { Text } = Typography
 
