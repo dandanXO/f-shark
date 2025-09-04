@@ -163,7 +163,7 @@ const i18n = {
     'profile.payment.transaciton.proceed': '继续',
     'profile.payment.transaciton.confirm': '确认',
     'profile.payment.transaciton.confirmation': '确认',
-    'profile.payment.transaciton.OTPverification': 'OTP 验证',
+    'profile.payment.transaciton.OTPverification': '短信验证',
     'profile.payment.transaciton.OTPwarning':
       '从注册的号码 {phone} 获取 OTP 以完成验证',
     'profile.payment.transaciton.completed': '完成',

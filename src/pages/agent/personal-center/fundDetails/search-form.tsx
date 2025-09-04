@@ -44,44 +44,10 @@ function SearchForm({ onSubmit }: SearchProps) {
     defaultRangePickerValue
   )
 
-  // 核心：判断当前日期范围是否匹配预设时间范围（今天/昨天/本月/上月）
-  const getMatchedRecentDay = (start: string, end: string) => {
-    const todayStart = dayjs().format('YYYY-MM-DD')
-    const todayEnd = dayjs().endOf('d').format('YYYY-MM-DD')
-    const yesterdayStart = dayjs()
-      .subtract(1, 'day')
-      .startOf('d')
-      .format('YYYY-MM-DD')
-    const yesterdayEnd = dayjs()
-      .subtract(1, 'day')
-      .endOf('d')
-      .format('YYYY-MM-DD')
-    const oneMonthStart = dayjs().startOf('month').format('YYYY-MM-DD')
-    const lastMonthStart = dayjs()
-      .subtract(1, 'month')
-      .startOf('month')
-      .format('YYYY-MM-DD')
-    const lastMonthEnd = dayjs()
-      .subtract(1, 'month')
-      .endOf('month')
-      .format('YYYY-MM-DD')
-
-    if (start === todayStart && end === todayEnd) {
-      return 'Today'
-    } else if (start === yesterdayStart && end === yesterdayEnd) {
-      return 'Yesterday'
-    } else if (start === oneMonthStart && end === todayEnd) {
-      return 'OneMonth'
-    } else if (start === lastMonthStart && end === lastMonthEnd) {
-      return 'LastMonth'
-    }
-    return null // 不匹配任何预设范围
-  }
-
   function handleSubmit() {
     const values = form.getFieldsValue() as {
       status: number
-      subTypes?: number
+      types?: number
     }
 
     const searchParam: AgentChangeRecordSearchProps = {
@@ -89,7 +55,7 @@ function SearchForm({ onSubmit }: SearchProps) {
       endTime: dayjs(rangePickerValue[1]).endOf('day').valueOf(),
       includeAgentRechargeMember: true,
       status: isEqual(values.status, -1) ? undefined : values.status,
-      subTypes: isEqual(values.subTypes, -2) ? undefined : [values.subTypes],
+      types: isEqual(values.types, -2) ? undefined : [values.types],
     }
     onSubmit(searchParam)
   }
@@ -98,14 +64,7 @@ function SearchForm({ onSubmit }: SearchProps) {
   const handleDateChange = (date) => {
     if (!date || date.length !== 2) return
     setRangePickerValue(date)
-    // 计算匹配的时间范围
-    const matchedDay = getMatchedRecentDay(date[0], date[1])
-    if (matchedDay) {
-      setRecentDay(matchedDay)
-    } else {
-      // 不匹配任何预设范围时，取消所有按钮高亮
-      setRecentDay('custom' as RecentDay) // 假设RecentDayEnum有custom或用其他值占位
-    }
+    setRecentDay('custom' as RecentDay)
   }
 
   useEffect(() => {
@@ -214,12 +173,12 @@ function SearchForm({ onSubmit }: SearchProps) {
             <Col span={12}>
               <Form.Item
                 label={t['AgentDetail.search.type']}
-                field={'subTypes'}
+                field={'types'}
                 initialValue={-2}
               >
                 <Select
-                  options={transactionOptions(t)}
-                  style={{ width: 300 }}
+                  options={transactionOptions()}
+                  style={{ width: 150 }}
                 ></Select>
               </Form.Item>
             </Col>
