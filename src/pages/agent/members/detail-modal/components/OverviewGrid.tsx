@@ -1,5 +1,6 @@
 import React from 'react'
 import styles from '../../styles/detail-modal.module.less'
+import { amountFilter } from '@/utils/common'
 
 type Item = {
   label: string
@@ -18,7 +19,7 @@ const OverviewGrid: React.FC<Props> = ({ items, onLinkClick }) => {
       {items.map((it, idx) => {
         let numValue = Number(it.value)
 
-        if (it.isWinLoss) {
+        if (it.isWinLoss && numValue !== 0) {
           numValue *= -1
         }
         let valueStyle: any
@@ -34,7 +35,13 @@ const OverviewGrid: React.FC<Props> = ({ items, onLinkClick }) => {
           <div key={idx} className={styles.itemRow}>
             <span className={styles.itemLabel}>{it.label}</span>
             <span className={styles.itemValue} style={valueStyle}>
-              {Number.isFinite(numValue) ? numValue.toLocaleString() : it.value}
+              {Number.isFinite(numValue)
+                ? it?.link === 'orderCount'
+                  ? numValue
+                  : it.isWinLoss
+                  ? amountFilter(numValue, { symbol: true })
+                  : amountFilter(numValue).toLocaleString()
+                : it.value}
             </span>
             {it.link && (
               <a className={styles.more} onClick={() => onLinkClick(it.link!)}>

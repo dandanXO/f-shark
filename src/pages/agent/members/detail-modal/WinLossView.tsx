@@ -4,6 +4,7 @@ import dayjs, { Dayjs } from 'dayjs'
 import { DEFAULT_PAGE_SIZE } from '../constants'
 import { getOrders } from './api'
 import { gameTypeOptions } from '../constants'
+import { amountFilter } from '@/utils/common'
 
 const { Text } = Typography
 
@@ -52,16 +53,25 @@ const WinLossView: React.FC<Props> = ({ userId, defaultRange }) => {
       render: (gameId: any) =>
         gameTypeOptions()?.find((item: any) => item.value === gameId)?.label,
     },
-    { title: '投注金额', dataIndex: 'betAmount' },
+    {
+      title: '投注金额',
+      dataIndex: 'betAmount',
+      render: (v) => amountFilter(v),
+    },
     {
       title: '输赢',
       dataIndex: 'settlementProfit',
       render: (v: number) => {
         const profit = v * -1
         let color: string | undefined
-        if (profit < 0) color = 'rgb(82, 196, 26)'
+        if (v == 0) return amountFilter(v)
+        else if (profit < 0) color = 'rgb(82, 196, 26)'
         else if (profit > 0) color = 'red'
-        return <Text style={{ color }}>{profit}</Text>
+        return (
+          <span style={{ color }}>
+            {amountFilter(profit, { symbol: true })}
+          </span>
+        )
       },
     },
   ]
@@ -96,7 +106,7 @@ const WinLossView: React.FC<Props> = ({ userId, defaultRange }) => {
                   : undefined,
             }}
           >
-            {sumProfit.toLocaleString()}
+            {amountFilter(sumProfit, { symbol: true }).toLocaleString()}
           </Text>
         </span>
       </div>

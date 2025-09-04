@@ -11,6 +11,7 @@ import { useHistory, useParams, useLocation } from 'react-router-dom'
 import { GameSummaryRow } from '../constants'
 import { getBetHistory } from '@/pages/agent/members/member-detail/betting-detail/api/'
 import dayjs, { Dayjs } from 'dayjs'
+import { amountFilter } from '@/utils/common'
 
 const { RangePicker } = DatePicker
 const { Text } = Typography
@@ -100,11 +101,6 @@ const GameWinLossPage: React.FC = () => {
     load()
   }
 
-  const onRangeChange = (val: [Dayjs, Dayjs] | null) => {
-    syncActiveKeyByRange(val || null)
-    load()
-  }
-
   const columns = [
     {
       title: '游戏名称',
@@ -141,17 +137,31 @@ const GameWinLossPage: React.FC = () => {
         </a>
       ),
     },
-    { title: '投注金额', dataIndex: 'validBetAmount' },
-    { title: '派彩金额', dataIndex: 'settlementAmount' },
+    {
+      title: '投注金额',
+      dataIndex: 'validBetAmount',
+      render: (v) => amountFilter(v),
+    },
+    {
+      title: '派彩金额',
+      dataIndex: 'settlementAmount',
+      render: (v) => amountFilter(v),
+    },
     {
       title: '输赢',
       dataIndex: 'profit',
+
       render: (v: number) => {
         const profit = v * -1
         let color: string | undefined
-        if (profit < 0) color = 'rgb(82, 196, 26)'
+        if (v == 0) return amountFilter(v)
+        else if (profit < 0) color = 'rgb(82, 196, 26)'
         else if (profit > 0) color = 'red'
-        return <Text style={{ color }}>{profit}</Text>
+        return (
+          <span style={{ color }}>
+            {amountFilter(profit, { symbol: true })}
+          </span>
+        )
       },
     },
   ]
@@ -223,8 +233,12 @@ const GameWinLossPage: React.FC = () => {
             <Table.Summary>
               <Table.Summary.Row>
                 <Table.Summary.Cell index={0}>汇总</Table.Summary.Cell>
-                <Table.Summary.Cell index={1}>{sumBet}</Table.Summary.Cell>
-                <Table.Summary.Cell index={2}>{sumSettle}</Table.Summary.Cell>
+                <Table.Summary.Cell index={1}>
+                  {amountFilter(sumBet)}
+                </Table.Summary.Cell>
+                <Table.Summary.Cell index={2}>
+                  {amountFilter(sumSettle)}
+                </Table.Summary.Cell>
                 <Table.Summary.Cell index={3}>
                   <Text
                     style={{
@@ -236,7 +250,7 @@ const GameWinLossPage: React.FC = () => {
                           : 'inherit',
                     }}
                   >
-                    {sumWL}
+                    {amountFilter(sumWL, { symbol: true })}
                   </Text>
                 </Table.Summary.Cell>
               </Table.Summary.Row>

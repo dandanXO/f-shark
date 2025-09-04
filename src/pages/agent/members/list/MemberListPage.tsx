@@ -24,6 +24,7 @@ import MemberDetailModal from '../detail-modal/MemberDetailModal'
 import ProxyModal from '../proxy/ProxyModal'
 import dayjs from 'dayjs'
 import { rechargeForOthersPermission } from '@/utils/permission'
+import { amountFilter } from '@/utils/common'
 
 const MemberListPage: React.FC = () => {
   const history = useHistory()
@@ -162,18 +163,21 @@ const MemberListPage: React.FC = () => {
       dataIndex: 'firstRechargeAmount',
       sorter: (a: MemberRow, b: MemberRow) =>
         a.firstRechargeAmount - b.firstRechargeAmount,
+      render: (v) => amountFilter(v),
     },
     {
       title: '充值金额',
       dataIndex: 'rechargeAmount',
       sorter: (a: MemberRow, b: MemberRow) =>
         a.rechargeAmount - b.rechargeAmount,
+      render: (v) => amountFilter(v),
     },
     {
       title: '代充金额',
       dataIndex: 'insteadRechargeAmount',
       sorter: (a: MemberRow, b: MemberRow) =>
         a.insteadRechargeAmount - b.insteadRechargeAmount,
+      render: (v) => amountFilter(v),
     },
     {
       title: '输赢',
@@ -182,9 +186,14 @@ const MemberListPage: React.FC = () => {
       render: (v: number) => {
         const profit = v * -1
         let color: string | undefined
-        if (profit < 0) color = 'rgb(82, 196, 26)'
+        if (v == 0) return amountFilter(v)
+        else if (profit < 0) color = 'rgb(82, 196, 26)'
         else if (profit > 0) color = 'red'
-        return <span style={{ color }}>{profit}</span>
+        return (
+          <span style={{ color }}>
+            {amountFilter(profit, { symbol: true })}
+          </span>
+        )
       },
     },
     {

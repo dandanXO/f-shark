@@ -13,6 +13,7 @@ import RechargeRecordsView from './RechargeRecordsView'
 import WinLossView from './WinLossView'
 import OrderCountView from './OrderCountView'
 import dayjs from 'dayjs'
+import { amountFilter } from '@/utils/common'
 
 type Props = {
   visible: boolean
