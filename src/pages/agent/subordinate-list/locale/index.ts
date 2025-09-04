@@ -26,6 +26,7 @@ const i18n = {
     'subordinateList.columns.directAgent': '直营代理',
     'subordinateList.columns.jointAgent': '合营代理',
     'subordinateList.columns.all': '全部',
+    'subordinateList.columns.cancleAll': '取消全部',
     'subordinateList.search': '查找',
     'subordinateList.reset': '重置',
     'subordinateList.list': '代理列表',
@@ -67,7 +68,7 @@ const i18n = {
     'subordinateList.detail.columns.withdrawalAmount': '提现金额',
     'subordinateList.detail.columns.reloadAmount': '代充金额',
     'subordinateList.detail.columns.normalMember': '普通会员',
-    'subordinateList.detail.column.depositTime': '充值时间',
+    'subordinateList.detail.columns.depositTime': '充值时间',
   },
   'vi-VN': {
     'subordinateList.columns.affiliateAccount': 'Tài khoản đại lý',

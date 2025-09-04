@@ -118,7 +118,7 @@ export const getColumns = (
         render: (value) => {
           if (value > 0) return <span style={{color: 'red'}}>{ amountFilter(value, {symbol: true}) }</span>
           if (value < 0) return <span style={{color: 'green'}}>{ amountFilter(value) }</span>
-          return value
+          return amountFilter(value)
         },
       },
       {

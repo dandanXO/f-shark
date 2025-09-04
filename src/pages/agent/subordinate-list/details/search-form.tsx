@@ -10,6 +10,7 @@ import {
   Input,
   Select,
   Checkbox,
+  Divider,
 } from '@arco-design/web-react'
 import { useRequest } from 'ahooks'
 import dayjs from '@/utils/timeZone'
@@ -50,19 +51,16 @@ function SearchForm({
   const t = useLocale(locale)
   const [form] = useForm()
 
-  const [vipLevelList, setVipLevelList] = useState<any>()
+  const [vipLevelList, setVipLevelList] = useState<any>([])
 
   useRequest(async () => {
     const { data } = await getVipLevelList()
     data.unshift({ level: 0, levelName: 'V0' })
     setVipLevelList(
-      [
-        // ...allOptions(t),
-        ...data.map((item: IVipLevelList) => ({
-          value: item.level,
-          label: item.levelName.replace('V', 'VIP'),
-        }))
-      ]
+      data.map((item: IVipLevelList) => ({
+        value: item.level,
+        label: item.levelName.replace('V', 'VIP'),
+      }))
     )
   })
 
@@ -94,11 +92,11 @@ function SearchForm({
       searchParam['statisticBeginDate'] = Number(dayjs(values.statisticDate[0]).format('YYYYMMDD').replace(/[-]/g, ''))
       searchParam['statisticEndDate'] = Number(dayjs(values.statisticDate[1]).format('YYYYMMDD').replace(/[-]/g, ''))
     } else {
-      searchParam['statisticBeginDate'] = Number(dayjs().subtract(2, 'month').format('YYYYMMDD').replace(/[-]/g, ''))
+      searchParam['statisticBeginDate'] = Number(dayjs().subtract(3, 'month').format('YYYYMMDD').replace(/[-]/g, ''))
       searchParam['statisticEndDate'] = Number(dayjs().format('YYYYMMDD').replace(/[-]/g, ''))
     }
 
-    if (!isUndefined(values.validMember) && values.validMember !== -1 ) {
+    if (!isUndefined(values.validMember) && values.validMember !== -1) {
       searchParam['validMember'] = values.validMember === 1
     }
 
@@ -110,7 +108,7 @@ function SearchForm({
       searchParam['beginTime'] = Number(dayjs(values.timePeriod[0]).startOf('d').valueOf())
       searchParam['endTime'] = Number(dayjs(values.timePeriod[1]).endOf('d').valueOf())
     } else {
-      searchParam['beginTime'] = Number(dayjs().subtract(2, 'month').valueOf())
+      searchParam['beginTime'] = Number(dayjs().subtract(3, 'month').valueOf())
       searchParam['endTime'] = Number(dayjs().valueOf())
     }
 
@@ -188,9 +186,43 @@ function SearchForm({
                 >
                   <Select
                     allowClear
+                    mode="multiple"
                     options={vipLevelList}
-                    mode={'multiple'}
-                  ></Select>
+                    maxTagCount={2}
+                    style={{ height: 32 }}
+                    value={form.getFieldValue('vipLevels') || []}
+                    dropdownRender={(menu) => {
+                      const val = form.getFieldValue('vipLevels') || [];
+                      const allValues = (vipLevelList || []).map((v) => v.value);
+                      const isAllSelected = val.length === allValues.length && allValues.length > 0;
+
+                      return (
+                        <div>
+                          <div
+                            style={{
+                              padding: '8px 12px',
+                              cursor: 'pointer',
+                              color: '#165DFF',
+                            }}
+                            onClick={() => {
+                              if (isAllSelected) {
+                                form.setFieldValue('vipLevels', []);
+                              } else {
+                                form.setFieldValue('vipLevels', allValues);
+                              }
+                            }}
+                          >
+                            {isAllSelected ? t['subordinateList.columns.cancleAll'] : t['subordinateList.columns.all']}
+                          </div>
+                          <Divider style={{ margin: '4px 0' }} />
+                          {menu}
+                        </div>
+                      );
+                    }}
+                    onChange={(val) => {
+                      form.setFieldValue('vipLevels', val);
+                    }}
+                  />
                 </FormItem>
               </Col>
 

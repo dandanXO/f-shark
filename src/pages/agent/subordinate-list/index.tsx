@@ -1,4 +1,4 @@
-import { Card, Message, Table } from '@arco-design/web-react'
+import { Card, Message, Table, Breadcrumb } from '@arco-design/web-react'
 import React, { useCallback, useMemo, useState } from 'react'
 import SearchForm from './search-form'
 import { usePagination } from 'ahooks'
@@ -163,6 +163,13 @@ function SubordinateList() {
   return (
     <Card>
       <div style={{display: showDetail ? 'none' : 'block' }}>
+        <div style={{ marginBottom: '10px'}}>
+          <Breadcrumb>
+            <Breadcrumb.Item>
+              {t['subordinateList.list']}
+            </Breadcrumb.Item>
+          </Breadcrumb>
+        </div>
         <SearchForm onSubmit={handleSearch} addAgent={handleAddAgent} />
         <Table
           placeholder="-"
