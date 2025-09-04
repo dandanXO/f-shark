@@ -115,6 +115,7 @@ const MemberDetailModal: React.FC<Props> = ({
           overview={overview}
           member={member}
           onOpenProxy={() => setProxyVisible(true)}
+          defaultRange={range}
         />
 
         <Divider style={{ margin: '12px 0' }} />
