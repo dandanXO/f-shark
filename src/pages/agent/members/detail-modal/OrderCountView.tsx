@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Table } from '@arco-design/web-react'
-import { Dayjs } from 'dayjs'
+import dayjs, { Dayjs } from 'dayjs'
 import { getBetHistory } from './api'
 
 type Props = { userId: number; defaultRange: [Dayjs, Dayjs] }
@@ -16,8 +16,8 @@ const OrderCountView: React.FC<Props> = ({ userId, defaultRange }) => {
       current: 1,
       size: 9999,
       memberUserId: userId,
-      statisticBegin: Number(start.format('YYYYMMDD')),
-      statisticEnd: Number(end.format('YYYYMMDD')),
+      statisticBegin: Number(dayjs(start).format('YYYYMMDD')),
+      statisticEnd: Number(dayjs(end).format('YYYYMMDD')),
     })
     setRows(res?.data ?? [])
     setLoading(false)
