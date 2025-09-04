@@ -1,4 +1,4 @@
-import { Button, Card, Spin, Typography } from '@arco-design/web-react'
+import { Button, Card, Message, Spin, Typography } from '@arco-design/web-react'
 import {
   IconCustomerService,
   IconDelete,
@@ -24,6 +24,7 @@ import {
 import { getBindBankColumns, getBindUsdtColumns } from './constants'
 import { isArray } from '@/utils/is'
 import { domainFilter } from '@/utils/domain'
+import { localCache } from '@fenix/sdk/dist/utils/cache'
 // title
 const { Title } = Typography
 
@@ -40,6 +41,7 @@ function MyAccount() {
   const [rechargeVisible, setRechargeVisible] = useState(false)
   const [withdrawVisible, setWithdrawVisible] = useState(false)
   const [tableRecord, setTableRecord] = useState({})
+  const user = localCache.getCache('user')
 
   const {
     data: bankData,
@@ -135,6 +137,18 @@ function MyAccount() {
     }
   }, [])
 
+  // 联系客服
+  const handleChatwoot = () => {
+    if (window && window.$chatwoot) {
+      if (user) {
+        window.$chatwoot.setUser(`${user.id}`, { name: user.userName })
+      }
+      window.$chatwoot.toggle('open')
+    } else {
+      Message.error('Chatwoot is not available')
+    }
+  }
+
   // 渲染账户卡片
   const AccountCardView = () => {
     return (
@@ -155,7 +169,7 @@ function MyAccount() {
             </Button>
           </div>
         </div>
-        <div className={styles['right-view']}>
+        <div className={styles['right-view']} onClick={handleChatwoot}>
           <IconCustomerService className={styles['icon']} />
           <div>7x24在线客服</div>
         </div>
