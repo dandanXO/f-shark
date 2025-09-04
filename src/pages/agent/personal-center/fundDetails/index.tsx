@@ -42,7 +42,7 @@ function FundDetails() {
 
   // table columns
   const columns = useMemo(() => {
-    return getAgentChangeRecordColumns(t, balanceType, balanceSubType)
+    return getAgentChangeRecordColumns(t)
   }, [t, balanceType, balanceSubType])
 
   // search params

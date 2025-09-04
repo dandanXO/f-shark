@@ -4,6 +4,7 @@ import { ColumnProps } from '@arco-design/web-react/es/Table'
 import { Tag } from '@arco-design/web-react'
 import dayjs from '@/utils/timeZone'
 import { map } from 'lodash'
+import Money from '@/components/Money'
 
 export const defaultRangePickerValue = [
   dayjs().subtract(29, 'days').startOf('d').valueOf(),
@@ -39,13 +40,9 @@ const StatusTag: React.FC<StatusTagProps> = ({ status }) => {
   return <Tag color={color}>{text}</Tag>
 }
 
-export function getAgentChangeRecordColumns(
-  t: {
-    [key: string]: string
-  },
-  balanceType,
-  balanceSubType
-): ColumnProps[] {
+export function getAgentChangeRecordColumns(t: {
+  [key: string]: string
+}): ColumnProps[] {
   return [
     {
       width: 180,
@@ -68,7 +65,7 @@ export function getAgentChangeRecordColumns(
     },
     {
       title: t['AgentChangeRecordTable.member.associated'],
-      dataIndex: 'agentRechargeMembers',
+      dataIndex: 'userName',
       align: 'center',
       render: (value) => (value ? value : '-'),
     },
@@ -79,13 +76,15 @@ export function getAgentChangeRecordColumns(
     },
     {
       title: t['AgentChangeRecordTable.member.fee'],
-      dataIndex: 'fee',
+      dataIndex: 'handlingFee',
       align: 'center',
+      render: (value) => <Money value={value} />,
     },
     {
       title: t['AgentChangeRecordTable.member.commission'],
-      dataIndex: 'commission',
+      dataIndex: 'payAmount',
       align: 'center',
+      render: (value) => <Money value={value} />,
     },
     {
       title: t['AgentChangeRecordTable.columns.changeBefore'],
