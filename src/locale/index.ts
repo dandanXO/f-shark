@@ -509,7 +509,7 @@ const i18n = {
     'export.fileUploadFailed': '最近50条记录',
     'navbar.logout': '退出登录',
     'navbar.changePassword': '修改密码',
-    'navbar.profileSettings': '个人中心',
+    'navbar.profileSettings': '个人资料',
     'navbar.service': '联系客服',
     'navbar.account': '我的账户',
     'navbar.fundDetail': '资金明细',
