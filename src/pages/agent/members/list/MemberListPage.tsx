@@ -118,6 +118,7 @@ const MemberListPage: React.FC = () => {
     {
       title: '注册时间',
       dataIndex: 'createTime',
+      sorter: (a, b) => a.createTime - b.createTime,
       render: (timeStamp) => {
         return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
       },
@@ -125,6 +126,7 @@ const MemberListPage: React.FC = () => {
     {
       title: '最近登录时间',
       dataIndex: 'loginTime',
+      sorter: (a, b) => a.loginTime - b.loginTime,
       render: (timeStamp) => {
         return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
       },
@@ -297,7 +299,7 @@ const MemberListPage: React.FC = () => {
           },
         }}
       />
-      <div style={{ color: 'red' }}>
+      <div style={{ color: 'red', marginTop: '20px' }}>
         <div>红色正数代表公司盈利，绿色负数代表公司成本；</div>
         <div>为保障数据安全及时性，只保留3个自然月内数据；</div>
         <div>有效会员：投注金额达到1000，投注单数达到5单；</div>
