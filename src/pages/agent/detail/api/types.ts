@@ -129,6 +129,10 @@ export interface DataOverview {
    * 提现金额
    */
   withdrawAmount: number
+  /**
+   * 活跃人数
+   */
+  activeMembers: number
 }
 
 export interface GameData {

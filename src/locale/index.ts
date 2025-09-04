@@ -554,7 +554,7 @@ const i18n = {
     'notification.data': '条数据',
     'memberList.columns.replacement': '会员代充',
     'menu.agent': '代理列表',
-    'menu.agent.detail': '首页',
+    'menu.agent.detail': '数据概况',
     'menu.agent.commission': '佣金记录',
     'menu.agent.members': '会员管理',
     'menu.agent.promo': '推广链接报表',

@@ -233,16 +233,16 @@ export default function Page() {
   }, [dashBoredData])
 
   const topBarData = useMemo(() => {
-    const todayMemberProfile = dashBoredData?.todayMemberProfile
+    // const todayMemberProfile = dashBoredData?.todayMemberProfile
     const dataOverviewThisMonth = dashBoredData?.dataOverviewThisMonth
-    if (!todayMemberProfile || !dataOverviewThisMonth) {
+    if (!dataOverviewThisMonth) {
       return {
         activeMembersThisMonth: 0,
         rechargeMembersThisMonth: 0,
       }
     }
     const param = {
-      activeMembersThisMonth: Number(todayMemberProfile?.activeMembers) || 0,
+      activeMembersThisMonth: Number(dataOverviewThisMonth?.activeMembers) || 0,
       rechargeMembersThisMonth:
         Number(dataOverviewThisMonth?.rechargeCount) || 0,
     }
