@@ -24,8 +24,8 @@ const WinLossView: React.FC<Props> = ({ userId, defaultRange }) => {
         current: p,
         size: ps,
         userId,
-        startTime: start.valueOf(),
-        endTime: end.valueOf(),
+        startTime: dayjs(start).startOf('d').valueOf(),
+        endTime: dayjs(end).endOf('d').valueOf(),
         searchTimeType: 1,
       })
       setRows(res?.data?.records ?? [])

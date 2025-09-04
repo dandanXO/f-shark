@@ -22,8 +22,8 @@ const ProxyRecordsView: React.FC<Props> = ({ userId, defaultRange }) => {
         current: p,
         size: ps,
         memberUserId: userId,
-        statisticBegin: Number(start.format('YYYYMMDD')),
-        statisticEnd: Number(end.format('YYYYMMDD')),
+        statisticBegin: Number(dayjs(start).format('YYYYMMDD')),
+        statisticEnd: Number(dayjs(end).format('YYYYMMDD')),
       })
       setRows(res?.data?.records ?? [])
       setTotal(res?.data?.total ?? 0)
