@@ -14,7 +14,9 @@ const i18n = {
     'sponsoredLinksTable.columns.firstRechargeMemberCount': '首充人数',
     'sponsoredLinksTable.exclusive.domain.normalSync': '普通域名',
     'sponsoredLinksTable.exclusive.domain.exclusiveSync': '专属域名',
-    'sponsoredLinksTable.message.remarkEmpty': '备注不可为空',
+    'sponsoredLinksTable.message.remarkEmpty': '备注信息不能为空',
+    'sponsoredLinksTable.message.tips':
+      '备注限制在20个字以内，如需用于Q群推广，可备注为"Q群推广专用",确定后系统将为您自动生成链接',
 
     'links.pc.copy.success': '推广链接复制成功',
     'links.h5.copy.success': '推广链接复制成功',

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import {
   Table,
   Card,
@@ -28,6 +28,7 @@ import { usePagination } from 'ahooks'
 import useForm from '@arco-design/web-react/es/Form/useForm'
 import QRModal from './qr-modal'
 import dayjs from '@/utils/timeZone'
+import { QRCodeCanvas } from 'qrcode.react'
 
 const { Title } = Typography
 const { Option } = Select
@@ -65,10 +66,7 @@ function PromotionManagement() {
   ) => {
     setSponsoredLinks(record)
     if (type === 'qrco') {
-      setQrcodeInfo({
-        visible: true,
-        isChceck: true,
-      })
+      setQrcodeVisible(true)
     }
     if (type === 'edit') {
       setType(1)
@@ -76,21 +74,18 @@ function PromotionManagement() {
       setVisible(true)
     }
     if (type === 'download') {
-      setQrcodeInfo({
-        visible: true,
-        isChceck: false,
-      })
+      setTimeout(() => {
+        downloadQRCode()
+      }, 500)
     }
   }
-  const [qrcodeInfo, setQrcodeInfo] = useState({
-    visible: false,
-    isChceck: false,
-  })
+  const [qrcodeVisible, setQrcodeVisible] = useState(false)
   const [visible, setVisible] = React.useState(false)
   const [type, setType] = React.useState(0)
   const [loading1, setLoading1] = React.useState(false)
   const [dateType, setDateType] = useState('all')
   const [searchDate, setSearchDate] = useState<{}>()
+  const qrDownloadRef = useRef(null)
 
   const handleChange = (value) => {
     setDateType(value)
@@ -117,7 +112,7 @@ function PromotionManagement() {
   }
   const columns = useMemo(
     () => getSponsoredLinksColumns(t, tableCallback),
-    [t, tableCallback]
+    [t, tableCallback, SponsoredLinks]
   )
 
   const [form] = useForm()
@@ -160,6 +155,7 @@ function PromotionManagement() {
 
   const addPlan = async () => {
     form.resetFields()
+    form.setFieldValue('remark', '')
     setType(0)
     const data = await checkSponsoredLinks()
     if (data) {
@@ -187,6 +183,19 @@ function PromotionManagement() {
       refreshDeps: [searchDate],
     }
   )
+  const downloadQRCode = () => {
+    //igored
+    if (qrDownloadRef.current) {
+      const canvas = qrDownloadRef.current.querySelector('canvas')
+      const image = canvas.toDataURL('image/jpg')
+      const link = document.createElement('a')
+      link.href = image
+      link.download = 'qrcode.jpg'
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    }
+  }
 
   return (
     <Card style={{ minHeight: '80vh' }}>
@@ -230,15 +239,9 @@ function PromotionManagement() {
         />
       </div>
       <QRModal
-        visiable={qrcodeInfo.visible}
+        visiable={qrcodeVisible}
         link={getSponsoredPromoteLink(SponsoredLinks.promoteLink)}
-        setVisible={(value: boolean) => {
-          setQrcodeInfo({
-            ...qrcodeInfo,
-            visible: value,
-          })
-        }}
-        isCheck={qrcodeInfo.isChceck}
+        setVisible={setQrcodeVisible}
       />
       <Modal
         title={`${type ? t['menu.manage.modify'] : t['menu.manage.newLink']}`}
@@ -275,10 +278,22 @@ function PromotionManagement() {
             field="remark"
             initialValue={type ? SponsoredLinks.remark : ''}
           >
-            <Input type="textarea" allowClear style={{ width: 380 }} max={20} />
+            <Input.TextArea
+              allowClear
+              showWordLimit
+              maxLength={20}
+              autoSize={{ minRows: 2, maxRows: 6 }}
+              style={{ width: 450 }}
+              placeholder={t['sponsoredLinksTable.message..tips']}
+            />
           </Form.Item>
         </Form>
       </Modal>
+      <div ref={qrDownloadRef} style={{ display: 'none', opacity: 0 }}>
+        <QRCodeCanvas
+          value={getSponsoredPromoteLink(SponsoredLinks.promoteLink)}
+        />
+      </div>
     </Card>
   )
 }

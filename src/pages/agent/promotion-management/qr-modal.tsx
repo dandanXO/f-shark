@@ -7,11 +7,10 @@ import useLocale from '@/utils/useLocale'
 type Props = {
   visiable: boolean
   link: string
-  isCheck: boolean
   setVisible: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-function QRModal({ visiable, link, setVisible, isCheck }: Props) {
+function QRModal({ visiable, link, setVisible }: Props) {
   const t = useLocale()
   const handleCancel = () => {
     setVisible(false)
@@ -42,11 +41,9 @@ function QRModal({ visiable, link, setVisible, isCheck }: Props) {
         <div ref={qrRef}>
           <QRCodeCanvas value={link} />
         </div>
-        {!isCheck && (
-          <Button style={{ marginTop: 24 }} onClick={downloadQRCode}>
-            {t['menu.members.downloadQrCode']}
-          </Button>
-        )}
+        <Button style={{ marginTop: 24 }} onClick={downloadQRCode}>
+          {t['menu.members.downloadQrCode']}
+        </Button>
       </div>
     </Modal>
   )
