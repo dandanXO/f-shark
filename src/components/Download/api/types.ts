@@ -1,7 +1,7 @@
 // api
 export enum DownloadApi {
-  del = '/get/delExport',
-  delAll = '/get/delAllExport',
+  del = '/agent/user/get/delExport',
+  delAll = '/agent/user/get/delAllExport',
 }
 
 export interface IBalanceTypeRequest {
