@@ -57,7 +57,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
           <Text>剩余代充额度：</Text>
           <Text>{amountFilter(proxyBalance.balance)}¥</Text>
         </div>
-        <div>
+        {/* <div>
           <Text>体验金：</Text>
           <Text>{amountFilter(proxyBalance.trailFee)}¥</Text>
         </div>
@@ -66,7 +66,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
           <Text>
             {dayjs(proxyBalance.expirationTime).format('YYYY-MM-DD HH-mm-ss')}
           </Text>
-        </div>
+        </div> */}
       </div>
     )
   }, [proxyBalance])
@@ -75,7 +75,8 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
     const values = await form.validate()
     const accounts = normalizeAccounts(values.account)
     const params = {
-      rechargeType: Number(values.opType),
+      // rechargeType: Number(values.opType),
+      rechargeType: 1, // 目前默认代理钱包类型
       userNames: accounts,
       amount: values.amount,
       remark: values.remark,
@@ -122,12 +123,12 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         initialValues={{ opType: '1', turnoverMultiple: 1 }}
         wrapperCol={{ span: 24 }}
       >
-        <Form.Item label="操作类型" field="opType" rules={[{ required: true }]}>
+        {/* <Form.Item label="操作类型" field="opType" rules={[{ required: true }]}>
           <Select placeholder="请选择">
             <Option value="1">代充</Option>
             <Option value="2">体验金</Option>
           </Select>
-        </Form.Item>
+        </Form.Item> */}
 
         <Form.Item
           label="会员账号"
