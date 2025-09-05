@@ -82,7 +82,7 @@ const CommissionPanel: React.FC<CommissionPanelProps> = ({ data }) => {
               <div className={styles.infoItem}>
                 <Text className={styles.infoLabel}>上上月抵扣</Text>
                 <Text className={styles.infoValue}>
-                  {amountFilter(data.lastMonthDeduction)}
+                  {amountFilter(data.monthBeforeLastDeduction)}
                 </Text>
               </div>
             </div>
