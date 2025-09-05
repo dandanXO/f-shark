@@ -11,7 +11,7 @@ export async function delExport(request: IBalanceTypeRequest) {
 }
 
 export async function delExportAll() {
-  const { data } = await http.post<Result<IBalanceTypeResponse>>(
+  const { data } = await http.get<Result<IBalanceTypeResponse>>(
     DownloadApi.delAll
   )
   return data

@@ -135,7 +135,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
       <Card className={styles['detail']} ref={detailRef}>
         <div className={styles['top_view']}>
           <Title heading={5}>{'下载列表'}</Title>
-          {/* <Button
+          <Button
             type="primary"
             status="success"
             onClick={() => {
@@ -143,7 +143,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
             }}
           >
             全部清理
-          </Button> */}
+          </Button>
         </div>
         <Table
           rowKey="id"
