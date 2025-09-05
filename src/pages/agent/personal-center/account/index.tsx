@@ -353,7 +353,7 @@ function MyAccount() {
         visible={withdrawVisible}
         onCancelModal={handleCancelWithdrawModal}
       />
-      {!UserDataLoading && (
+      {!UserDataLoading && !!bindType ? (
         <BindModal
           visiable={!!bindType}
           onCancelModal={handleCancelBindModal}
@@ -361,7 +361,7 @@ function MyAccount() {
           type={bindType}
           onfresh={refreshTable}
         />
-      )}
+      ) : null}
       <UnbindModal
         visiable={!!unbindType}
         onCancelModal={handleCancelUnBindModal}
