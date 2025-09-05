@@ -178,10 +178,10 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         <Form.Item
           label="备注信息"
           field="remark"
-          rules={[{ maxLength: 20, message: '最多 20 个字' }]}
+          rules={[{ maxLength: 20, message: '最多20个字符' }]}
         >
           <Input.TextArea
-            placeholder="最多 20 个字"
+            placeholder="最多20个字符"
             autoSize={{ minRows: 2, maxRows: 4 }}
           />
         </Form.Item>
