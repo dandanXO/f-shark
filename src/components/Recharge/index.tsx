@@ -64,12 +64,14 @@ export function RechargeModal({
       remark: string
       rechargeType: number
     }
+
     const data = await addRecharged({
       remark: values?.remark,
       userNames: values?.userNames.split(';'),
       turnoverMultiple: values?.turnoverMultiple,
       amount: values?.amount,
-      rechargeType: values?.rechargeType,
+      // rechargeType: values?.rechargeType,
+      rechargeType: 1, // 先默认都走代理钱包
     })
     if (data.code === 0) {
       setVisible(false)
@@ -170,7 +172,7 @@ export function RechargeModal({
             t['menu.members.balanceTopup']
           }: ${balance?.data.balance ?? 0} ${balance?.data.coin}`}</Button>
         </Col>
-        <Col style={{ marginLeft: 16 }}>
+        {/* <Col style={{ marginLeft: 16 }}>
           <span>
             {t['recharge.placeholder.experience']}:{' '}
             {feeInfo?.data?.balance ?? 0} {feeInfo?.data?.coin}
@@ -179,9 +181,9 @@ export function RechargeModal({
             {t['recharge.placeholder.experienceGoldFailureTime']}:{' '}
             {dayjs(feeInfo?.data?.expirationTime).format('YYYY-MM-DD HH:mm:ss')}
           </span>
-        </Col>
+        </Col> */}
         <Form form={form} style={{ width: 600 }}>
-          <FormItem
+          {/* <FormItem
             rules={[{ required: true, message: t['recharge.tip.type'] }]}
             label={t['recharge.placeholder.type']}
             labelAlign="left"
@@ -197,7 +199,7 @@ export function RechargeModal({
                 setBetType(value)
               }}
             ></Select>
-          </FormItem>
+          </FormItem> */}
 
           <FormItem
             rules={[{ required: true, message: t['recharge.tip.userNames'] }]}
