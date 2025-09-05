@@ -165,7 +165,7 @@ const i18n = {
     'profile.payment.transaciton.confirmation': '确认',
     'profile.payment.transaciton.OTPverification': '短信验证',
     'profile.payment.transaciton.OTPwarning':
-      '从注册的号码 {phone} 获取 OTP 以完成验证',
+      '从注册的号码 {phone} 获取 验证码 以完成验证',
     'profile.payment.transaciton.completed': '完成',
     'confirm-button-text': '确认',
     'cancel-button-text': '取消',
