@@ -67,7 +67,7 @@ const MemberListPage: React.FC = () => {
         statisticEndDate: Number(dayjs(rEnd).format('YYYYMMDD')),
         beginTime: dayjs(mStart).startOf('d').valueOf(),
         endTime: dayjs(mEnd).endOf('d').valueOf(),
-        timeType: values.searchType === 'createTime' ? 1 : 4,
+        timeType: 1,
         memberUserName: values.account,
         matchType: values.fuzzy ? 'LIKE' : 'EQ',
         fuzzySearch: values.fuzzy ? true : false,
@@ -236,16 +236,20 @@ const MemberListPage: React.FC = () => {
         </Form.Item>
 
         <Form.Item>
-          <Form.Item field="searchType" noStyle initialValue="createTime">
+          {/* <Form.Item
+            field="searchType"
+            noStyle
+            initialValue="createTime"
+          >
             <Select style={{ width: 140 }}>
               <Select.Option value="createTime">会员注册时间</Select.Option>
-              {/* <Select.Option value="loginTime">会员登录时间</Select.Option> */}
+              <Select.Option value="loginTime">会员登录时间</Select.Option>
             </Select>
           </Form.Item>
-          <span style={{ margin: '0 8px' }} />
+          <span style={{ margin: '0 8px' }} /> */}
           <Form.Item
+            label="会员注册时间"
             field="memberTime"
-            noStyle
             initialValue={defaultRangePickerValue}
           >
             <DatePicker.RangePicker allowClear style={{ width: 240 }} />
