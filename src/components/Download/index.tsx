@@ -35,6 +35,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
 
   // 删除某个导出
   const { run: delExportReq } = useRequest(delExport, {
+    manual: true,
     onSuccess: () => {
       Message.success('删除成功')
       refresh()
@@ -43,6 +44,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
 
   // 清楚所有
   const { run: delExportAllReq } = useRequest(delExportAll, {
+    manual: true,
     onSuccess: () => {
       Message.success('清理成功')
       refresh()
@@ -133,7 +135,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
       <Card className={styles['detail']} ref={detailRef}>
         <div className={styles['top_view']}>
           <Title heading={5}>{'下载列表'}</Title>
-          <Button
+          {/* <Button
             type="primary"
             status="success"
             onClick={() => {
@@ -141,7 +143,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
             }}
           >
             全部清理
-          </Button>
+          </Button> */}
         </div>
         <Table
           rowKey="id"
