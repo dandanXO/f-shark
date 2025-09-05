@@ -51,7 +51,7 @@ export function getColumns(
             >
               下载
             </Button>
-            <Button
+            {/* <Button
               type="text"
               status={'danger'}
               onClick={() => {
@@ -59,7 +59,7 @@ export function getColumns(
               }}
             >
               删除
-            </Button>
+            </Button> */}
           </>
         )
       },
