@@ -27,6 +27,7 @@ const Row = Grid.Row
 
 const initialFields = {
   date: defaultdataTimePeriodValue,
+  agentType: -1,
 }
 
 const getAgentTypeOptions = (t) => {

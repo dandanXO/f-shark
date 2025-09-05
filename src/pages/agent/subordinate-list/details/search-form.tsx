@@ -39,6 +39,7 @@ const initialFields = {
     dayjs().startOf('month').valueOf(),
     dayjs().valueOf(),
   ],
+  validMember: -1,
 }
 
 function SearchForm({
