@@ -31,8 +31,6 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const [form] = Form.useForm()
   const [proxyBalance, setProxyBalance] = useState<any>()
 
-  console.log({ member}, 'qaz111')
-
   useEffect(() => {
     if (!visible) return
     form.resetFields()
@@ -92,10 +90,10 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
     setLoading(true)
     try {
       await addRecharged(params)
-      Message.success('提交成功')
+      Message.success('代充成功')
       onClose()
     } catch (e) {
-      Message.error('提交失败')
+      Message.error('代充失败')
     } finally {
       setLoading(false)
     }
