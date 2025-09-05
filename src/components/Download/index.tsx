@@ -35,6 +35,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
 
   // 删除某个导出
   const { run: delExportReq } = useRequest(delExport, {
+    manual: true,
     onSuccess: () => {
       Message.success('删除成功')
       refresh()
@@ -43,6 +44,7 @@ export default function Download({ visible, onClose }: DownloadProps) {
 
   // 清楚所有
   const { run: delExportAllReq } = useRequest(delExportAll, {
+    manual: true,
     onSuccess: () => {
       Message.success('清理成功')
       refresh()
