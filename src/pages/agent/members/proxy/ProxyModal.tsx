@@ -31,6 +31,8 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
   const [form] = Form.useForm()
   const [proxyBalance, setProxyBalance] = useState<any>()
 
+  console.log({ member}, 'qaz111')
+
   useEffect(() => {
     if (!visible) return
     form.resetFields()
@@ -73,7 +75,7 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
 
   const handleSubmit = async () => {
     const values = await form.validate()
-    const accounts = normalizeAccounts(values.account)
+    const accounts = [member?.userName] // normalizeAccounts(values.account)
     const params = {
       // rechargeType: Number(values.opType),
       rechargeType: 1, // 目前默认代理钱包类型
@@ -133,12 +135,14 @@ const ProxyModal: React.FC<Props> = ({ visible, onClose, member }) => {
         <Form.Item
           label="会员账号"
           field="account"
-          rules={[{ required: true, message: '请输入会员账号' }]}
+          // rules={[{ required: true, message: '请输入会员账号' }]}
         >
-          <Input.TextArea
+          {/* <Input.TextArea
             placeholder="请输入会员账号，可快速检索；多个会员时，会员名之间加；区分"
             autoSize={{ minRows: 3, maxRows: 6 }}
-          />
+          /> */}
+          {/* <Input value={member?.userName} readOnly/> */}
+          <span>{member?.userName ?? '-'}</span>
         </Form.Item>
 
         <Form.Item

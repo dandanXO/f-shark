@@ -8,6 +8,7 @@ export const defaultRangePickerValue = [
 export interface MemberRow {
   id: string
   account: string
+  userName: string
   vipLevel: string
   status: boolean
   firstDeposit: number

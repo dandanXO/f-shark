@@ -121,17 +121,17 @@ const MemberListPage: React.FC = () => {
       dataIndex: 'createTime',
       sorter: (a, b) => a.createTime - b.createTime,
       render: (timeStamp) => {
-        return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
+        return dayjs(timeStamp).format('YYYY/MM/DD HH:mm:ss')
       },
     },
-    {
-      title: '最近登录时间',
-      dataIndex: 'loginTime',
-      sorter: (a, b) => a.loginTime - b.loginTime,
-      render: (timeStamp) => {
-        return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
-      },
-    },
+    // {
+    //   title: '最近登录时间',
+    //   dataIndex: 'loginTime',
+    //   sorter: (a, b) => a.loginTime - b.loginTime,
+    //   render: (timeStamp) => {
+    //     return dayjs(timeStamp).format('YYYY-MM-DD HH:mm:ss')
+    //   },
+    // },
     {
       title: '会员账号',
       dataIndex: 'userName',
@@ -239,7 +239,7 @@ const MemberListPage: React.FC = () => {
           <Form.Item field="searchType" noStyle initialValue="createTime">
             <Select style={{ width: 140 }}>
               <Select.Option value="createTime">会员注册时间</Select.Option>
-              <Select.Option value="loginTime">会员登录时间</Select.Option>
+              {/* <Select.Option value="loginTime">会员登录时间</Select.Option> */}
             </Select>
           </Form.Item>
           <span style={{ margin: '0 8px' }} />
