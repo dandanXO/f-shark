@@ -336,7 +336,7 @@ const BindModal = memo(
                 </div>
                 <FormItem field="code" style={{ marginTop: 20 }}>
                   <Input
-                    placeholder="OTP"
+                    placeholder="验证码"
                     suffix={<OTPButton validateType={type} />}
                   />
                 </FormItem>

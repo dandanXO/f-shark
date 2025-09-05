@@ -1,13 +1,14 @@
 import dayjs from 'dayjs'
 
 export const defaultRangePickerValue = [
-  dayjs().subtract(29, 'days').startOf('d').valueOf(),
+  dayjs().startOf('month').startOf('d').valueOf(),
   dayjs().endOf('d').valueOf(),
 ]
 
 export interface MemberRow {
   id: string
   account: string
+  userName: string
   vipLevel: string
   status: boolean
   firstDeposit: number

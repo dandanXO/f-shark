@@ -437,7 +437,7 @@ function WithdrawForm(props: {
         <Form form={form}>
           <FormItem field="code">
             <Input
-              placeholder="OTP"
+              placeholder="验证码"
               suffix={<OTPButton validateType="withdraw" />}
             />
           </FormItem>
